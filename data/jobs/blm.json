@@ -1,0 +1,512 @@
+{
+  "jobId": 25,
+  "jobAbbreviation": "BLM",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 3280,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "141": {
+      "id": 141,
+      "name": "火炎",
+      "isGcd": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 2, "potency": 180 }
+      ]
+    },
+    "142": {
+      "id": 142,
+      "name": "冰结",
+      "isGcd": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "144": {
+      "id": 144,
+      "name": "闪雷",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 6, "potency": 100 }
+      ]
+    },
+    "147": {
+      "id": 147,
+      "name": "烈炎",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 3000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 18, "potency": 80 }
+      ]
+    },
+    "152": {
+      "id": 152,
+      "name": "爆炎",
+      "isGcd": true,
+      "castMs": 3500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 35, "potency": 290 }
+      ]
+    },
+    "153": {
+      "id": 153,
+      "name": "暴雷",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 120 }
+      ]
+    },
+    "154": {
+      "id": 154,
+      "name": "冰封",
+      "isGcd": true,
+      "castMs": 3500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 35, "potency": 290 }
+      ]
+    },
+    "156": {
+      "id": 156,
+      "name": "崩溃",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 15, "potency": 100 }
+      ]
+    },
+    "159": {
+      "id": 159,
+      "name": "玄冰",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 40, "potency": 120 }
+      ]
+    },
+    "162": {
+      "id": 162,
+      "name": "核爆",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.70,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 50, "potency": 240 }
+      ]
+    },
+    "3576": {
+      "id": 3576,
+      "name": "冰澈",
+      "isGcd": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 58, "potency": 300 }
+      ]
+    },
+    "3577": {
+      "id": 3577,
+      "name": "炽炎",
+      "isGcd": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 60, "potency": 300 }
+      ]
+    },
+    "7420": {
+      "id": 7420,
+      "name": "霹雷",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 64, "potency": 80 }
+      ]
+    },
+    "7422": {
+      "id": 7422,
+      "name": "秽浊",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.75,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 70, "potency": 600 }
+      ]
+    },
+    "7447": {
+      "id": 7447,
+      "name": "震雷",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 26, "potency": 60 }
+      ]
+    },
+    "16505": {
+      "id": 16505,
+      "name": "绝望",
+      "isGcd": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 350 }
+      ]
+    },
+    "16506": {
+      "id": 16506,
+      "name": "灵极魂",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16507": {
+      "id": 16507,
+      "name": "异言",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 80, "potency": 890 }
+      ]
+    },
+    "25793": {
+      "id": 25793,
+      "name": "冰冻",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 3000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 12, "potency": 80 }
+      ]
+    },
+    "25794": {
+      "id": 25794,
+      "name": "高烈炎",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 3000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 100 }
+      ]
+    },
+    "25795": {
+      "id": 25795,
+      "name": "高冰冻",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 3000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 100 }
+      ]
+    },
+    "25797": {
+      "id": 25797,
+      "name": "悖论",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 90, "potency": 540 }
+      ]
+    },
+    "36986": {
+      "id": 36986,
+      "name": "高闪雷",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 150 }
+      ]
+    },
+    "36987": {
+      "id": 36987,
+      "name": "高震雷",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 100 }
+      ]
+    },
+    "36989": {
+      "id": 36989,
+      "name": "耀星",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.35,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 500 }
+      ]
+    },
+    "149": {
+      "id": 149,
+      "name": "星灵移位",
+      "isGcd": false,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "155": {
+      "id": 155,
+      "name": "以太步",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 10000,
+      "cooldownGroup": 3,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "157": {
+      "id": 157,
+      "name": "魔罩",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "158": {
+      "id": 158,
+      "name": "魔泉",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 24,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3573": {
+      "id": 3573,
+      "name": "黑魔纹",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7419": {
+      "id": 7419,
+      "name": "魔纹步",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 1,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7421": {
+      "id": 7421,
+      "name": "三连咏唱",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 19,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25796": {
+      "id": 25796,
+      "name": "详述",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36988": {
+      "id": 36988,
+      "name": "魔纹重置",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 9,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7560": {
+      "id": 7560,
+      "name": "昏乱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

@@ -1,0 +1,731 @@
+{
+  "jobId": 41,
+  "jobAbbreviation": "VPR",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 2640,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "34606": {
+      "id": 34606,
+      "name": "咬噬尖齿",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 74, "potency": 200 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "34607": {
+      "id": 34607,
+      "name": "穿裂尖齿",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 74, "potency": 200 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "34608": {
+      "id": 34608,
+      "name": "猛袭利齿",
+      "isGcd": true,
+      "comboFromId": 34606,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 74, "potency": 300 },
+        { "minLevel": 1, "potency": 280 }
+      ]
+    },
+    "34609": {
+      "id": 34609,
+      "name": "疾速利齿",
+      "isGcd": true,
+      "comboFromId": 34606,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 74, "potency": 300 },
+        { "minLevel": 1, "potency": 280 }
+      ]
+    },
+    "34610": {
+      "id": 34610,
+      "name": "侧击獠齿",
+      "isGcd": true,
+      "comboFromId": 34608,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 1, "potency": 380 }
+      ]
+    },
+    "34611": {
+      "id": 34611,
+      "name": "侧裂獠齿",
+      "isGcd": true,
+      "comboFromId": 34608,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 1, "potency": 380 }
+      ]
+    },
+    "34612": {
+      "id": 34612,
+      "name": "背击獠齿",
+      "isGcd": true,
+      "comboFromId": 34609,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 1, "potency": 380 }
+      ]
+    },
+    "34613": {
+      "id": 34613,
+      "name": "背裂獠齿",
+      "isGcd": true,
+      "comboFromId": 34609,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 1, "potency": 380 }
+      ]
+    },
+    "34614": {
+      "id": 34614,
+      "name": "咬噬尖牙",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34615": {
+      "id": 34615,
+      "name": "穿裂尖牙",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34616": {
+      "id": 34616,
+      "name": "猛袭利牙",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 34614,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "34617": {
+      "id": 34617,
+      "name": "疾速利牙",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 34614,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "34618": {
+      "id": 34618,
+      "name": "乱击獠牙",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 34616,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "34619": {
+      "id": 34619,
+      "name": "乱裂獠牙",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 34616,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "34620": {
+      "id": 34620,
+      "name": "强碎灵蛇",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 15,
+      "maxCharges": 2,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 540 }
+      ]
+    },
+    "34621": {
+      "id": 34621,
+      "name": "猛袭盘蛇",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 680 }
+      ]
+    },
+    "34622": {
+      "id": 34622,
+      "name": "疾速盘蛇",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 680 }
+      ]
+    },
+    "34623": {
+      "id": 34623,
+      "name": "强碎灵蝰",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 15,
+      "maxCharges": 2,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 250 }
+      ]
+    },
+    "34624": {
+      "id": 34624,
+      "name": "猛袭盘蝰",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "34625": {
+      "id": 34625,
+      "name": "疾速盘蝰",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "34626": {
+      "id": 34626,
+      "name": "祖灵降临",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 2200,
+      "cooldownGroup": 58,
+      "range": 5,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 750 }
+      ]
+    },
+    "34627": {
+      "id": 34627,
+      "name": "祖灵之牙一式",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 480 }
+      ]
+    },
+    "34628": {
+      "id": 34628,
+      "name": "祖灵之牙二式",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 480 }
+      ]
+    },
+    "34629": {
+      "id": 34629,
+      "name": "祖灵之牙三式",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 480 }
+      ]
+    },
+    "34630": {
+      "id": 34630,
+      "name": "祖灵之牙四式",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 480 }
+      ]
+    },
+    "34631": {
+      "id": 34631,
+      "name": "祖灵大蛇牙",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1150 }
+      ]
+    },
+    "34632": {
+      "id": 34632,
+      "name": "飞蛇之牙",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "34633": {
+      "id": 34633,
+      "name": "飞蛇之尾",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 3500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 680 }
+      ]
+    },
+    "35920": {
+      "id": 35920,
+      "name": "蛇尾术",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "35921": {
+      "id": 35921,
+      "name": "双牙连术",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "35922": {
+      "id": 35922,
+      "name": "双牙乱术",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34634": {
+      "id": 34634,
+      "name": "蛇尾击",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 280 }
+      ]
+    },
+    "34635": {
+      "id": 34635,
+      "name": "蛇尾闪",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34636": {
+      "id": 34636,
+      "name": "双牙连击",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34637": {
+      "id": 34637,
+      "name": "双牙乱击",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34638": {
+      "id": 34638,
+      "name": "双牙连闪",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 50 }
+      ]
+    },
+    "34639": {
+      "id": 34639,
+      "name": "双牙乱闪",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 50 }
+      ]
+    },
+    "34640": {
+      "id": 34640,
+      "name": "祖灵之蛇一式",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "34641": {
+      "id": 34641,
+      "name": "祖灵之蛇二式",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "34642": {
+      "id": 34642,
+      "name": "祖灵之蛇三式",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "34643": {
+      "id": 34643,
+      "name": "祖灵之蛇四式",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "34644": {
+      "id": 34644,
+      "name": "飞蛇连尾击",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34645": {
+      "id": 34645,
+      "name": "飞蛇乱尾击",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "34647": {
+      "id": 34647,
+      "name": "蛇灵气",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34646": {
+      "id": 34646,
+      "name": "蛇行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 14,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 84, "charges": 3 },
+        { "minLevel": 1, "charges": 2 }
+      ],
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7546": {
+      "id": 7546,
+      "name": "真北",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 46,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7549": {
+      "id": 7549,
+      "name": "牵制",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 48,
+      "range": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7541": {
+      "id": 7541,
+      "name": "内丹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7542": {
+      "id": 7542,
+      "name": "浴血",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

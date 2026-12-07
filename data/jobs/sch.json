@@ -1,0 +1,561 @@
+{
+  "jobId": 28,
+  "jobAbbreviation": "SCH",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 0,
+  "defaultWeaponDelayMs": 3200,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "17869": {
+      "id": 17869,
+      "name": "毁灭",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "3584": {
+      "id": 3584,
+      "name": "气炎法",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 54, "potency": 220 }
+      ]
+    },
+    "7435": {
+      "id": 7435,
+      "name": "魔炎法",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 64, "potency": 240 }
+      ]
+    },
+    "16541": {
+      "id": 16541,
+      "name": "死炎法",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 255 }
+      ]
+    },
+    "25865": {
+      "id": 25865,
+      "name": "极炎法",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 320 },
+        { "minLevel": 82, "potency": 295 }
+      ]
+    },
+    "17870": {
+      "id": 17870,
+      "name": "毁坏",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 220 },
+        { "minLevel": 72, "potency": 200 },
+        { "minLevel": 64, "potency": 180 },
+        { "minLevel": 54, "potency": 160 },
+        { "minLevel": 38, "potency": 140 }
+      ]
+    },
+    "17864": {
+      "id": 17864,
+      "name": "毒菌",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "17865": {
+      "id": 17865,
+      "name": "猛毒菌",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16540": {
+      "id": 16540,
+      "name": "蛊毒法",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16539": {
+      "id": 16539,
+      "name": "破阵法",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 54, "potency": 165 },
+        { "minLevel": 46, "potency": 150 }
+      ]
+    },
+    "25866": {
+      "id": 25866,
+      "name": "裂阵法",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 180 }
+      ]
+    },
+    "190": {
+      "id": 190,
+      "name": "医术",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "17215": {
+      "id": 17215,
+      "name": "朝日召唤",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "173": {
+      "id": 173,
+      "name": "复生",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 8000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "185": {
+      "id": 185,
+      "name": "鼓舞激励之策",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "186": {
+      "id": 186,
+      "name": "士气高扬之策",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37013": {
+      "id": 37013,
+      "name": "意气轩昂之策",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37015": {
+      "id": 37015,
+      "name": "显灵之章",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37016": {
+      "id": 37016,
+      "name": "降临之章",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "166": {
+      "id": 166,
+      "name": "以太超流",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 14,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "167": {
+      "id": 167,
+      "name": "能量吸收",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 4,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 100 }
+      ]
+    },
+    "7436": {
+      "id": 7436,
+      "name": "连环计",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37012": {
+      "id": 37012,
+      "name": "埋伏之毒",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3587": {
+      "id": 3587,
+      "name": "转化",
+      "isGcd": false,
+      "baseRecastMs": 180000,
+      "cooldownGroup": 25,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "189": {
+      "id": 189,
+      "name": "生命活性法",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "188": {
+      "id": 188,
+      "name": "野战治疗阵",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 8,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3583": {
+      "id": 3583,
+      "name": "不屈不挠之策",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 9,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7434": {
+      "id": 7434,
+      "name": "深谋远虑之策",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 10,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16537": {
+      "id": 16537,
+      "name": "仙光的低语",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 15,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16538": {
+      "id": 16538,
+      "name": "异想的幻光",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3585": {
+      "id": 3585,
+      "name": "展开战术",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3586": {
+      "id": 3586,
+      "name": "应急战术",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 7,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7437": {
+      "id": 7437,
+      "name": "以太契约",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 6,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16542": {
+      "id": 16542,
+      "name": "秘策",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 16,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7869": {
+      "id": 7869,
+      "name": "融光解除",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16543": {
+      "id": 16543,
+      "name": "异想的祥光",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16545": {
+      "id": 16545,
+      "name": "炽天召唤",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 23,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16546": {
+      "id": 16546,
+      "name": "慰藉",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 11,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25867": {
+      "id": 25867,
+      "name": "生命回生法",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25868": {
+      "id": 25868,
+      "name": "疾风怒涛之计",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 19,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37014": {
+      "id": 37014,
+      "name": "炽天附体",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 180000,
+      "cooldownGroup": 24,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7568": {
+      "id": 7568,
+      "name": "康复",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7571": {
+      "id": 7571,
+      "name": "营救",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

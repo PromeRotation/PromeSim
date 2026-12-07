@@ -1,0 +1,582 @@
+using System.Text;
+using PromeSim.Adapters.Sample;
+using PromeSim.Core.Benchmark;
+using PromeSim.Core.Data;
+using PromeSim.Core.Diagnostics;
+using PromeSim.Core.Drivers;
+using PromeSim.Core.Engine;
+using PromeSim.Core.Experiments;
+using PromeSim.Core.Math;
+using PromeSim.Core.Optimization;
+using PromeSim.Core.Plugins;
+using PromeSim.Core.Replay;
+using PromeSim.Data;
+using PromeSim.HostShim;
+using PromeSim.Jobs;
+
+namespace PromeSim.Tests;
+
+internal static class Program
+{
+    private static int _passed;
+    private static int _failed;
+    private static int _skipped;
+
+    public static int Main()
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        _ = SimHostScope.Current;
+
+        var root = ResolveRepoRoot();
+        var rules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "WAR");
+        var snapPath = Path.Combine(root, "data", "snapshots", "latest.json");
+        var snapshot = File.Exists(snapPath) ? LuminaSnapshotExtractor.LoadSnapshot(snapPath) : null;
+
+        Run("FfxivDamageMath: Lv100 GCD truncation & SkS tiers", () =>
+        {
+            AssertEqual(2500, FfxivDamageMath.ComputeGcdMs(2500, 420, 100, 0, snapshot), "SkS 420 should be 2500ms");
+            AssertTrue(FfxivDamageMath.ComputeGcdMs(2500, 610, 100, 0, snapshot) < 2500, "SkS 610 should be < 2500ms");
+            AssertTrue(FfxivDamageMath.ComputeGcdMs(2500, 1120, 100, 0, snapshot) <= 2430, "SkS 1120 should be <= 2430ms");
+        });
+
+        Run("FfxivDamageMath: Guaranteed Crit+DH overflow bonus scales with party crit/DH buffs", () =>
+        {
+            var stats = new PlayerStats { Level = 100, CriticalHit = 2850, DirectHit = 1350 };
+            var noBuff = FfxivDamageMath.ComputeEffectivePotency(700, stats, new DamageModifiers(1.0, 0.0, 0.0, true, true), snapshot: snapshot);
+            var withCritDhBuff = FfxivDamageMath.ComputeEffectivePotency(700, stats, new DamageModifiers(1.0, 0.10, 0.20, true, true), snapshot: snapshot);
+            var normalHit = FfxivDamageMath.ComputeEffectivePotency(700, stats, new DamageModifiers(1.0, 0.0, 0.0, false, false), snapshot: snapshot);
+
+            AssertTrue(noBuff > normalHit * 1.4, "Guaranteed Crit+DH must greatly exceed normal expected potency");
+            AssertTrue(withCritDhBuff > noBuff * 1.09, "Guaranteed Crit+DH must gain overflow damage from party Crit+DH buffs");
+        });
+
+        Run("DES Engine: Double weaving inside 2.50s GCD has zero clip", () =>
+        {
+            var stats = new PlayerStats { SkillSpeed = 420, NetworkLockTaxMs = 50, IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(15_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var seq = new List<DriverActionRequest>
+            {
+                new(WarJobModule.HeavySwing, false, true),
+                new(WarJobModule.Infuriate, false, false),
+                new(WarJobModule.Upheaval, false, false),
+                new(WarJobModule.Maim, false, true),
+            };
+            var rep = new SimulationEngine().Run(world, new WarJobModule(), new SequenceRotationDriver("DoubleWeave", seq));
+            AssertEqual(0L, rep.TotalClipMs, "Clean double-weave inside 2.50s GCD should have 0 clip");
+        });
+
+        Run("DES Engine: 3s ServerTick DoT preserves snapshot buffs after buff expires", () =>
+        {
+            var stats = new PlayerStats { IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(12_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var mods = new DamageModifiers(1.50, 0.0, 0.0, false, false);
+            world.TargetStatuses[99999] = new ActiveStatus
+            {
+                StatusId = 99999,
+                Name = "TestDoT",
+                AppliedAtMs = 0,
+                ExpiresAtMs = 10_000,
+                DotTickPotency = 100,
+                DotSnapshotModifiers = mods,
+                IsTargetDebuff = true,
+            };
+            var rep = new SimulationEngine().Run(world, new WarJobModule(), new SequenceRotationDriver("Empty", Array.Empty<DriverActionRequest>()));
+            AssertTrue(rep.DotEffectivePotency > 300, $"Expected >= 3 boosted DoT ticks, got {rep.DotEffectivePotency:F1}");
+        });
+
+        Run("WarJobModule: Inner Release -> 3x Fell Cleave -> Primal Wrath -> Primal Rend -> Primal Ruination + Infuriate -5s", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(30_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var seq = new List<DriverActionRequest>
+            {
+                new(WarJobModule.HeavySwing, false, true),
+                new(WarJobModule.Infuriate, false, false),
+                new(WarJobModule.Maim, false, true),
+                new(WarJobModule.StormsEye, false, true),
+                new(WarJobModule.InnerRelease, false, false),
+                new(WarJobModule.FellCleave, false, true),
+                new(WarJobModule.FellCleave, false, true),
+                new(WarJobModule.FellCleave, false, true),
+                new(WarJobModule.FellCleave, false, true),
+                new(WarJobModule.PrimalWrath, false, false),
+                new(WarJobModule.PrimalRend, false, true),
+                new(WarJobModule.PrimalRuination, false, true),
+            };
+            var rep = new SimulationEngine().Run(world, new WarJobModule(), new SequenceRotationDriver("WarBurstChain", seq));
+            AssertTrue(rep.Timeline.Any(c => c.ActionId == WarJobModule.InnerChaos), "1st Fell Cleave under Nascent Chaos must morph into Inner Chaos");
+            AssertTrue(rep.Timeline.Any(c => c.ActionId == WarJobModule.PrimalWrath), "Primal Wrath must fire after 3 IR Fell Cleaves");
+            AssertTrue(rep.Timeline.Any(c => c.ActionId == WarJobModule.PrimalRuination), "Primal Ruination must fire after Primal Rend");
+            AssertTrue(rep.Timeline.Any(c => c.ActionId == WarJobModule.FellCleave && c.GuaranteedCritDh), "IR Fell Cleave must be guaranteed Crit+DH");
+        });
+
+        Run("WarJobModule: Level-sync Onslaught max charges (Lv80=2, Lv100=3)", () =>
+        {
+            var mod = new WarJobModule();
+            var w80 = new SimWorld(new PlayerStats { Level = 80 }, EncounterProfile.StandardDummy(10_000), rules, snapshot);
+            var w100 = new SimWorld(new PlayerStats { Level = 100 }, EncounterProfile.StandardDummy(10_000), rules, snapshot);
+            AssertEqual(2, mod.ResolveEffectiveMaxCharges(w80, WarJobModule.Onslaught), "Lv80 Onslaught max charges must be 2");
+            AssertEqual(3, mod.ResolveEffectiveMaxCharges(w100, WarJobModule.Onslaught), "Lv100 Onslaught max charges must be 3");
+        });
+
+        Run("AcrPluginRegistry & Sample Adapter: WAR/PLD/DRK simulation + 16-way parallel bit-identical isolation", () =>
+        {
+            var plugins = new AcrPluginRegistry();
+            plugins.RegisterBuiltIn(new SampleAcrAdapterPlugin());
+
+            var resolvedWar = plugins.Resolve("WAR");
+            AssertEqual("sample", resolvedWar.AdapterId, "Built-in sample adapter must resolve when no external plugin is installed");
+
+            // 验证热重载在无外部插件目录时安全保留内置 sample 适配器并填充 LoadedAtUtc
+            var emptyRoot = Path.Combine(Path.GetTempPath(), $"promesim_empty_plugins_{Guid.NewGuid():N}");
+            Directory.CreateDirectory(emptyRoot);
+            try
+            {
+                var reload = plugins.ReloadExternalPlugins(emptyRoot);
+                AssertEqual(0, reload.LoadedExternalCount, "Empty plugin root should load 0 external plugins");
+                AssertTrue(reload.Adapters.Any(a => a.AdapterId == "sample" && a.LoadedAtUtc.HasValue), "Reload must keep built-in sample adapter with LoadedAtUtc");
+            }
+            finally
+            {
+                if (Directory.Exists(emptyRoot)) Directory.Delete(emptyRoot, true);
+            }
+
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420 };
+            var encounter = EncounterProfile.StandardTwoMinuteRaid(240_000);
+            var candidates = Enumerable.Range(0, 16)
+                .Select(i => ($"Run-{i}", new AcrDriverOptions { Label = $"Run-{i}", EnablePotion = true }, stats))
+                .ToList();
+
+            var results = RotationOptimizer.SweepParallel(
+                candidates,
+                encounter,
+                rules,
+                snapshot,
+                () => new WarJobModule(),
+                cfg => plugins.CreateDriver("WAR", new WarJobModule(), cfg, "sample"));
+
+            var firstEp = results[0].Report.TotalEffectivePotency;
+            AssertTrue(results[0].Report.GcdUptimePercent >= 95.0, $"Expected >=95% GCD uptime on Sample-WAR, got {results[0].Report.GcdUptimePercent:F2}%");
+            foreach (var r in results)
+            {
+                AssertTrue(System.Math.Abs(r.Report.TotalEffectivePotency - firstEp) < 1e-6,
+                    $"Parallel isolation mismatch: {r.Report.TotalEffectivePotency} vs {firstEp}");
+            }
+
+            // 校验 PLD / DRK 示例驱动同样可完整跑完 10 分钟默认套件
+            var pldRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "PLD");
+            var pldSuite = BenchmarkSuiteSpec.LoadFromFile(Path.Combine(root, "data", "suites", "pld_default.json"));
+            var pldRes = BenchmarkSuiteRunner.RunSuite(
+                pldSuite,
+                new PlayerStats { Level = 100, JobId = 19, SkillSpeed = 420 },
+                pldRules,
+                snapshot,
+                () => new PldJobModule(),
+                (_, mod) => plugins.CreateDriver("PLD", mod, new AcrDriverOptions { EnablePotion = true }, "sample"));
+            AssertTrue(pldRes.CompositeEpPerSecond > 300, $"Sample PLD suite EP/s unexpectedly low: {pldRes.CompositeEpPerSecond:F2}");
+
+            var drkRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "DRK");
+            var drkSuite = BenchmarkSuiteSpec.LoadFromFile(Path.Combine(root, "data", "suites", "drk_default.json"));
+            var drkRes = BenchmarkSuiteRunner.RunSuite(
+                drkSuite,
+                new PlayerStats { Level = 100, JobId = 32, SkillSpeed = 420 },
+                drkRules,
+                snapshot,
+                () => new DrkJobModule(),
+                (_, mod) => plugins.CreateDriver("DRK", mod, new AcrDriverOptions { EnablePotion = true }, "sample"));
+            AssertTrue(drkRes.CompositeEpPerSecond > 300, $"Sample DRK suite EP/s unexpectedly low: {drkRes.CompositeEpPerSecond:F2}");
+        });
+
+        Run("PatchDiffEngine: Detects recast change between snapshots (works offline without local sqpack)", () =>
+        {
+            var baseSnap = snapshot ?? BuildSyntheticSnapshot();
+            var modified = new GameDataSnapshot { GameBuildVersion = "8.0.0" };
+            foreach (var kv in baseSnap.Actions)
+            {
+                modified.Actions[kv.Key] = new ActionRecord
+                {
+                    Id = kv.Value.Id,
+                    Name = kv.Value.Name,
+                    ClassJobId = kv.Value.ClassJobId,
+                    ClassJobLevel = kv.Value.ClassJobLevel,
+                    Cast100ms = kv.Value.Cast100ms,
+                    Recast100ms = kv.Key == 52 ? (ushort)550 : kv.Value.Recast100ms,
+                    CooldownGroup = kv.Value.CooldownGroup,
+                    MaxCharges = kv.Value.MaxCharges,
+                    Range = kv.Value.Range,
+                    ActionComboId = kv.Value.ActionComboId,
+                    Description = kv.Value.Description,
+                };
+            }
+
+            var diff = SnapshotDiffEngine.Compare(baseSnap, modified);
+            AssertEqual(1, diff.ActionChanges.Count, "Diff must detect exactly 1 modified action");
+            AssertEqual(52u, diff.ActionChanges[0].ActionId, "Diff must pinpoint Infuriate (52)");
+        });
+
+        Run("LossAnalyzer + Default 10m Suite (Dummy + 2GCD/3GCD 120s Raid) + Hard Gate", () =>
+        {
+            var suite = BenchmarkSuiteSpec.LoadFromFile(Path.Combine(root, "data", "suites", "war_default.json"));
+            AssertEqual(3, suite.Scenarios.Count, "Default suite must have 3 scenarios");
+            AssertEqual(600, suite.Scenarios[0].DurationSec, "Dummy scenario must be 600s");
+            AssertEqual(5.0, suite.Scenarios[1].PartyBuffFirstSec, "2GCD raid scenario must start at 5.0s");
+            AssertEqual(7.5, suite.Scenarios[2].PartyBuffFirstSec, "3GCD raid scenario must start at 7.5s");
+
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420 };
+
+            // 1. 故意构造裸打暴风斩与不完整解放序列，验证 LossAnalyzer 确定性检出
+            var brokenWorld = new SimWorld(stats, EncounterProfile.StandardDummy(40_000), rules, snapshot);
+            var brokenSeq = new List<DriverActionRequest>
+            {
+                new(WarJobModule.HeavySwing, false, true),
+                new(WarJobModule.Maim, false, true),
+                new(WarJobModule.StormsEye, false, true),
+                new(WarJobModule.InnerRelease, false, false),
+                new(WarJobModule.FellCleave, false, true),
+                new(WarJobModule.StormsPath, false, true),
+            };
+            var brokenRep = new SimulationEngine().Run(brokenWorld, new WarJobModule(), new SequenceRotationDriver("BrokenSeq", brokenSeq));
+            var brokenDiags = RotationLossAnalyzer.Analyze(brokenRep, brokenWorld.Encounter, rules);
+            AssertTrue(brokenDiags.Any(d => d.Code == "UNCOMBOED_GCD"), "LossAnalyzer must detect UNCOMBOED_GCD");
+            AssertTrue(brokenDiags.Any(d => d.Code == "INNER_RELEASE_INCOMPLETE"), "LossAnalyzer must detect INNER_RELEASE_INCOMPLETE");
+
+            // 2. 验证硬门禁 PASS（有药 vs 无药基线）与 FAIL（反向退化）
+            var samplePlugin = new SampleAcrAdapterPlugin();
+            var withPotRun = BenchmarkSuiteRunner.RunSuite(
+                suite, stats, rules, snapshot, () => new WarJobModule(),
+                (_, mod) => samplePlugin.CreateDriver("WAR", mod, new AcrDriverOptions { EnablePotion = true }));
+            var noPotRun = BenchmarkSuiteRunner.RunSuite(
+                suite, stats, rules, snapshot, () => new WarJobModule(),
+                (_, mod) => samplePlugin.CreateDriver("WAR", mod, new AcrDriverOptions { EnablePotion = false }));
+
+            var passRun = BenchmarkSuiteRunner.RunSuite(
+                suite, stats, rules, snapshot, () => new WarJobModule(),
+                (_, mod) => samplePlugin.CreateDriver("WAR", mod, new AcrDriverOptions { EnablePotion = true }),
+                "base-nopot", "NoPot", noPotRun.Scenarios, noPotRun.CompositeEpPerSecond);
+            AssertTrue(passRun.Gate != null && passRun.Gate.Passed, "Higher EP/s candidate must pass hard gate");
+            AssertTrue(passRun.Gate!.CompositeDeltaPct > 0.5, $"Expected positive composite gain, got {passRun.Gate.CompositeDeltaPct}%");
+
+            var failRun = BenchmarkSuiteRunner.RunSuite(
+                suite, stats, rules, snapshot, () => new WarJobModule(),
+                (_, mod) => samplePlugin.CreateDriver("WAR", mod, new AcrDriverOptions { EnablePotion = false }),
+                "base-pot", "WithPot", withPotRun.Scenarios, withPotRun.CompositeEpPerSecond);
+            AssertTrue(failRun.Gate != null && !failRun.Gate.Passed, "Regressing candidate must fail hard gate");
+        });
+
+        Run("ExperimentStore: Save, Reject with Human Note, Approve/Promote Baseline, Build AI Brief", () =>
+        {
+            var tmpDir = Path.Combine(Path.GetTempPath(), $"promesim_exp_test_{Guid.NewGuid():N}");
+            try
+            {
+                var store = new ExperimentStore(tmpDir);
+                var e1 = store.SaveNew(new ExperimentRecord { Name = "InitBase", Author = "Human", Status = "Baseline", CompositeEpPerSecond = 480.0 });
+                var e2 = store.SaveNew(new ExperimentRecord { Name = "AiBad", Author = "AI", Status = "PendingReview", CompositeEpPerSecond = 482.0 });
+                var e3 = store.SaveNew(new ExperimentRecord { Name = "AiGood", Author = "AI", Status = "PendingReview", CompositeEpPerSecond = 488.0 });
+
+                store.Reject(e2.Id, "不许把最后 1 层突进交光");
+                store.ApproveAndPromoteBaseline(e3.Id, "实测机制友好，晋升基线");
+
+                var fb = store.GetHumanFeedback();
+                AssertEqual(e3.Id, fb.ActiveBaseline?.Id, "e3 must become active baseline");
+                AssertEqual(1, fb.RecentRejected.Count, "e2 must appear in recent rejected feedback");
+                var brief = store.BuildAiOptimizationBrief();
+                AssertTrue(brief.Contains("不许把最后 1 层突进交光"), "AI brief must include human rejection constraint");
+                AssertEqual("Approved", store.GetById(e1.Id)?.Status, "Previous baseline must demote to Approved");
+            }
+            finally
+            {
+                if (Directory.Exists(tmpDir)) Directory.Delete(tmpDir, true);
+            }
+        });
+
+        Run("Snapshot vs Commit: First StormsEye does not buff itself, IR extends immediately, Upheaval snapshots +10%", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, NetworkLockTaxMs = 50, IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(20_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var seq = new List<DriverActionRequest>
+            {
+                new(WarJobModule.HeavySwing, false, true),
+                new(WarJobModule.Maim, false, true),
+                new(WarJobModule.StormsEye, false, true),
+                new(WarJobModule.InnerRelease, false, false),
+                new(WarJobModule.Upheaval, false, false),
+            };
+            var rep = new SimulationEngine().Run(world, new WarJobModule(), new SequenceRotationDriver("StormsEyeTiming", seq));
+            var eye = rep.Timeline.Single(c => c.ActionId == WarJobModule.StormsEye);
+            var uph = rep.Timeline.Single(c => c.ActionId == WarJobModule.Upheaval);
+
+            var expectedUnbuffedEye = FfxivDamageMath.ComputeEffectivePotency(500, stats, new DamageModifiers(1.0, 0, 0, false, false), snapshot: snapshot);
+            var expectedBuffedUph = FfxivDamageMath.ComputeEffectivePotency(420, stats, new DamageModifiers(1.10, 0, 0, false, false), snapshot: snapshot);
+
+            AssertTrue(!eye.ActiveBuffSummary.Contains("战场风暴"), "First StormsEye snapshot must NOT include Surging Tempest");
+            AssertTrue(System.Math.Abs(eye.EffectivePotency - expectedUnbuffedEye) < 1e-4, $"First StormsEye EP must be unbuffed ({expectedUnbuffedEye:F2} vs {eye.EffectivePotency:F2})");
+            AssertTrue(uph.ActiveBuffSummary.Contains("战场风暴"), "Upheaval weaved after StormsEye+IR must snapshot Surging Tempest before 1650ms hit");
+            AssertTrue(System.Math.Abs(uph.EffectivePotency - expectedBuffedUph) < 1e-4, $"Upheaval EP must include +10% Surging Tempest ({expectedBuffedUph:F2} vs {uph.EffectivePotency:F2})");
+            AssertTrue(world.GetSelfStatusRemainMs(WarJobModule.BuffSurgingTempest) > 25_000, "InnerRelease must have extended Surging Tempest by +10s immediately");
+        });
+
+        Run("WarJobModule: NascentChaos forces InnerChaos morph even <50 gauge, and InnerChaos inside IR preserves IR/Fury stacks", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(30_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var mod = new WarJobModule();
+            mod.Initialize(world);
+            world.InCombat = true;
+            world.NowMs = 0;
+
+            world.ApplySelfStatus(WarJobModule.BuffInnerRelease, "原初的解放", 15_000, stacks: 3);
+            world.ApplySelfStatus(WarJobModule.BuffNascentChaos, "原初的混沌", 30_000, stacks: 1);
+            world.PrimaryGauge = 30;
+
+            AssertEqual(WarJobModule.InnerChaos, mod.ResolveAdjustedActionId(world, WarJobModule.FellCleave), "NascentChaos must morph FellCleave to InnerChaos even below 50 gauge");
+            AssertTrue(!mod.CanExecute(world, WarJobModule.FellCleave, out _), "Under NascentChaos with <50 gauge, FellCleave/InnerChaos must be blocked even during InnerRelease");
+
+            world.PrimaryGauge = 50;
+            AssertTrue(mod.CanExecute(world, WarJobModule.FellCleave, out _), "With 50 gauge + NascentChaos, InnerChaos must be executable");
+            var res = mod.ResolveAndCommitSnapshot(world, WarJobModule.FellCleave);
+            AssertEqual(WarJobModule.InnerChaos, res.EffectiveActionId, "Resolved action must be InnerChaos");
+            AssertEqual(0, world.PrimaryGauge, "InnerChaos inside IR must still spend 50 Beast Gauge");
+            AssertTrue(!world.HasSelfStatus(WarJobModule.BuffNascentChaos), "InnerChaos must consume NascentChaos");
+            AssertEqual(3, world.GetSelfStatusStacks(WarJobModule.BuffInnerRelease), "InnerChaos must NOT consume InnerRelease stacks");
+            AssertEqual(0, world.GetSelfStatusStacks(WarJobModule.BuffBurgeoningFury), "InnerChaos must NOT add Burgeoning Fury stacks");
+        });
+
+        Run("Core Combo Engine: Non-combo spenders & Tomahawk preserve combo; Overpower breaks single-target combo", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(30_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var mod = new WarJobModule();
+            var session = new SimulationEngine().CreateReplaySession(world, mod);
+
+            world.PrimaryGauge = 50;
+            world.ApplySelfStatus(WarJobModule.BuffPrimalRendReady, "蛮荒崩裂预备", 30_000, stacks: 1);
+
+            session.ExecuteRecordedAction(new RecordedActionEvent(0, WarJobModule.HeavySwing, "重劈", true, false));
+            session.ExecuteRecordedAction(new RecordedActionEvent(2500, WarJobModule.Tomahawk, "飞斧", true, false));
+            var maim = session.ExecuteRecordedAction(new RecordedActionEvent(5000, WarJobModule.Maim, "凶残裂", true, false));
+            AssertTrue(maim.ComboMatched, "Tomahawk must NOT break HeavySwing -> Maim combo");
+            AssertEqual(340.0, maim.RawPotency, "Comboed Maim must deal 340 potency");
+
+            session.ExecuteRecordedAction(new RecordedActionEvent(7500, WarJobModule.FellCleave, "裂石飞环", true, false));
+            session.ExecuteRecordedAction(new RecordedActionEvent(10000, WarJobModule.PrimalRend, "蛮荒崩裂", true, false));
+            session.ExecuteRecordedAction(new RecordedActionEvent(12500, WarJobModule.PrimalRuination, "尽毁", true, false));
+            var path = session.ExecuteRecordedAction(new RecordedActionEvent(15000, WarJobModule.StormsPath, "暴风斩", true, false));
+            AssertTrue(path.ComboMatched, "FellCleave + PrimalRend + PrimalRuination must NOT break Maim -> StormsPath combo");
+            AssertEqual(500.0, path.RawPotency, "Comboed StormsPath must deal 500 potency");
+
+            session.ExecuteRecordedAction(new RecordedActionEvent(17500, WarJobModule.HeavySwing, "重劈", true, false));
+            session.ExecuteRecordedAction(new RecordedActionEvent(20000, WarJobModule.Overpower, "超压斧", true, false));
+            var brokenMaim = session.ExecuteRecordedAction(new RecordedActionEvent(22500, WarJobModule.Maim, "凶残裂", true, false));
+            AssertTrue(!brokenMaim.ComboMatched, "Overpower must overwrite/break HeavySwing -> Maim combo");
+            AssertEqual(190.0, brokenMaim.RawPotency, "Uncomboed Maim must deal 190 potency");
+        });
+
+        Run("Infuriate -5s triggers on Cast (not Damage Apply) & Potion uses 600ms lock + 624ms delayed Buff 49", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, NetworkLockTaxMs = 50, IncludeAutoAttacks = false };
+            var encounter = EncounterProfile.StandardDummy(70_000);
+            var world = new SimWorld(stats, encounter, rules, snapshot);
+            var mod = new WarJobModule();
+            var session = new SimulationEngine().CreateReplaySession(world, mod);
+
+            session.ExecuteRecordedAction(new RecordedActionEvent(1000, SimWorld.DefaultPotionItemId, "爆发药", false, true));
+            AssertEqual(1650L, world.AnimationLockUntilMs, "7.x Potion animation lock must be 600ms + 50ms tax");
+            session.AdvanceTo(1500);
+            AssertTrue(!world.HasSelfStatus(SimWorld.PotionStatusId), "Buff 49 must NOT be active before 624ms delay");
+            session.AdvanceTo(1624);
+            AssertTrue(world.HasSelfStatus(SimWorld.PotionStatusId), "Buff 49 must activate at +624ms");
+
+            session.ExecuteRecordedAction(new RecordedActionEvent(2000, WarJobModule.Infuriate, "战嚎", false, false));
+            session.ExecuteRecordedAction(new RecordedActionEvent(2500, WarJobModule.InnerChaos, "狂魂", true, false));
+            session.ExecuteRecordedAction(new RecordedActionEvent(3200, WarJobModule.Infuriate, "战嚎", false, false));
+            world.PrimaryGauge = 50;
+            world.SelfStatuses.Remove(WarJobModule.BuffNascentChaos);
+            session.ExecuteRecordedAction(new RecordedActionEvent(52500, WarJobModule.FellCleave, "裂石飞环", true, false));
+            session.AdvanceTo(52800);
+            AssertTrue(mod.CanExecute(world, WarJobModule.Infuriate, out var infReason), $"Infuriate must be ready before FellCleave damage lands ({infReason})");
+        });
+
+        Run("PldJobModule: FoF +25%, Divine Might priority over Requiescat, Blade Combo -> Blade of Honor, Circle of Scorn DoT", () =>
+        {
+            var pldRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "PLD");
+            var mod = new PldJobModule();
+            var w = new SimWorld(new PlayerStats { Level = 100, JobId = 19, SkillSpeed = 420 }, EncounterProfile.StandardDummy(60_000), pldRules, snapshot);
+            var engine = new SimulationEngine();
+            var seq = new SequenceRotationDriver("PLD-Core",
+            [
+                new(PldJobModule.FastBlade, false, true),
+                new(PldJobModule.RiotBlade, false, true),
+                new(PldJobModule.RoyalAuthority, false, true),
+                new(PldJobModule.FightOrFlight, false, false),
+                new(PldJobModule.Imperator, false, false),
+                new(PldJobModule.HolySpirit, false, true),
+                new(PldJobModule.Confiteor, false, true),
+                new(PldJobModule.CircleOfScorn, false, false),
+                new(PldJobModule.BladeOfFaith, false, true),
+                new(PldJobModule.BladeOfTruth, false, true),
+                new(PldJobModule.BladeOfValor, false, true),
+                new(PldJobModule.BladeOfHonor, false, false),
+                new(PldJobModule.GoringBlade, false, true),
+                new(PldJobModule.Atonement, false, true),
+                new(PldJobModule.Supplication, false, true),
+                new(PldJobModule.Sepulchre, false, true),
+            ]);
+            var rep = engine.Run(w, mod, seq, recordTimeline: true);
+            AssertTrue(rep.Timeline.Any(e => e.ActionId == PldJobModule.BladeOfHonor), "PLD must unlock and cast Blade of Honor after Blade of Valor");
+            AssertTrue(rep.Timeline.Any(e => e.ActionId == PldJobModule.Sepulchre), "PLD must complete Atonement -> Supplication -> Sepulchre");
+            AssertTrue(rep.DotEffectivePotency > 0, "Circle of Scorn must tick DoT damage");
+            var hs = rep.Timeline.First(e => e.ActionId == PldJobModule.HolySpirit);
+            AssertEqual(500.0, hs.RawPotency, "Holy Spirit with both Divine Might & Requiescat must consume Divine Might (500p) first");
+        });
+
+        Run("DrkJobModule: Darkside +10%, Delirium Scarlet 3-step, Living Shadow -> Disesteem + Pet Hits, Salted Earth DoT", () =>
+        {
+            var drkRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "DRK");
+            var mod = new DrkJobModule();
+            var w = new SimWorld(new PlayerStats { Level = 100, JobId = 32, SkillSpeed = 420 }, EncounterProfile.StandardDummy(60_000), drkRules, snapshot);
+            var engine = new SimulationEngine();
+            var seq = new SequenceRotationDriver("DRK-Core",
+            [
+                new(DrkJobModule.HardSlash, false, true),
+                new(DrkJobModule.EdgeOfShadow, false, false),
+                new(DrkJobModule.SyphonStrike, false, true),
+                new(DrkJobModule.LivingShadow, false, false),
+                new(DrkJobModule.Souleater, false, true),
+                new(DrkJobModule.Delirium, false, false),
+                new(DrkJobModule.SaltedEarth, false, false),
+                new(DrkJobModule.ScarletDelirium, false, true),
+                new(DrkJobModule.Shadowbringer, false, false),
+                new(DrkJobModule.Comeuppance, false, true),
+                new(DrkJobModule.SaltAndDarkness, false, false),
+                new(DrkJobModule.Torcleaver, false, true),
+                new(DrkJobModule.Disesteem, false, true),
+            ]);
+            var rep = engine.Run(w, mod, seq, recordTimeline: true);
+            AssertTrue(rep.Timeline.Any(e => e.ActionId == DrkJobModule.Torcleaver), "DRK must complete Scarlet Delirium -> Comeuppance -> Torcleaver");
+            AssertTrue(rep.Timeline.Any(e => e.ActionId == DrkJobModule.Disesteem), "DRK must unlock and cast Disesteem after Living Shadow");
+            AssertTrue(rep.Timeline.Any(e => e.ActionId == DrkJobModule.SaltAndDarkness), "DRK must cast Salt and Darkness while Salted Earth active");
+            AssertTrue(rep.DotEffectivePotency > 0, "Salted Earth must tick DoT damage");
+            AssertTrue(rep.TotalRawPotency > rep.Timeline.Sum(e => e.RawPotency) + 2000, "Living Shadow pet hits (2450p) must contribute to total raw potency");
+        });
+
+        Run("All 21 FFXIV Combat Jobs: JobRegistry + RulePack + Default Suite + 120s DES Smoke Parity", () =>
+        {
+            var allReg = JobRegistry.CreateDefault();
+            AssertEqual(21, allReg.RegisteredJobs.Count, "JobRegistry must register all 21 FFXIV 7.x combat jobs");
+
+            var samplePlugin = new SampleAcrAdapterPlugin();
+            var engine = new SimulationEngine();
+            var jobsDir = Path.Combine(root, "data", "jobs");
+            var suitesDir = Path.Combine(root, "data", "suites");
+
+            foreach (var jobKey in allReg.RegisteredJobs)
+            {
+                var jobRules = JobRegistry.LoadRulePack(jobsDir, jobKey);
+                AssertTrue(jobRules.Actions.Count >= 20, $"{jobKey}: expected >=20 actions in rule pack, got {jobRules.Actions.Count}");
+
+                var suitePath = Path.Combine(suitesDir, $"{jobKey.ToLowerInvariant()}_default.json");
+                AssertTrue(File.Exists(suitePath), $"{jobKey}: missing default suite {suitePath}");
+                var jobSuite = BenchmarkSuiteSpec.LoadFromFile(suitePath);
+                AssertEqual(3, jobSuite.Scenarios.Count, $"{jobKey}: default suite must contain 3 scenarios");
+
+                var mod = allReg.CreateModule(jobKey);
+                var stats = new PlayerStats { Level = 100, JobId = jobRules.JobId, SkillSpeed = 420 };
+                var enc = EncounterProfile.StandardTwoMinuteRaid(120_000);
+                var w = new SimWorld(stats, enc, jobRules, snapshot);
+                var drv = samplePlugin.CreateDriver(jobKey, mod, new AcrDriverOptions { EnablePotion = true });
+                var rep = engine.Run(w, mod, drv, recordTimeline: true);
+
+                AssertTrue(rep.GcdCount >= 30, $"{jobKey}: expected >=30 GCDs in 120s sim, got {rep.GcdCount}");
+                AssertTrue(rep.EffectivePotencyPerSecond >= 150.0, $"{jobKey}: EP/s unexpectedly low ({rep.EffectivePotencyPerSecond:F2})");
+                AssertTrue(rep.GcdUptimePercent >= 85.0, $"{jobKey}: GCD uptime unexpectedly low ({rep.GcdUptimePercent:F2}%)");
+            }
+        });
+
+        // 本地若存在 data/fflogs 样本则顺带执行实战日志回放校验；公开仓库无本地日志时自动跳过不报错
+        var fflogsDir = Path.Combine(root, "data", "fflogs");
+        if (Directory.Exists(fflogsDir) && Directory.GetFiles(fflogsDir, "*.json").Length > 0)
+        {
+            Run("Optional Local FFLogs Replay Regression: All present samples achieve 100% Cast Parity", () =>
+            {
+                var jobRegistry = JobRegistry.CreateDefault();
+                foreach (var file in Directory.GetFiles(fflogsDir, "*.json").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+                {
+                    var ds = FflogsReplayDataset.LoadFromFile(file);
+                    var jobKey = string.IsNullOrWhiteSpace(ds.Metadata.Job) ? "WAR" : ds.Metadata.Job;
+                    var jobRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), jobKey);
+                    var rep = FflogsReplayVerifier.Verify(ds, jobRules, jobRegistry.CreateModule(jobKey), snapshot);
+                    AssertEqual(0, rep.IllegalCasts, $"{Path.GetFileName(file)}: expected 0 illegal casts, first={rep.CastViolations.FirstOrDefault()}");
+                }
+            });
+        }
+        else
+        {
+            _skipped++;
+            Console.WriteLine("[SKIP] Optional Local FFLogs Replay Regression (no local data/fflogs/*.json present)");
+        }
+
+        Console.WriteLine($"\n=== PUBLIC TEST SUMMARY: {_passed} passed, {_failed} failed, {_skipped} skipped ===");
+        return _failed == 0 ? 0 : 1;
+    }
+
+    private static GameDataSnapshot BuildSyntheticSnapshot()
+    {
+        var snap = new GameDataSnapshot { GameBuildVersion = "7.x-synthetic" };
+        snap.Actions[52] = new ActionRecord
+        {
+            Id = 52,
+            Name = "战嚎",
+            ClassJobId = 21,
+            ClassJobLevel = 50,
+            Recast100ms = 600,
+            CooldownGroup = 20,
+            MaxCharges = 2,
+        };
+        return snap;
+    }
+
+    private static void Run(string name, Action body)
+    {
+        try
+        {
+            body();
+            _passed++;
+            Console.WriteLine($"[PASS] {name}");
+        }
+        catch (Exception ex)
+        {
+            _failed++;
+            Console.WriteLine($"[FAIL] {name} :: {ex.Message}");
+        }
+    }
+
+    private static void AssertTrue(bool condition, string message)
+    {
+        if (!condition)
+            throw new Exception(message);
+    }
+
+    private static void AssertEqual<T>(T expected, T actual, string message)
+    {
+        if (!EqualityComparer<T>.Default.Equals(expected, actual))
+            throw new Exception($"{message} (expected={expected}, actual={actual})");
+    }
+
+    private static string ResolveRepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "PromeSim.slnx")) || File.Exists(Path.Combine(dir.FullName, "Directory.Build.props")))
+                return dir.FullName;
+            dir = dir.Parent;
+        }
+        return Directory.GetCurrentDirectory();
+    }
+}

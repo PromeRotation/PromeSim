@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>PromeSim.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PromeSim.Core\PromeSim.Core.csproj" />
+    <ProjectReference Include="..\..\src\PromeSim.Data\PromeSim.Data.csproj" />
+    <ProjectReference Include="..\..\src\PromeSim.Jobs\PromeSim.Jobs.csproj" />
+    <ProjectReference Include="..\..\src\PromeSim.HostShim\PromeSim.HostShim.csproj" />
+    <ProjectReference Include="..\..\src\PromeSim.Adapters.Sample\PromeSim.Adapters.Sample.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,515 @@
+{
+  "jobId": 23,
+  "jobAbbreviation": "BRD",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 80,
+  "defaultWeaponDelayMs": 3040,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "97": {
+      "id": 97,
+      "name": "强力射击",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 160 }
+      ]
+    },
+    "16495": {
+      "id": 16495,
+      "name": "爆发射击",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "98": {
+      "id": 98,
+      "name": "直线射击",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "7409": {
+      "id": 7409,
+      "name": "辉煌箭",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1470,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 280 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "100": {
+      "id": 100,
+      "name": "毒咬箭",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1290,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "7406": {
+      "id": 7406,
+      "name": "烈毒咬箭",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1290,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "113": {
+      "id": 113,
+      "name": "风蚀箭",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1290,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 60 }
+      ]
+    },
+    "7407": {
+      "id": 7407,
+      "name": "狂风蚀箭",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1290,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "3560": {
+      "id": 3560,
+      "name": "伶牙俐齿",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "106": {
+      "id": 106,
+      "name": "连珠箭",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 12,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 110 }
+      ]
+    },
+    "25783": {
+      "id": 25783,
+      "name": "百首龙牙箭",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 12,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 140 }
+      ]
+    },
+    "36974": {
+      "id": 36974,
+      "name": "广域群射",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 800,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 140 }
+      ]
+    },
+    "16494": {
+      "id": 16494,
+      "name": "影噬箭",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1160,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "16496": {
+      "id": 16496,
+      "name": "绝峰箭",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1070,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 700 },
+        { "minLevel": 1, "potency": 500 }
+      ]
+    },
+    "25784": {
+      "id": 25784,
+      "name": "爆破箭",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 700 }
+      ]
+    },
+    "36976": {
+      "id": 36976,
+      "name": "共鸣箭",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1160,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 640 }
+      ]
+    },
+    "36977": {
+      "id": 36977,
+      "name": "光明神的返场余音",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1160,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1100 }
+      ]
+    },
+    "101": {
+      "id": 101,
+      "name": "猛者强击",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 15,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "107": {
+      "id": 107,
+      "name": "纷乱箭",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "110": {
+      "id": 110,
+      "name": "失血箭",
+      "isGcd": false,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 10,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 84, "charges": 3 },
+        { "minLevel": 1, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1650,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 130 }
+      ]
+    },
+    "36975": {
+      "id": 36975,
+      "name": "碎心箭",
+      "isGcd": false,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 10,
+      "maxCharges": 3,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1160,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "117": {
+      "id": 117,
+      "name": "死亡箭雨",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 10,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 84, "charges": 3 },
+        { "minLevel": 1, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 800,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "114": {
+      "id": 114,
+      "name": "贤者的叙事谣",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 16,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "116": {
+      "id": 116,
+      "name": "军神的赞美歌",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 17,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3559": {
+      "id": 3559,
+      "name": "放浪神的小步舞曲",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 18,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "118": {
+      "id": 118,
+      "name": "战斗之声",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 19,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3558": {
+      "id": 3558,
+      "name": "九天连箭",
+      "isGcd": false,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 3,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1070,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 260 },
+        { "minLevel": 1, "potency": 240 }
+      ]
+    },
+    "3562": {
+      "id": 3562,
+      "name": "侧风诱导箭",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 530,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 400 },
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "7404": {
+      "id": 7404,
+      "name": "完美音调",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 800,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 360 }
+      ]
+    },
+    "25785": {
+      "id": 25785,
+      "name": "光明神的最终乐章",
+      "isGcd": false,
+      "baseRecastMs": 110000,
+      "cooldownGroup": 14,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "112": {
+      "id": 112,
+      "name": "后跃射击",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 6,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3561": {
+      "id": 3561,
+      "name": "光阴神的礼赞凯歌",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 11,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7405": {
+      "id": 7405,
+      "name": "行吟",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7408": {
+      "id": 7408,
+      "name": "大地神的抒情恋歌",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7541": {
+      "id": 7541,
+      "name": "内丹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7548": {
+      "id": 7548,
+      "name": "亲疏自行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7551": {
+      "id": 7551,
+      "name": "伤头",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 44,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7557": {
+      "id": 7557,
+      "name": "速行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 41,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

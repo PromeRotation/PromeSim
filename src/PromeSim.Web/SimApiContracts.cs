@@ -1,0 +1,213 @@
+using PromeSim.Core.Benchmark;
+using PromeSim.Core.Diagnostics;
+using PromeSim.Core.Engine;
+using PromeSim.Core.Experiments;
+using PromeSim.Core.Plugins;
+
+namespace PromeSim.Web;
+
+public sealed class StatsDto
+{
+    public int Level { get; set; } = 100;
+    public int SkillSpeed { get; set; } = 420;
+    public int CriticalHit { get; set; } = 2850;
+    public int DirectHit { get; set; } = 1350;
+    public int Determination { get; set; } = 2100;
+    public int Tenacity { get; set; } = 750;
+    public int NetworkLockTaxMs { get; set; } = 50;
+    public bool IncludeAutoAttacks { get; set; } = true;
+}
+
+public sealed class DowntimeDto
+{
+    public double StartSec { get; set; }
+    public double EndSec { get; set; }
+    public string Label { get; set; } = "Boss 上天";
+}
+
+public sealed class EncounterDto
+{
+    public string Preset { get; set; } = "raid_3gcd";
+    public int DurationSec { get; set; } = 600;
+    public int TargetCount { get; set; } = 1;
+    public bool EnablePartyBuffs { get; set; } = true;
+    public double PartyBuffFirstSec { get; set; } = 7.5;
+    public double PartyBuffPeriodSec { get; set; } = 120.0;
+    public double PartyBuffDurationSec { get; set; } = 20.0;
+    public List<DowntimeDto>? CustomDowntimes { get; set; }
+}
+
+public sealed class WarAcrConfigDto
+{
+    public string Opener { get; set; } = "lv100";
+    public bool EnablePotion { get; set; } = true;
+    public bool PrePullPotion { get; set; } = false;
+    public bool PrePullOnslaught { get; set; } = false;
+    public bool ReserveOnslaught { get; set; } = true;
+    public int OnslaughtReservedCharges { get; set; } = 1;
+    public float BurstGcdWindow { get; set; } = 1.25f;
+    public int PotionLeadTimeMs { get; set; } = 2500;
+    public float SurgingRefreshLeft { get; set; } = 15.0f;
+    public bool DumpBurstQt { get; set; } = false;
+
+    // PLD 专属参数
+    public bool Align60Qt { get; set; } = true;
+    public bool PrePullHolySpirit { get; set; } = false;
+    public bool PrePullIntervene { get; set; } = false;
+    public int InterveneReservedCharges { get; set; } = 1;
+    public bool SaveResourcesQt { get; set; } = false;
+
+    // DRK 专属参数
+    public bool PrePullPlunge { get; set; } = false;
+    public int HighEndMpReserve { get; set; } = 9600;
+    public int MpOvercapThreshold { get; set; } = 7600;
+    public float DarksideRefreshThreshold { get; set; } = 15.0f;
+    public float ShadowbringerDelayAfterLivingShadowSeconds { get; set; } = 4.5f;
+}
+
+public sealed class SequenceStepDto
+{
+    public uint ActionId { get; set; }
+    public bool IsItem { get; set; }
+    public bool IsGcd { get; set; } = true;
+}
+
+public sealed class SimulateRequest
+{
+    public string Job { get; set; } = "WAR";
+    public string Mode { get; set; } = "acr"; // "acr" | "sequence"
+    public string? AdapterId { get; set; }
+    public string? Label { get; set; }
+    public StatsDto Stats { get; set; } = new();
+    public EncounterDto Encounter { get; set; } = new();
+    public WarAcrConfigDto Acr { get; set; } = new();
+    public List<SequenceStepDto>? Sequence { get; set; }
+}
+
+public sealed class SweepRequest
+{
+    public string Job { get; set; } = "WAR";
+    public string? AdapterId { get; set; }
+    public StatsDto Stats { get; set; } = new();
+    public EncounterDto Encounter { get; set; } = new();
+    public List<int>? SkillSpeedTiers { get; set; }
+    public bool EnablePotion { get; set; } = true;
+}
+
+public sealed class OptimizeRequest
+{
+    public string Job { get; set; } = "WAR";
+    public string? AdapterId { get; set; }
+    public StatsDto Stats { get; set; } = new();
+    public EncounterDto Encounter { get; set; } = new();
+    public int BeamWidth { get; set; } = 48;
+}
+
+public sealed class ExtractRequest
+{
+    public string? SqpackPath { get; set; }
+}
+
+public sealed record TimeWindowDto(long StartMs, long EndMs, string Label);
+
+public sealed record ActionPaletteItem(
+    uint Id,
+    string Name,
+    bool IsGcd,
+    bool IsItem,
+    bool IsAoe,
+    int BaseRecastMs,
+    int MaxCharges,
+    bool GuaranteedCritDh,
+    int BasePotencyLv100,
+    string Category);
+
+public sealed record MetaResponse(
+    string GameBuildVersion,
+    string Language,
+    string DefaultSqpackPath,
+    int LoadedActionCount,
+    IReadOnlyList<ActionPaletteItem> WarPalette,
+    StatsDto DefaultStats,
+    EncounterDto DefaultEncounter,
+    WarAcrConfigDto DefaultAcr,
+    IReadOnlyList<AcrAdapterDescriptor> Adapters,
+    string ActiveAdapterId);
+
+public sealed record AdapterReloadResponse(
+    int LoadedExternalCount,
+    int UnloadedContexts,
+    string ActiveAdapterId,
+    IReadOnlyList<AcrAdapterDescriptor> Adapters,
+    IReadOnlyList<string> Warnings);
+
+public sealed record StatPreviewResponse(
+    int GcdMs,
+    double CritChancePct,
+    double CritMultiplier,
+    double DirectHitChancePct,
+    double DeterminationMultiplier,
+    double TenacityMultiplier);
+
+public sealed record SimulateResponse(
+    SimReport Report,
+    IReadOnlyList<TimeWindowDto> RaidBuffWindows,
+    IReadOnlyList<TimeWindowDto> DowntimeWindows,
+    IReadOnlyList<SequenceStepDto> ExtractedSequence,
+    IReadOnlyList<string> Warnings,
+    IReadOnlyList<RotationDiagnostic> Diagnostics,
+    double ElapsedMs);
+
+public sealed class SuiteRunRequest
+{
+    public string Job { get; set; } = "WAR";
+    public string? AdapterId { get; set; }
+    public string SuiteId { get; set; } = "war_default";
+    public StatsDto Stats { get; set; } = new();
+    public string StatsSource { get; set; } = "Default";
+    public WarAcrConfigDto Acr { get; set; } = new();
+    public bool SaveAsExperiment { get; set; } = false;
+    public string? ExperimentName { get; set; }
+    public string Author { get; set; } = "Human";
+    public string? AuthorNote { get; set; }
+}
+
+public sealed class ReviewDecisionRequest
+{
+    public string? Note { get; set; }
+}
+
+public sealed record SuiteRunApiResponse(
+    SuiteRunResult SuiteResult,
+    ExperimentRecord? SavedExperiment);
+
+public sealed record SweepRowDto(
+    int Rank,
+    string Job,
+    string Label,
+    int SkillSpeed,
+    int GcdMs,
+    string Opener,
+    bool ReserveOnslaught,
+    int OnslaughtReservedCharges,
+    int InterveneReservedCharges,
+    float ShadowbringerDelaySec,
+    double EffectivePotencyPerSecond,
+    double TotalEffectivePotency,
+    double RaidBuffSharePct,
+    double GcdUptimePct,
+    long TotalClipMs,
+    int GaugeOvercapTotal);
+
+public sealed record SweepResponse(
+    string EncounterName,
+    int Count,
+    double ElapsedMs,
+    IReadOnlyList<SweepRowDto> Rows);
+
+public sealed record OptimizeResponse(
+    SimulateResponse Optimal,
+    SimulateResponse AcrBaseline,
+    int EvaluatedStates,
+    double SearchElapsedMs,
+    double AcrVsOptimalPct);

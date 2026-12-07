@@ -1,0 +1,579 @@
+{
+  "jobId": 40,
+  "jobAbbreviation": "SGE",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 0,
+  "defaultWeaponDelayMs": 3200,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "24283": {
+      "id": 24283,
+      "name": "注药",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 64, "potency": 300 },
+        { "minLevel": 54, "potency": 250 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "24306": {
+      "id": 24306,
+      "name": "注药II",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 320 }
+      ]
+    },
+    "24312": {
+      "id": 24312,
+      "name": "注药III",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 380 },
+        { "minLevel": 82, "potency": 330 }
+      ]
+    },
+    "24290": {
+      "id": 24290,
+      "name": "均衡",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24293": {
+      "id": 24293,
+      "name": "均衡注药",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24308": {
+      "id": 24308,
+      "name": "均衡注药II",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24314": {
+      "id": 24314,
+      "name": "均衡注药III",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24297": {
+      "id": 24297,
+      "name": "失衡",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 46, "potency": 160 }
+      ]
+    },
+    "24315": {
+      "id": 24315,
+      "name": "失衡II",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 170 }
+      ]
+    },
+    "37032": {
+      "id": 37032,
+      "name": "均衡失衡",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24289": {
+      "id": 24289,
+      "name": "发炎",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.7,
+      "castMs": 0,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 14,
+      "maxCharges": 2,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 64, "potency": 400 },
+        { "minLevel": 54, "potency": 330 },
+        { "minLevel": 26, "potency": 230 }
+      ]
+    },
+    "24307": {
+      "id": 24307,
+      "name": "发炎II",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "castMs": 0,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 14,
+      "maxCharges": 2,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 490 }
+      ]
+    },
+    "24313": {
+      "id": 24313,
+      "name": "发炎III",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "castMs": 0,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 14,
+      "maxCharges": 2,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 690 }
+      ]
+    },
+    "24304": {
+      "id": 24304,
+      "name": "箭毒",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 300 },
+        { "minLevel": 66, "potency": 240 }
+      ]
+    },
+    "24316": {
+      "id": 24316,
+      "name": "箭毒II",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 380 },
+        { "minLevel": 82, "potency": 330 }
+      ]
+    },
+    "24318": {
+      "id": 24318,
+      "name": "魂灵风息",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.6,
+      "castMs": 1500,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 23,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 380 },
+        { "minLevel": 90, "potency": 330 }
+      ]
+    },
+    "24284": {
+      "id": 24284,
+      "name": "诊断",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24291": {
+      "id": 24291,
+      "name": "均衡诊断",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24286": {
+      "id": 24286,
+      "name": "预后",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24292": {
+      "id": 24292,
+      "name": "均衡预后",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37034": {
+      "id": 37034,
+      "name": "均衡预后II",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24287": {
+      "id": 24287,
+      "name": "复苏",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 8000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37033": {
+      "id": 37033,
+      "name": "心神风息",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 690 }
+      ]
+    },
+    "24309": {
+      "id": 24309,
+      "name": "根素",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 16,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24296": {
+      "id": 24296,
+      "name": "灵橡清汁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24298": {
+      "id": 24298,
+      "name": "坚角清汁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 4,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24299": {
+      "id": 24299,
+      "name": "寄生清汁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 5,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24303": {
+      "id": 24303,
+      "name": "白牛清汁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 8,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24285": {
+      "id": 24285,
+      "name": "心关",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 2,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24288": {
+      "id": 24288,
+      "name": "自生",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24302": {
+      "id": 24302,
+      "name": "自生II",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24294": {
+      "id": 24294,
+      "name": "拯救",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 15,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24295": {
+      "id": 24295,
+      "name": "神翼",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 7,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24300": {
+      "id": 24300,
+      "name": "活化",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24301": {
+      "id": 24301,
+      "name": "消化",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 3,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24305": {
+      "id": 24305,
+      "name": "输血",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24310": {
+      "id": 24310,
+      "name": "整体论",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 19,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24311": {
+      "id": 24311,
+      "name": "泛输血",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "24317": {
+      "id": 24317,
+      "name": "混合",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37035": {
+      "id": 37035,
+      "name": "智慧之爱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 180000,
+      "cooldownGroup": 25,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7568": {
+      "id": 7568,
+      "name": "康复",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7571": {
+      "id": 7571,
+      "name": "营救",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

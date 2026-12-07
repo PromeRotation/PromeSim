@@ -1,0 +1,622 @@
+{
+  "jobId": 20,
+  "jobAbbreviation": "MNK",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 2560,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "53": {
+      "id": 53,
+      "name": "连击",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 220 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "36945": {
+      "id": 36945,
+      "name": "猿舞连击",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 260 }
+      ]
+    },
+    "74": {
+      "id": 74,
+      "name": "双龙脚",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 320 },
+        { "minLevel": 84, "potency": 280 },
+        { "minLevel": 50, "potency": 240 }
+      ]
+    },
+    "54": {
+      "id": 54,
+      "name": "正拳",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 300 },
+        { "minLevel": 4, "potency": 260 }
+      ]
+    },
+    "36946": {
+      "id": 36946,
+      "name": "龙颚正拳",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 340 }
+      ]
+    },
+    "61": {
+      "id": 61,
+      "name": "双掌打",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 420 },
+        { "minLevel": 84, "potency": 380 },
+        { "minLevel": 18, "potency": 340 }
+      ]
+    },
+    "56": {
+      "id": 56,
+      "name": "崩拳",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 330 },
+        { "minLevel": 6, "potency": 290 }
+      ]
+    },
+    "36947": {
+      "id": 36947,
+      "name": "豹袭崩拳",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 370 }
+      ]
+    },
+    "66": {
+      "id": 66,
+      "name": "破碎拳",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 420 },
+        { "minLevel": 84, "potency": 380 },
+        { "minLevel": 30, "potency": 340 }
+      ]
+    },
+    "62": {
+      "id": 62,
+      "name": "破坏神冲",
+      "isGcd": true,
+      "isAoe": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 26, "potency": 110 }
+      ]
+    },
+    "25767": {
+      "id": 25767,
+      "name": "破坏神脚",
+      "isGcd": true,
+      "isAoe": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 120 }
+      ]
+    },
+    "16473": {
+      "id": 16473,
+      "name": "四面脚",
+      "isGcd": true,
+      "isAoe": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 140 }
+      ]
+    },
+    "70": {
+      "id": 70,
+      "name": "地烈劲",
+      "isGcd": true,
+      "isAoe": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 30, "potency": 150 }
+      ]
+    },
+    "4262": {
+      "id": 4262,
+      "name": "演武",
+      "isGcd": true,
+      "isUtility": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16476": {
+      "id": 16476,
+      "name": "六合星导脚",
+      "isGcd": true,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 780 },
+        { "minLevel": 80, "potency": 710 }
+      ]
+    },
+    "25764": {
+      "id": 25764,
+      "name": "必杀技",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600
+    },
+    "3545": {
+      "id": 3545,
+      "name": "苍气炮",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 60, "potency": 800 }
+      ]
+    },
+    "36948": {
+      "id": 36948,
+      "name": "真空波",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 900 }
+      ]
+    },
+    "25765": {
+      "id": 25765,
+      "name": "翻天脚",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 60, "potency": 600 }
+      ]
+    },
+    "25882": {
+      "id": 25882,
+      "name": "爆裂脚",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 60, "potency": 800 }
+      ]
+    },
+    "25768": {
+      "id": 25768,
+      "name": "凤凰舞",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 86, "potency": 900 }
+      ]
+    },
+    "3543": {
+      "id": 3543,
+      "name": "斗魂旋风脚",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 60, "potency": 1200 }
+      ]
+    },
+    "25769": {
+      "id": 25769,
+      "name": "梦幻斗舞",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 1500 },
+        { "minLevel": 90, "potency": 1400 }
+      ]
+    },
+    "36949": {
+      "id": 36949,
+      "name": "绝空拳",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 1040 }
+      ]
+    },
+    "36950": {
+      "id": 36950,
+      "name": "乾坤斗气弹",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.65,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 1400 }
+      ]
+    },
+    "36940": {
+      "id": 36940,
+      "name": "铁山斗气",
+      "isGcd": true,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36941": {
+      "id": 36941,
+      "name": "空鸣斗气",
+      "isGcd": true,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36942": {
+      "id": 36942,
+      "name": "阴阳斗气",
+      "isGcd": true,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36943": {
+      "id": 36943,
+      "name": "万象斗气",
+      "isGcd": true,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25761": {
+      "id": 25761,
+      "name": "铁山靠",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 3,
+      "gaugeCost": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 15, "potency": 180 }
+      ]
+    },
+    "3547": {
+      "id": 3547,
+      "name": "阴阳斗气斩",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 3,
+      "gaugeCost": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 54, "potency": 310 }
+      ]
+    },
+    "25763": {
+      "id": 25763,
+      "name": "空鸣拳",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 10,
+      "gaugeCost": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 40, "potency": 100 }
+      ]
+    },
+    "16474": {
+      "id": 16474,
+      "name": "万象斗气圈",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 10,
+      "gaugeCost": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 74, "potency": 160 }
+      ]
+    },
+    "69": {
+      "id": 69,
+      "name": "震脚",
+      "isGcd": false,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 14,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7395": {
+      "id": 7395,
+      "name": "红莲极意",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7396": {
+      "id": 7396,
+      "name": "义结金兰",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25766": {
+      "id": 25766,
+      "name": "疾风极意",
+      "isGcd": false,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 17,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25762": {
+      "id": 25762,
+      "name": "轻身步法",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 15,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 84, "charges": 3 },
+        { "minLevel": 35, "charges": 2 }
+      ],
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "65": {
+      "id": 65,
+      "name": "真言",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 16,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7394": {
+      "id": 7394,
+      "name": "金刚极意",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36944": {
+      "id": 36944,
+      "name": "金刚周天",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7541": {
+      "id": 7541,
+      "name": "内丹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7542": {
+      "id": 7542,
+      "name": "浴血",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7546": {
+      "id": 7546,
+      "name": "真北",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 46,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7548": {
+      "id": 7548,
+      "name": "亲疏自行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7549": {
+      "id": 7549,
+      "name": "牵制",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 48,
+      "range": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7863": {
+      "id": 7863,
+      "name": "扫腿",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 44,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

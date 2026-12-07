@@ -1,0 +1,588 @@
+{
+  "jobId": 37,
+  "jobAbbreviation": "GNB",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 2800,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "16137": {
+      "id": 16137,
+      "name": "利刃斩",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 300 },
+        { "minLevel": 84, "potency": 200 },
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "16139": {
+      "id": 16139,
+      "name": "残暴弹",
+      "isGcd": true,
+      "comboFromId": 16137,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 240 },
+        { "minLevel": 84, "potency": 160 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 380 },
+        { "minLevel": 84, "potency": 300 },
+        { "minLevel": 1, "potency": 240 }
+      ]
+    },
+    "16145": {
+      "id": 16145,
+      "name": "迅连斩",
+      "isGcd": true,
+      "comboFromId": 16139,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 240 },
+        { "minLevel": 84, "potency": 140 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 460 },
+        { "minLevel": 84, "potency": 360 },
+        { "minLevel": 1, "potency": 320 }
+      ],
+      "comboGaugeDelta": 1,
+      "comboGaugeMinLevel": 30
+    },
+    "16141": {
+      "id": 16141,
+      "name": "恶魔切",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "16149": {
+      "id": 16149,
+      "name": "恶魔杀",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 16141,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 160 }
+      ],
+      "comboGaugeDelta": 1,
+      "comboGaugeMinLevel": 40
+    },
+    "16143": {
+      "id": 16143,
+      "name": "闪雷弹",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "16162": {
+      "id": 16162,
+      "name": "爆发击",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "gaugeCost": 1,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 420 },
+        { "minLevel": 1, "potency": 340 }
+      ]
+    },
+    "16163": {
+      "id": 16163,
+      "name": "命运之环",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "gaugeCost": 1,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "16146": {
+      "id": 16146,
+      "name": "烈牙",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 8,
+      "maxCharges": 2,
+      "range": 3,
+      "gaugeCost": 1,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 440 },
+        { "minLevel": 1, "potency": 330 }
+      ]
+    },
+    "16147": {
+      "id": 16147,
+      "name": "猛兽爪",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 1, "potency": 410 }
+      ]
+    },
+    "16150": {
+      "id": 16150,
+      "name": "凶禽爪",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 560 },
+        { "minLevel": 1, "potency": 490 }
+      ]
+    },
+    "16153": {
+      "id": 16153,
+      "name": "音速破",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 580,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 340 }
+      ]
+    },
+    "25760": {
+      "id": 25760,
+      "name": "倍攻",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.85,
+      "breaksCombo": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "maxCharges": 1,
+      "range": 5,
+      "gaugeCost": 2,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1000 }
+      ]
+    },
+    "36937": {
+      "id": 36937,
+      "name": "崛起之心",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 800 }
+      ]
+    },
+    "36938": {
+      "id": 36938,
+      "name": "支配之心",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 900 }
+      ]
+    },
+    "36939": {
+      "id": 36939,
+      "name": "终结之心",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1000 }
+      ]
+    },
+    "16138": {
+      "id": 16138,
+      "name": "无情",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16164": {
+      "id": 16164,
+      "name": "血壤",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16144": {
+      "id": 16144,
+      "name": "危险领域",
+      "isGcd": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 250 }
+      ]
+    },
+    "16165": {
+      "id": 16165,
+      "name": "爆破领域",
+      "isGcd": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 800 },
+        { "minLevel": 1, "potency": 720 }
+      ]
+    },
+    "16159": {
+      "id": 16159,
+      "name": "弓形冲波",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "16155": {
+      "id": 16155,
+      "name": "续剑",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16156": {
+      "id": 16156,
+      "name": "撕喉",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "16157": {
+      "id": 16157,
+      "name": "裂膛",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 260 },
+        { "minLevel": 1, "potency": 220 }
+      ]
+    },
+    "16158": {
+      "id": 16158,
+      "name": "穿目",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 300 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "25759": {
+      "id": 25759,
+      "name": "超高速",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 180 },
+        { "minLevel": 1, "potency": 140 }
+      ]
+    },
+    "36936": {
+      "id": 36936,
+      "name": "命运之印",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "36934": {
+      "id": 36934,
+      "name": "弹道",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 9,
+      "maxCharges": 2,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16142": {
+      "id": 16142,
+      "name": "王室亲卫",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "32068": {
+      "id": 32068,
+      "name": "解除王室亲卫",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16140": {
+      "id": 16140,
+      "name": "伪装",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 16,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16148": {
+      "id": 16148,
+      "name": "星云",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36935": {
+      "id": 36935,
+      "name": "大星云",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16151": {
+      "id": 16151,
+      "name": "极光",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 20,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 84, "charges": 2 },
+        { "minLevel": 1, "charges": 1 }
+      ],
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16152": {
+      "id": 16152,
+      "name": "超火流星",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 360000,
+      "cooldownGroup": 25,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16160": {
+      "id": 16160,
+      "name": "光之心",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 15,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16161": {
+      "id": 16161,
+      "name": "石之心",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 25000,
+      "cooldownGroup": 6,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25758": {
+      "id": 25758,
+      "name": "刚玉之心",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 25000,
+      "cooldownGroup": 6,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7533": {
+      "id": 7533,
+      "name": "挑衅",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 43,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7531": {
+      "id": 7531,
+      "name": "铁壁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7535": {
+      "id": 7535,
+      "name": "雪仇",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

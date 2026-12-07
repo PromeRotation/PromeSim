@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>PromeSim.Adapters.Sample</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PromeSim.Core\PromeSim.Core.csproj" />
+    <ProjectReference Include="..\PromeSim.Jobs\PromeSim.Jobs.csproj" />
+  </ItemGroup>
+</Project>

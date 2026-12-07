@@ -1,0 +1,613 @@
+{
+  "jobId": 21,
+  "jobAbbreviation": "WAR",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets + calibrated via Lv100 WAR combat logs",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 3360,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "31": {
+      "id": 31,
+      "name": "重劈",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 535,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 240 },
+        { "minLevel": 84, "potency": 200 },
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "37": {
+      "id": 37,
+      "name": "凶残裂",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "comboFromId": 31,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 190 },
+        { "minLevel": 84, "potency": 150 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 340 },
+        { "minLevel": 84, "potency": 300 },
+        { "minLevel": 1, "potency": 250 }
+      ],
+      "comboGaugeDelta": 10,
+      "comboGaugeMinLevel": 35
+    },
+    "42": {
+      "id": 42,
+      "name": "暴风斩",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "comboFromId": 37,
+      "breaksCombo": true,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1516,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 84, "potency": 160 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 84, "potency": 440 },
+        { "minLevel": 1, "potency": 380 }
+      ],
+      "comboGaugeDelta": 20,
+      "comboGaugeMinLevel": 35
+    },
+    "45": {
+      "id": 45,
+      "name": "暴风碎",
+      "isGcd": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "comboFromId": 37,
+      "breaksCombo": true,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1650,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 84, "potency": 160 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 84, "potency": 440 },
+        { "minLevel": 1, "potency": 380 }
+      ],
+      "comboGaugeDelta": 10,
+      "comboGaugeMinLevel": 35,
+      "comboStatusGrants": [
+        {
+          "statusId": 2677,
+          "name": "战场风暴",
+          "durationMs": 30000,
+          "maxDurationMs": 60000,
+          "extendExisting": true,
+          "timing": 0,
+          "initialGraceMs": 1610,
+          "damageMultiplier": 1.10
+        }
+      ]
+    },
+    "46": {
+      "id": 46,
+      "name": "飞斧",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 713,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "41": {
+      "id": 41,
+      "name": "超压斧",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": true,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 110 }
+      ]
+    },
+    "16462": {
+      "id": 16462,
+      "name": "秘银暴风",
+      "isGcd": true,
+      "isAoe": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "comboFromId": 41,
+      "breaksCombo": true,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 490,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 140 }
+      ],
+      "comboGaugeDelta": 20,
+      "comboGaugeMinLevel": 74,
+      "comboStatusGrants": [
+        {
+          "statusId": 2677,
+          "name": "战场风暴",
+          "durationMs": 30000,
+          "maxDurationMs": 60000,
+          "extendExisting": true,
+          "timing": 0,
+          "initialGraceMs": 490,
+          "damageMultiplier": 1.10
+        }
+      ]
+    },
+    "49": {
+      "id": 49,
+      "name": "原初之魂",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 330 }
+      ]
+    },
+    "3549": {
+      "id": 3549,
+      "name": "裂石飞环",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 580 },
+        { "minLevel": 54, "potency": 520 }
+      ]
+    },
+    "51": {
+      "id": 51,
+      "name": "钢铁旋风",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 160 }
+      ]
+    },
+    "3550": {
+      "id": 3550,
+      "name": "地毁人亡",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "16465": {
+      "id": 16465,
+      "name": "狂魂",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "gaugeCost": 50,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 757,
+      "potencyByLevel": [
+        { "minLevel": 80, "potency": 700 }
+      ]
+    },
+    "16463": {
+      "id": 16463,
+      "name": "混沌旋风",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "gaugeCost": 50,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1430,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 200 }
+      ]
+    },
+    "25753": {
+      "id": 25753,
+      "name": "蛮荒崩裂",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "aoeFalloffMultiplier": 0.5,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "animationLockMs": 1150,
+      "applicationDelayMs": 1160,
+      "potencyByLevel": [
+        { "minLevel": 90, "potency": 720 }
+      ]
+    },
+    "36925": {
+      "id": 36925,
+      "name": "尽毁",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "aoeFalloffMultiplier": 0.5,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1025,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 800 }
+      ]
+    },
+    "38": {
+      "id": 38,
+      "name": "狂暴",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7389": {
+      "id": 7389,
+      "name": "原初的解放",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "52": {
+      "id": 52,
+      "name": "战嚎",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 20,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7386": {
+      "id": 7386,
+      "name": "猛攻",
+      "isGcd": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 8,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 88, "charges": 3 },
+        { "minLevel": 62, "charges": 2 }
+      ],
+      "range": 20,
+      "animationLockMs": 650,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 62, "potency": 150 }
+      ]
+    },
+    "7387": {
+      "id": 7387,
+      "name": "动乱",
+      "isGcd": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 9,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 624,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 420 },
+        { "minLevel": 64, "potency": 400 }
+      ]
+    },
+    "25752": {
+      "id": 25752,
+      "name": "群山隆起",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 9,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 660,
+      "potencyByLevel": [
+        { "minLevel": 86, "potency": 150 }
+      ]
+    },
+    "36924": {
+      "id": 36924,
+      "name": "原初的怒震",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1159,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 700 }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "name": "冲刺",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 56,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "40": {
+      "id": 40,
+      "name": "战栗",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 16,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "43": {
+      "id": 43,
+      "name": "死斗",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 240000,
+      "cooldownGroup": 25,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "44": {
+      "id": 44,
+      "name": "复仇",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "48": {
+      "id": 48,
+      "name": "守护",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "32066": {
+      "id": 32066,
+      "name": "解除守护",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3551": {
+      "id": 3551,
+      "name": "原初的直觉",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 25000,
+      "cooldownGroup": 7,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3552": {
+      "id": 3552,
+      "name": "泰然自若",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 14,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7388": {
+      "id": 7388,
+      "name": "摆脱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 15,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7531": {
+      "id": 7531,
+      "name": "铁壁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7533": {
+      "id": 7533,
+      "name": "挑衅",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 43,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7535": {
+      "id": 7535,
+      "name": "雪仇",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7537": {
+      "id": 7537,
+      "name": "退避",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7538": {
+      "id": 7538,
+      "name": "插言",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 44,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7540": {
+      "id": 7540,
+      "name": "下踢",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 25000,
+      "cooldownGroup": 42,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7548": {
+      "id": 7548,
+      "name": "亲疏自行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16464": {
+      "id": 16464,
+      "name": "原初的勇猛",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 25000,
+      "cooldownGroup": 7,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25751": {
+      "id": 25751,
+      "name": "原初的血气",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 25000,
+      "cooldownGroup": 7,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36923": {
+      "id": 36923,
+      "name": "戮罪",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

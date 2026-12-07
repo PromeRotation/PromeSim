@@ -1,0 +1,674 @@
+{
+  "jobId": 34,
+  "jobAbbreviation": "SAM",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 2640,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "7477": {
+      "id": 7477,
+      "name": "刃风",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 66, "potency": 200 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "36963": {
+      "id": 36963,
+      "name": "晓风",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 240 }
+      ]
+    },
+    "7478": {
+      "id": 7478,
+      "name": "阵风",
+      "isGcd": true,
+      "comboFromId": 7477,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 140 },
+        { "minLevel": 66, "potency": 120 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 300 },
+        { "minLevel": 66, "potency": 280 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "7479": {
+      "id": 7479,
+      "name": "士风",
+      "isGcd": true,
+      "comboFromId": 7477,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 140 },
+        { "minLevel": 66, "potency": 120 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 300 },
+        { "minLevel": 66, "potency": 280 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "7480": {
+      "id": 7480,
+      "name": "雪风",
+      "isGcd": true,
+      "comboFromId": 7477,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 160 },
+        { "minLevel": 84, "potency": 110 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 340 },
+        { "minLevel": 84, "potency": 290 },
+        { "minLevel": 1, "potency": 280 }
+      ]
+    },
+    "7481": {
+      "id": 7481,
+      "name": "月光",
+      "isGcd": true,
+      "comboFromId": 7478,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 210 },
+        { "minLevel": 84, "potency": 160 },
+        { "minLevel": 1, "potency": 150 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 420 },
+        { "minLevel": 84, "potency": 370 },
+        { "minLevel": 1, "potency": 360 }
+      ]
+    },
+    "7482": {
+      "id": 7482,
+      "name": "花车",
+      "isGcd": true,
+      "comboFromId": 7479,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 210 },
+        { "minLevel": 84, "potency": 160 },
+        { "minLevel": 1, "potency": 150 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 420 },
+        { "minLevel": 84, "potency": 370 },
+        { "minLevel": 1, "potency": 360 }
+      ]
+    },
+    "7483": {
+      "id": 7483,
+      "name": "风雅",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 90 }
+      ]
+    },
+    "25780": {
+      "id": 25780,
+      "name": "风光",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "7484": {
+      "id": 7484,
+      "name": "满月",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 7483,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "7485": {
+      "id": 7485,
+      "name": "樱花",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 7483,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "7486": {
+      "id": 7486,
+      "name": "燕飞",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 710,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "7867": {
+      "id": 7867,
+      "name": "居合术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7489": {
+      "id": 7489,
+      "name": "彼岸花",
+      "isGcd": true,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "7488": {
+      "id": 7488,
+      "name": "天下五剑",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "7487": {
+      "id": 7487,
+      "name": "纷乱雪月花",
+      "isGcd": true,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "guaranteedCrit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 680 },
+        { "minLevel": 1, "potency": 620 }
+      ]
+    },
+    "36965": {
+      "id": 36965,
+      "name": "天道五剑",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 410 }
+      ]
+    },
+    "36966": {
+      "id": 36966,
+      "name": "天道雪月花",
+      "isGcd": true,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "guaranteedCrit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1100 }
+      ]
+    },
+    "16483": {
+      "id": 16483,
+      "name": "燕回返",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16485": {
+      "id": 16485,
+      "name": "回返五剑",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "16486": {
+      "id": 16486,
+      "name": "回返雪月花",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "guaranteedCrit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 680 },
+        { "minLevel": 1, "potency": 620 }
+      ]
+    },
+    "36967": {
+      "id": 36967,
+      "name": "天道回返五剑",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 410 }
+      ]
+    },
+    "36968": {
+      "id": 36968,
+      "name": "天道回返雪月花",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 6,
+      "guaranteedCrit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1100 }
+      ]
+    },
+    "25781": {
+      "id": 25781,
+      "name": "奥义斩浪",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.60,
+      "breaksCombo": false,
+      "castMs": 1300,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "guaranteedCrit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 1000 },
+        { "minLevel": 1, "potency": 860 }
+      ]
+    },
+    "25782": {
+      "id": 25782,
+      "name": "回返斩浪",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.60,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "guaranteedCrit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 1000 },
+        { "minLevel": 1, "potency": 860 }
+      ]
+    },
+    "7490": {
+      "id": 7490,
+      "name": "必杀剑·震天",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 3,
+      "gaugeCost": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 250 }
+      ]
+    },
+    "7491": {
+      "id": 7491,
+      "name": "必杀剑·九天",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 5,
+      "gaugeCost": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "7492": {
+      "id": 7492,
+      "name": "必杀剑·晓天",
+      "isGcd": false,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 5,
+      "range": 20,
+      "gaugeCost": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "7493": {
+      "id": 7493,
+      "name": "必杀剑·夜天",
+      "isGcd": false,
+      "baseRecastMs": 10000,
+      "cooldownGroup": 6,
+      "range": 5,
+      "gaugeCost": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "7496": {
+      "id": 7496,
+      "name": "必杀剑·红莲",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 22,
+      "range": 10,
+      "gaugeCost": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 400 }
+      ]
+    },
+    "16481": {
+      "id": 16481,
+      "name": "必杀剑·闪影",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 22,
+      "range": 3,
+      "gaugeCost": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 800 }
+      ]
+    },
+    "16482": {
+      "id": 16482,
+      "name": "意气冲天",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16487": {
+      "id": 16487,
+      "name": "照破",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.60,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 8,
+      "range": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 640 },
+        { "minLevel": 1, "potency": 560 }
+      ]
+    },
+    "36964": {
+      "id": 36964,
+      "name": "残心",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.60,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 8,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 940 }
+      ]
+    },
+    "7499": {
+      "id": 7499,
+      "name": "明镜止水",
+      "isGcd": false,
+      "baseRecastMs": 55000,
+      "cooldownGroup": 19,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 76, "charges": 2 },
+        { "minLevel": 1, "charges": 1 }
+      ],
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7495": {
+      "id": 7495,
+      "name": "叶隐",
+      "isGcd": false,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 4,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7497": {
+      "id": 7497,
+      "name": "默想",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7498": {
+      "id": 7498,
+      "name": "心眼",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 7,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36962": {
+      "id": 36962,
+      "name": "天眼通",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 15000,
+      "cooldownGroup": 7,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7546": {
+      "id": 7546,
+      "name": "真北",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 46,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7549": {
+      "id": 7549,
+      "name": "牵制",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 48,
+      "range": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7541": {
+      "id": 7541,
+      "name": "内丹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7542": {
+      "id": 7542,
+      "name": "浴血",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

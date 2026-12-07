@@ -1,0 +1,711 @@
+{
+  "jobId": 42,
+  "jobAbbreviation": "PCT",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 3280,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "34650": {
+      "id": 34650,
+      "name": "火炎之红",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 490 },
+        { "minLevel": 84, "potency": 420 },
+        { "minLevel": 74, "potency": 380 },
+        { "minLevel": 54, "potency": 310 },
+        { "minLevel": 1, "potency": 250 }
+      ]
+    },
+    "34651": {
+      "id": 34651,
+      "name": "疾风之绿",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 530 },
+        { "minLevel": 84, "potency": 460 },
+        { "minLevel": 74, "potency": 420 },
+        { "minLevel": 54, "potency": 350 },
+        { "minLevel": 5, "potency": 280 }
+      ]
+    },
+    "34652": {
+      "id": 34652,
+      "name": "流水之蓝",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 570 },
+        { "minLevel": 84, "potency": 500 },
+        { "minLevel": 74, "potency": 460 },
+        { "minLevel": 54, "potency": 390 },
+        { "minLevel": 15, "potency": 320 }
+      ]
+    },
+    "34653": {
+      "id": 34653,
+      "name": "冰结之蓝青",
+      "isGcd": true,
+      "castMs": 2300,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 860 },
+        { "minLevel": 84, "potency": 750 },
+        { "minLevel": 74, "potency": 680 },
+        { "minLevel": 60, "potency": 560 }
+      ]
+    },
+    "34654": {
+      "id": 34654,
+      "name": "飞石之纯黄",
+      "isGcd": true,
+      "castMs": 2300,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 900 },
+        { "minLevel": 84, "potency": 790 },
+        { "minLevel": 74, "potency": 720 },
+        { "minLevel": 60, "potency": 600 }
+      ]
+    },
+    "34655": {
+      "id": 34655,
+      "name": "闪雷之品红",
+      "isGcd": true,
+      "castMs": 2300,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 940 },
+        { "minLevel": 84, "potency": 830 },
+        { "minLevel": 74, "potency": 760 },
+        { "minLevel": 60, "potency": 640 }
+      ]
+    },
+    "34656": {
+      "id": 34656,
+      "name": "烈炎之红",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 180 },
+        { "minLevel": 74, "potency": 150 },
+        { "minLevel": 25, "potency": 120 }
+      ]
+    },
+    "34657": {
+      "id": 34657,
+      "name": "烈风之绿",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 200 },
+        { "minLevel": 74, "potency": 170 },
+        { "minLevel": 35, "potency": 140 }
+      ]
+    },
+    "34658": {
+      "id": 34658,
+      "name": "激水之蓝",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 74, "potency": 190 },
+        { "minLevel": 45, "potency": 170 }
+      ]
+    },
+    "34659": {
+      "id": 34659,
+      "name": "冰冻之蓝青",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 2300,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 360 },
+        { "minLevel": 74, "potency": 330 },
+        { "minLevel": 60, "potency": 270 }
+      ]
+    },
+    "34660": {
+      "id": 34660,
+      "name": "坚石之纯黄",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 2300,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 380 },
+        { "minLevel": 74, "potency": 350 },
+        { "minLevel": 60, "potency": 290 }
+      ]
+    },
+    "34661": {
+      "id": 34661,
+      "name": "震雷之品红",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 2300,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 400 },
+        { "minLevel": 74, "potency": 370 },
+        { "minLevel": 60, "potency": 310 }
+      ]
+    },
+    "34662": {
+      "id": 34662,
+      "name": "神圣之白",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.35,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 570 },
+        { "minLevel": 84, "potency": 500 },
+        { "minLevel": 80, "potency": 460 }
+      ]
+    },
+    "34663": {
+      "id": 34663,
+      "name": "彗星之黑",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.35,
+      "castMs": 0,
+      "baseRecastMs": 3300,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 940 },
+        { "minLevel": 90, "potency": 830 }
+      ]
+    },
+    "34678": {
+      "id": 34678,
+      "name": "重锤敲章",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 560 },
+        { "minLevel": 84, "potency": 540 },
+        { "minLevel": 74, "potency": 500 },
+        { "minLevel": 54, "potency": 420 },
+        { "minLevel": 50, "potency": 300 }
+      ]
+    },
+    "34679": {
+      "id": 34679,
+      "name": "重锤掠刷",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 580 },
+        { "minLevel": 86, "potency": 560 }
+      ]
+    },
+    "34680": {
+      "id": 34680,
+      "name": "重锤抛光",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 600 },
+        { "minLevel": 86, "potency": 580 }
+      ]
+    },
+    "34681": {
+      "id": 34681,
+      "name": "天星棱光",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 1100 }
+      ]
+    },
+    "34688": {
+      "id": 34688,
+      "name": "彩虹点滴",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.15,
+      "castMs": 4000,
+      "baseRecastMs": 6000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 1000 }
+      ]
+    },
+    "34689": {
+      "id": 34689,
+      "name": "动物彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34690": {
+      "id": 34690,
+      "name": "武器彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34691": {
+      "id": 34691,
+      "name": "风景彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34664": {
+      "id": 34664,
+      "name": "绒球彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34665": {
+      "id": 34665,
+      "name": "翅膀彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34666": {
+      "id": 34666,
+      "name": "兽爪彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34667": {
+      "id": 34667,
+      "name": "尖牙彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34668": {
+      "id": 34668,
+      "name": "重锤彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34669": {
+      "id": 34669,
+      "name": "星空彩绘",
+      "isGcd": true,
+      "castMs": 3000,
+      "baseRecastMs": 4000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "35347": {
+      "id": 35347,
+      "name": "动物构想",
+      "isGcd": false,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 19,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 96, "charges": 3 },
+        { "minLevel": 30, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "35348": {
+      "id": 35348,
+      "name": "武器构想",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 20,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 86, "charges": 2 },
+        { "minLevel": 50, "charges": 1 }
+      ],
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "35349": {
+      "id": 35349,
+      "name": "风景构想",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34670": {
+      "id": 34670,
+      "name": "绒球构想",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 19,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 96, "charges": 3 },
+        { "minLevel": 30, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 800 },
+        { "minLevel": 54, "potency": 700 },
+        { "minLevel": 30, "potency": 400 }
+      ]
+    },
+    "34671": {
+      "id": 34671,
+      "name": "翅膀构想",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 19,
+      "maxCharges": 2,
+      "chargesByLevel": [
+        { "minLevel": 96, "charges": 3 },
+        { "minLevel": 30, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 800 },
+        { "minLevel": 54, "potency": 700 },
+        { "minLevel": 30, "potency": 400 }
+      ]
+    },
+    "34672": {
+      "id": 34672,
+      "name": "兽爪构想",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 19,
+      "maxCharges": 3,
+      "chargesByLevel": [
+        { "minLevel": 96, "charges": 3 },
+        { "minLevel": 30, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 800 }
+      ]
+    },
+    "34673": {
+      "id": 34673,
+      "name": "尖牙构想",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 19,
+      "maxCharges": 3,
+      "chargesByLevel": [
+        { "minLevel": 96, "charges": 3 },
+        { "minLevel": 30, "charges": 2 }
+      ],
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 800 }
+      ]
+    },
+    "34674": {
+      "id": 34674,
+      "name": "重锤构想",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 20,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 86, "charges": 2 },
+        { "minLevel": 50, "charges": 1 }
+      ],
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34675": {
+      "id": 34675,
+      "name": "星空构想",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34676": {
+      "id": 34676,
+      "name": "莫古力激流",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 1000 },
+        { "minLevel": 54, "potency": 800 },
+        { "minLevel": 30, "potency": 500 }
+      ]
+    },
+    "34677": {
+      "id": 34677,
+      "name": "马蒂恩惩罚",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.30,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 1100 }
+      ]
+    },
+    "34683": {
+      "id": 34683,
+      "name": "减色混合",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34684": {
+      "id": 34684,
+      "name": "速涂",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 6,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34685": {
+      "id": 34685,
+      "name": "坦培拉涂层",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "34686": {
+      "id": 34686,
+      "name": "油性坦培拉涂层",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7560": {
+      "id": 7560,
+      "name": "昏乱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

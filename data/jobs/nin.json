@@ -1,0 +1,845 @@
+{
+  "jobId": 30,
+  "jobAbbreviation": "NIN",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 2560,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "2240": {
+      "id": 2240,
+      "name": "双刃旋",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 300 },
+        { "minLevel": 84, "potency": 220 },
+        { "minLevel": 1, "potency": 180 }
+      ]
+    },
+    "2242": {
+      "id": 2242,
+      "name": "绝风",
+      "isGcd": true,
+      "comboFromId": 2240,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 240 },
+        { "minLevel": 84, "potency": 160 },
+        { "minLevel": 74, "potency": 120 },
+        { "minLevel": 4, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 400 },
+        { "minLevel": 84, "potency": 320 },
+        { "minLevel": 74, "potency": 280 },
+        { "minLevel": 4, "potency": 260 }
+      ]
+    },
+    "2255": {
+      "id": 2255,
+      "name": "旋风刃",
+      "isGcd": true,
+      "comboFromId": 2242,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 280 },
+        { "minLevel": 74, "potency": 280 },
+        { "minLevel": 26, "potency": 160 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 460 },
+        { "minLevel": 74, "potency": 380 },
+        { "minLevel": 26, "potency": 340 }
+      ]
+    },
+    "3563": {
+      "id": 3563,
+      "name": "强甲破点突",
+      "isGcd": true,
+      "comboFromId": 2242,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 300 },
+        { "minLevel": 74, "potency": 200 },
+        { "minLevel": 54, "potency": 160 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 74, "potency": 400 },
+        { "minLevel": 54, "potency": 360 }
+      ]
+    },
+    "2254": {
+      "id": 2254,
+      "name": "血雨飞花",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 38, "potency": 100 }
+      ]
+    },
+    "16488": {
+      "id": 16488,
+      "name": "八卦无刃杀",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 2254,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 52, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 52, "potency": 120 }
+      ]
+    },
+    "2247": {
+      "id": 2247,
+      "name": "飞刀",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 84, "potency": 200 },
+        { "minLevel": 15, "potency": 120 }
+      ]
+    },
+    "25774": {
+      "id": 25774,
+      "name": "残影镰鼬",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 700 }
+      ]
+    },
+    "25777": {
+      "id": 25777,
+      "name": "月影雷兽爪",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 700 },
+        { "minLevel": 90, "potency": 560 }
+      ]
+    },
+    "25778": {
+      "id": 25778,
+      "name": "月影雷兽牙",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 700 },
+        { "minLevel": 90, "potency": 560 }
+      ]
+    },
+    "2259": {
+      "id": 2259,
+      "name": "天之印",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 4,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 500,
+      "applicationDelayMs": 0
+    },
+    "2261": {
+      "id": 2261,
+      "name": "地之印",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 4,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 500,
+      "applicationDelayMs": 0
+    },
+    "2263": {
+      "id": 2263,
+      "name": "人之印",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 4,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 500,
+      "applicationDelayMs": 0
+    },
+    "18805": {
+      "id": 18805,
+      "name": "天之印",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 500,
+      "applicationDelayMs": 0
+    },
+    "18806": {
+      "id": 18806,
+      "name": "地之印",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 500,
+      "applicationDelayMs": 0
+    },
+    "18807": {
+      "id": 18807,
+      "name": "人之印",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 500,
+      "applicationDelayMs": 0
+    },
+    "2260": {
+      "id": 2260,
+      "name": "忍术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600
+    },
+    "2265": {
+      "id": 2265,
+      "name": "风魔手里剑",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 30, "potency": 450 }
+      ]
+    },
+    "2266": {
+      "id": 2266,
+      "name": "火遁之术",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 35, "potency": 350 }
+      ]
+    },
+    "2267": {
+      "id": 2267,
+      "name": "雷遁之术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 740 },
+        { "minLevel": 35, "potency": 650 }
+      ]
+    },
+    "2268": {
+      "id": 2268,
+      "name": "冰遁之术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 350 }
+      ]
+    },
+    "2269": {
+      "id": 2269,
+      "name": "风遁之术",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 240 }
+      ]
+    },
+    "2270": {
+      "id": 2270,
+      "name": "土遁之术",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600
+    },
+    "2271": {
+      "id": 2271,
+      "name": "水遁之术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 580 },
+        { "minLevel": 45, "potency": 500 }
+      ]
+    },
+    "2272": {
+      "id": 2272,
+      "name": "通灵之术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16491": {
+      "id": 16491,
+      "name": "劫火灭却之术",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 76, "potency": 850 }
+      ]
+    },
+    "16492": {
+      "id": 16492,
+      "name": "冰晶乱流之术",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 76, "potency": 1300 }
+      ]
+    },
+    "18873": {
+      "id": 18873,
+      "name": "风魔手里剑(天地人)",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 30, "potency": 450 }
+      ]
+    },
+    "18874": {
+      "id": 18874,
+      "name": "风魔手里剑(天地人)",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 30, "potency": 450 }
+      ]
+    },
+    "18875": {
+      "id": 18875,
+      "name": "风魔手里剑(天地人)",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 30, "potency": 450 }
+      ]
+    },
+    "18876": {
+      "id": 18876,
+      "name": "火遁之术(天地人)",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 35, "potency": 350 }
+      ]
+    },
+    "18877": {
+      "id": 18877,
+      "name": "雷遁之术(天地人)",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 740 },
+        { "minLevel": 35, "potency": 650 }
+      ]
+    },
+    "18878": {
+      "id": 18878,
+      "name": "冰遁之术(天地人)",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 350 }
+      ]
+    },
+    "18879": {
+      "id": 18879,
+      "name": "风遁之术(天地人)",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 240 }
+      ]
+    },
+    "18880": {
+      "id": 18880,
+      "name": "土遁之术(天地人)",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600
+    },
+    "18881": {
+      "id": 18881,
+      "name": "水遁之术(天地人)",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 580 },
+        { "minLevel": 45, "potency": 500 }
+      ]
+    },
+    "2248": {
+      "id": 2248,
+      "name": "夺取",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 15, "potency": 150 }
+      ]
+    },
+    "36957": {
+      "id": 36957,
+      "name": "介毒之术",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 66, "potency": 400 }
+      ]
+    },
+    "2258": {
+      "id": 2258,
+      "name": "攻其不备",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 9,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 18, "potency": 400 }
+      ]
+    },
+    "36958": {
+      "id": 36958,
+      "name": "百雷铳",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 9,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 700 }
+      ]
+    },
+    "2246": {
+      "id": 2246,
+      "name": "断绝",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 40, "potency": 200 }
+      ]
+    },
+    "3566": {
+      "id": 3566,
+      "name": "梦幻三段",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 56, "potency": 540 }
+      ]
+    },
+    "2264": {
+      "id": 2264,
+      "name": "生杀予夺",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7403": {
+      "id": 7403,
+      "name": "天地人",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36961": {
+      "id": 36961,
+      "name": "天理人道",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 1100 }
+      ]
+    },
+    "16489": {
+      "id": 16489,
+      "name": "命水",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 19,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16493": {
+      "id": 16493,
+      "name": "分身之术",
+      "isGcd": false,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 15,
+      "range": 0,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7402": {
+      "id": 7402,
+      "name": "六道轮回",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 3,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 400 },
+        { "minLevel": 68, "potency": 350 }
+      ]
+    },
+    "36960": {
+      "id": 36960,
+      "name": "是生灭法",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 3,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 700 }
+      ]
+    },
+    "7401": {
+      "id": 7401,
+      "name": "通灵之术·大虾蟆",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 25,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 62, "potency": 250 }
+      ]
+    },
+    "36959": {
+      "id": 36959,
+      "name": "通灵之术·虾蟆仙",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 25,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 400 }
+      ]
+    },
+    "2245": {
+      "id": 2245,
+      "name": "隐遁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 3,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "2241": {
+      "id": 2241,
+      "name": "残影",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "2262": {
+      "id": 2262,
+      "name": "缩地",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 16,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 74, "charges": 2 },
+        { "minLevel": 40, "charges": 1 }
+      ],
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7541": {
+      "id": 7541,
+      "name": "内丹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7542": {
+      "id": 7542,
+      "name": "浴血",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7546": {
+      "id": 7546,
+      "name": "真北",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 45000,
+      "cooldownGroup": 46,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7548": {
+      "id": 7548,
+      "name": "亲疏自行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7549": {
+      "id": 7549,
+      "name": "牵制",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 48,
+      "range": 10,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7863": {
+      "id": 7863,
+      "name": "扫腿",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 44,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

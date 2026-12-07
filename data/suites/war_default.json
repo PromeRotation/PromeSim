@@ -1,0 +1,49 @@
+{
+  "suiteId": "war_default",
+  "name": "WAR 默认核心套件 (10m 木桩 + 2GCD/3GCD 严格120s团辅)",
+  "jobAbbreviation": "WAR",
+  "gatePolicy": {
+    "minCompositeGainPct": 0.0,
+    "maxSingleScenarioRegressionPct": -0.30,
+    "maxClipIncreaseMs": 100,
+    "allowOvercapIncrease": false
+  },
+  "scenarios": [
+    {
+      "id": "dummy_600",
+      "name": "木桩 10 分钟",
+      "weight": 1.0,
+      "durationSec": 600,
+      "targetCount": 1,
+      "enablePartyBuffs": false,
+      "partyBuffFirstSec": 0,
+      "partyBuffPeriodSec": 120,
+      "partyBuffDurationSec": 20,
+      "downtimes": []
+    },
+    {
+      "id": "raid_2gcd_600",
+      "name": "2m 团辅 · 2GCD 开团辅 (严格120s对齐)",
+      "weight": 1.2,
+      "durationSec": 600,
+      "targetCount": 1,
+      "enablePartyBuffs": true,
+      "partyBuffFirstSec": 5.0,
+      "partyBuffPeriodSec": 120.0,
+      "partyBuffDurationSec": 20.0,
+      "downtimes": []
+    },
+    {
+      "id": "raid_3gcd_600",
+      "name": "2m 团辅 · 3GCD 开团辅 (严格120s对齐)",
+      "weight": 1.2,
+      "durationSec": 600,
+      "targetCount": 1,
+      "enablePartyBuffs": true,
+      "partyBuffFirstSec": 7.5,
+      "partyBuffPeriodSec": 120.0,
+      "partyBuffDurationSec": 20.0,
+      "downtimes": []
+    }
+  ]
+}

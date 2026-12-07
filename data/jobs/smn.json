@@ -1,0 +1,867 @@
+{
+  "jobId": 27,
+  "jobAbbreviation": "SMN",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 3120,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "163": {
+      "id": 163,
+      "name": "毁灭",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 240 }
+      ]
+    },
+    "172": {
+      "id": 172,
+      "name": "毁坏",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 30, "potency": 270 }
+      ]
+    },
+    "3579": {
+      "id": 3579,
+      "name": "毁荡",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 400 },
+        { "minLevel": 84, "potency": 310 },
+        { "minLevel": 54, "potency": 300 }
+      ]
+    },
+    "7426": {
+      "id": 7426,
+      "name": "毁绝",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 520 },
+        { "minLevel": 62, "potency": 430 }
+      ]
+    },
+    "16511": {
+      "id": 16511,
+      "name": "迸裂",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 26, "potency": 100 }
+      ]
+    },
+    "25826": {
+      "id": 25826,
+      "name": "三重灾祸",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 74, "potency": 120 }
+      ]
+    },
+    "25800": {
+      "id": 25800,
+      "name": "以太蓄能",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3581": {
+      "id": 3581,
+      "name": "龙神附体",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7427": {
+      "id": 7427,
+      "name": "龙神召唤",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25831": {
+      "id": 25831,
+      "name": "不死鸟召唤",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36992": {
+      "id": 36992,
+      "name": "烈日龙神召唤",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 10,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25820": {
+      "id": 25820,
+      "name": "星极脉冲",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 58, "potency": 440 }
+      ]
+    },
+    "25821": {
+      "id": 25821,
+      "name": "星极核爆",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 58, "potency": 180 }
+      ]
+    },
+    "16514": {
+      "id": 16514,
+      "name": "灵泉之炎",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 580 },
+        { "minLevel": 80, "potency": 540 }
+      ]
+    },
+    "16515": {
+      "id": 16515,
+      "name": "炼狱之炎",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 80, "potency": 240 }
+      ]
+    },
+    "36994": {
+      "id": 36994,
+      "name": "灵极脉冲",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 640 }
+      ]
+    },
+    "36995": {
+      "id": 36995,
+      "name": "灵极核爆",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 300 }
+      ]
+    },
+    "25802": {
+      "id": 25802,
+      "name": "红宝石召唤",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 6, "potency": 400 }
+      ]
+    },
+    "25803": {
+      "id": 25803,
+      "name": "黄宝石召唤",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 15, "potency": 400 }
+      ]
+    },
+    "25804": {
+      "id": 25804,
+      "name": "绿宝石召唤",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 22, "potency": 400 }
+      ]
+    },
+    "25805": {
+      "id": 25805,
+      "name": "火神召唤",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 50, "potency": 600 },
+        { "minLevel": 30, "potency": 500 }
+      ]
+    },
+    "25806": {
+      "id": 25806,
+      "name": "土神召唤",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 50, "potency": 600 },
+        { "minLevel": 35, "potency": 500 }
+      ]
+    },
+    "25807": {
+      "id": 25807,
+      "name": "风神召唤",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 50, "potency": 600 },
+        { "minLevel": 45, "potency": 100 }
+      ]
+    },
+    "25838": {
+      "id": 25838,
+      "name": "火神召唤II",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 800 },
+        { "minLevel": 90, "potency": 750 }
+      ]
+    },
+    "25839": {
+      "id": 25839,
+      "name": "土神召唤II",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 800 },
+        { "minLevel": 90, "potency": 750 }
+      ]
+    },
+    "25840": {
+      "id": 25840,
+      "name": "风神召唤II",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 800 },
+        { "minLevel": 90, "potency": 750 }
+      ]
+    },
+    "25883": {
+      "id": 25883,
+      "name": "宝石耀",
+      "isGcd": true,
+      "castMs": 2500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600
+    },
+    "25884": {
+      "id": 25884,
+      "name": "宝石辉",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 2500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600
+    },
+    "25823": {
+      "id": 25823,
+      "name": "红宝石之仪",
+      "isGcd": true,
+      "castMs": 2800,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 620 },
+        { "minLevel": 84, "potency": 510 },
+        { "minLevel": 72, "potency": 480 }
+      ]
+    },
+    "25824": {
+      "id": 25824,
+      "name": "黄宝石之仪",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 340 },
+        { "minLevel": 84, "potency": 330 },
+        { "minLevel": 72, "potency": 320 }
+      ]
+    },
+    "25825": {
+      "id": 25825,
+      "name": "绿宝石之仪",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 280 },
+        { "minLevel": 84, "potency": 230 },
+        { "minLevel": 72, "potency": 220 }
+      ]
+    },
+    "25832": {
+      "id": 25832,
+      "name": "红宝石灾变",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 2800,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 210 }
+      ]
+    },
+    "25833": {
+      "id": 25833,
+      "name": "黄宝石灾变",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 140 }
+      ]
+    },
+    "25834": {
+      "id": 25834,
+      "name": "绿宝石灾变",
+      "isGcd": true,
+      "isAoe": true,
+      "castMs": 0,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 100 }
+      ]
+    },
+    "25822": {
+      "id": 25822,
+      "name": "星极超流",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25835": {
+      "id": 25835,
+      "name": "深红旋风",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 560 },
+        { "minLevel": 86, "potency": 430 }
+      ]
+    },
+    "25885": {
+      "id": 25885,
+      "name": "深红强袭",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 560 },
+        { "minLevel": 86, "potency": 430 }
+      ]
+    },
+    "25837": {
+      "id": 25837,
+      "name": "螺旋气流",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "castMs": 3000,
+      "baseRecastMs": 3500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 520 },
+        { "minLevel": 86, "potency": 430 }
+      ]
+    },
+    "25798": {
+      "id": 25798,
+      "name": "宝石兽召唤",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "173": {
+      "id": 173,
+      "name": "复生",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 8000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16230": {
+      "id": 16230,
+      "name": "医术",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "181": {
+      "id": 181,
+      "name": "溃烂爆发",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 10, "potency": 340 }
+      ]
+    },
+    "36990": {
+      "id": 36990,
+      "name": "坏死爆发",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 500 }
+      ]
+    },
+    "3578": {
+      "id": 3578,
+      "name": "痛苦核爆",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 40, "potency": 220 }
+      ]
+    },
+    "16508": {
+      "id": 16508,
+      "name": "能量吸收",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 10, "potency": 200 }
+      ]
+    },
+    "16510": {
+      "id": 16510,
+      "name": "能量抽取",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 52, "potency": 100 }
+      ]
+    },
+    "3582": {
+      "id": 3582,
+      "name": "死星核爆",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 5,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 60, "potency": 500 }
+      ]
+    },
+    "25830": {
+      "id": 25830,
+      "name": "苏生之炎",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 5,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36996": {
+      "id": 36996,
+      "name": "烈日核爆",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 5,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 1000 }
+      ]
+    },
+    "7429": {
+      "id": 7429,
+      "name": "龙神迸发",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 6,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 70, "potency": 1300 }
+      ]
+    },
+    "16516": {
+      "id": 16516,
+      "name": "不死鸟迸发",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 6,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 80, "potency": 1300 }
+      ]
+    },
+    "36998": {
+      "id": 36998,
+      "name": "烈日龙神迸发",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.50,
+      "baseRecastMs": 20000,
+      "cooldownGroup": 6,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 100, "potency": 1500 }
+      ]
+    },
+    "25836": {
+      "id": 25836,
+      "name": "山崩",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 160 },
+        { "minLevel": 86, "potency": 150 }
+      ]
+    },
+    "25801": {
+      "id": 25801,
+      "name": "灼热之光",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "36991": {
+      "id": 36991,
+      "name": "灼热之闪",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 4,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 600,
+      "potencyByLevel": [
+        { "minLevel": 96, "potency": 700 }
+      ]
+    },
+    "36997": {
+      "id": 36997,
+      "name": "日光普照",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25799": {
+      "id": 25799,
+      "name": "守护之光",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 21,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 88, "charges": 2 },
+        { "minLevel": 2, "charges": 1 }
+      ],
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7560": {
+      "id": 7560,
+      "name": "昏乱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 47,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

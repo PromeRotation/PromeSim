@@ -1,0 +1,472 @@
+{
+  "jobId": 19,
+  "jobAbbreviation": "PLD",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets + calibrated via Lv100 PLD combat logs",
+  "defaultAutoAttackPotency": 90,
+  "defaultWeaponDelayMs": 2240,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "9": {
+      "id": 9,
+      "name": "先锋剑",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 84, "potency": 200 },
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "15": {
+      "id": 15,
+      "name": "暴乱剑",
+      "isGcd": true,
+      "comboFromId": 9,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 758,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 170 },
+        { "minLevel": 84, "potency": 140 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 330 },
+        { "minLevel": 84, "potency": 300 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "21": {
+      "id": 21,
+      "name": "战女神之怒",
+      "isGcd": true,
+      "comboFromId": 15,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 330 }
+      ]
+    },
+    "3539": {
+      "id": 3539,
+      "name": "王权剑",
+      "isGcd": true,
+      "comboFromId": 15,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 578,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 200 },
+        { "minLevel": 84, "potency": 140 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 460 },
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 1, "potency": 360 }
+      ]
+    },
+    "7381": {
+      "id": 7381,
+      "name": "全蚀斩",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 535,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "16457": {
+      "id": 16457,
+      "name": "日珥斩",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 7381,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 220 }
+      ]
+    },
+    "24": {
+      "id": 24,
+      "name": "投盾",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 713,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "16": {
+      "id": 16,
+      "name": "盾牌猛击",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 450,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "3538": {
+      "id": 3538,
+      "name": "沥血剑",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 534,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 700 }
+      ]
+    },
+    "16460": {
+      "id": 16460,
+      "name": "赎罪剑",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1293,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 460 },
+        { "minLevel": 84, "potency": 400 },
+        { "minLevel": 1, "potency": 360 }
+      ]
+    },
+    "36918": {
+      "id": 36918,
+      "name": "祈告剑",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1160,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 84, "potency": 420 },
+        { "minLevel": 1, "potency": 380 }
+      ]
+    },
+    "36919": {
+      "id": 36919,
+      "name": "葬送剑",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1293,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 540 },
+        { "minLevel": 84, "potency": 440 },
+        { "minLevel": 1, "potency": 400 }
+      ]
+    },
+    "7384": {
+      "id": 7384,
+      "name": "圣灵",
+      "isGcd": true,
+      "breaksCombo": false,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 758,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 400 },
+        { "minLevel": 84, "potency": 350 },
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "16458": {
+      "id": 16458,
+      "name": "圣环",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "16459": {
+      "id": 16459,
+      "name": "悔罪",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 1, "potency": 420 }
+      ]
+    },
+    "25748": {
+      "id": 25748,
+      "name": "信念之剑",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 260 },
+        { "minLevel": 1, "potency": 220 }
+      ]
+    },
+    "25749": {
+      "id": 25749,
+      "name": "真理之剑",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 891,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 380 },
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "25750": {
+      "id": 25750,
+      "name": "英勇之剑",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 891,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 500 },
+        { "minLevel": 1, "potency": 420 }
+      ]
+    },
+    "36922": {
+      "id": 36922,
+      "name": "荣耀之剑",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1158,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1000 }
+      ]
+    },
+    "20": {
+      "id": 20,
+      "name": "战逃反应",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "23": {
+      "id": 23,
+      "name": "厄运流转",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1023,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 140 }
+      ]
+    },
+    "29": {
+      "id": 29,
+      "name": "深奥之灵",
+      "isGcd": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 8,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 802,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 270 }
+      ]
+    },
+    "25747": {
+      "id": 25747,
+      "name": "偿赎剑",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 8,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 357,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 450 }
+      ]
+    },
+    "16461": {
+      "id": 16461,
+      "name": "调停",
+      "isGcd": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 10,
+      "maxCharges": 2,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 578,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "7383": {
+      "id": 7383,
+      "name": "安魂祈祷",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 3,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "36921": {
+      "id": 36921,
+      "name": "绝对统治",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1293,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 580 }
+      ]
+    },
+    "28": {
+      "id": 28,
+      "name": "钢铁信念",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 2000,
+      "cooldownGroup": 1,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "32065": {
+      "id": 32065,
+      "name": "解除钢铁信念",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7533": {
+      "id": 7533,
+      "name": "挑衅",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 43,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7531": {
+      "id": 7531,
+      "name": "铁壁",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 46,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

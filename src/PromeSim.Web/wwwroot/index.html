@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromeSim — FFXIV 循环优化工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">PromeSim</span>
+      <select id="jobSelect" class="pill-job" title="切换职业（全 21 战斗职业）">
+        <optgroup label="防护职业 (Tank)">
+          <option value="WAR" selected>WAR 战士</option>
+          <option value="PLD">PLD 骑士</option>
+          <option value="DRK">DRK 暗骑</option>
+          <option value="GNB">GNB 绝枪</option>
+        </optgroup>
+        <optgroup label="近战职业 (Melee)">
+          <option value="MNK">MNK 武僧</option>
+          <option value="DRG">DRG 龙骑</option>
+          <option value="NIN">NIN 忍者</option>
+          <option value="SAM">SAM 武士</option>
+          <option value="RPR">RPR 镰刀</option>
+          <option value="VPR">VPR 蝰蛇</option>
+        </optgroup>
+        <optgroup label="远敏职业 (Ranged)">
+          <option value="BRD">BRD 诗人</option>
+          <option value="MCH">MCH 机工</option>
+          <option value="DNC">DNC 舞者</option>
+        </optgroup>
+        <optgroup label="法系职业 (Caster)">
+          <option value="BLM">BLM 黑魔</option>
+          <option value="SMN">SMN 召唤</option>
+          <option value="RDM">RDM 赤魔</option>
+          <option value="PCT">PCT 画家</option>
+        </optgroup>
+        <optgroup label="治疗职业 (Healer)">
+          <option value="WHM">WHM 白魔</option>
+          <option value="SCH">SCH 学者</option>
+          <option value="AST">AST 占星</option>
+          <option value="SGE">SGE 贤者</option>
+        </optgroup>
+      </select>
+      <select id="adapterSelect" class="pill-adapter" title="切换当前 ACR 适配器插件"></select>
+      <button id="btnReloadAdapters" class="btn btn-ghost btn-xs" title="无锁热重载 plugins/ 下的外部 ACR 插件 DLL">⟳ 热重载</button>
+      <span id="buildBadge" class="pill-muted">sqpack --</span>
+    </div>
+
+    <nav class="tabs" id="mainTabs">
+      <button class="tab active" data-tab="workflow">1. 总控台 <span id="pendingBadge" class="count-pill hidden">0</span></button>
+      <button class="tab" data-tab="timeline">2. 时间轴与对比 <span id="abBadge" class="count-pill hidden">A/B</span></button>
+      <button class="tab" data-tab="explore">3. 自动寻优</button>
+    </nav>
+
+    <div class="top-right">
+      <button id="btnSyncDalamud" class="btn btn-ghost btn-sm" title="通过本地卫月 MCP 同步当前游戏内属性面板">同步卫月面板</button>
+      <button id="btnOpenDrawer" class="btn btn-outline btn-sm">⚙ 参数与配装</button>
+    </div>
+  </header>
+
+  <!-- 极简当前配置摘要条 -->
+  <div class="context-strip">
+    <div id="configSummary" class="strip-text">Lv100 · GCD 2.50s (SkS 420) · 起手 Lv100 · 爆发药开 · 属性来源: 默认</div>
+    <div class="strip-actions">
+      <button id="btnQuickSuite" class="btn btn-primary btn-xs">一键体检</button>
+      <button id="btnCopyAiBrief" class="btn btn-outline btn-xs">复制 AI 任务简报</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- ==================== TAB 1: 总控台 ==================== -->
+    <section id="tab-workflow" class="tab-view active">
+      <!-- 顶部三场景大卡片 -->
+      <div class="section-head">
+        <div>
+          <h2>三场景基准成绩</h2>
+          <p id="suiteSubtitle" class="sub">10 分钟木桩 · 2GCD / 3GCD 开团辅（严格 120s 对齐）· 点击任意卡片直接看时间轴</p>
+        </div>
+        <div class="actions">
+          <span id="compositeChip" class="score-chip">综合 EP/s --</span>
+          <button id="btnSaveExp" class="btn btn-outline btn-sm">保存为基线 / 实验</button>
+        </div>
+      </div>
+
+      <div id="gateBanner" class="banner hidden"></div>
+      <div id="scenarioCards" class="scenario-grid"></div>
+
+      <!-- 扣分诊断 + 审批队列 双栏 -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>最该修的问题（自动诊断）</h3>
+              <p class="sub">按预估损失威力排序，直接定位源码文件</p>
+            </div>
+          </div>
+          <div id="diagList" class="diag-list">
+            <div class="empty">运行体检后显示诊断结果</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>实验审批队列（AI / 人类共享）</h3>
+              <p class="sub">AI 通过 MCP 或 CLI 提交的改动会出现在这里，由你批准或驳回</p>
+            </div>
+            <div class="actions">
+              <label class="check-row" style="font-size:12px"><input id="expFilterCurrentJob" type="checkbox" checked /> 仅看当前职业</label>
+              <button id="btnRefreshExp" class="btn btn-ghost btn-xs">刷新</button>
+            </div>
+          </div>
+          <div id="expList" class="exp-list">
+            <div class="empty">暂无实验记录，点上方「保存为基线 / 实验」建立首个基线。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 时间轴与对比 ==================== -->
+    <section id="tab-timeline" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="timelineTitle">循环时间轴</h2>
+            <p id="timelineSubtitle" class="sub"></p>
+          </div>
+          <div class="actions">
+            <select id="quickScenarioSelect" class="input-sm">
+              <option value="raid_3gcd">3GCD 团辅 (10m)</option>
+              <option value="raid_2gcd">2GCD 团辅 (10m)</option>
+              <option value="dummy">木桩 (10m)</option>
+              <option value="downtime">含上天停手本</option>
+            </select>
+            <button id="btnRunTimeline" class="btn btn-primary btn-sm">运行</button>
+            <button id="btnPinA" class="btn btn-outline btn-sm">设为 A</button>
+            <button id="btnPinB" class="btn btn-outline btn-sm">设为 B</button>
+            <button id="btnToggleCompare" class="btn btn-ghost btn-sm">展开 A/B 对比</button>
+          </div>
+        </div>
+
+        <div id="mainMetrics" class="kpi-row"></div>
+        <div id="timelineWarn" class="banner banner-warn hidden"></div>
+
+        <div class="gantt-toolbar">
+          <div class="legend">
+            <span><i class="dot dot-gcd"></i>GCD</span>
+            <span><i class="dot dot-burst"></i>必暴直</span>
+            <span><i class="dot dot-ogcd"></i>能力技</span>
+            <span><i class="dot dot-item"></i>爆发药</span>
+            <span><i class="dot dot-raid"></i>团辅</span>
+            <span><i class="dot dot-dt"></i>停手</span>
+          </div>
+          <label class="zoom-ctl">
+            <span>缩放</span>
+            <input id="zoomSlider" type="range" min="16" max="76" value="32" />
+          </label>
+        </div>
+
+        <div id="ganttScroll" class="gantt-scroll">
+          <div id="ganttCanvas" class="gantt-stage"></div>
+        </div>
+      </div>
+
+      <!-- 按需展开的 A/B 双轴对比区 -->
+      <div id="comparePanel" class="card hidden">
+        <div class="card-head">
+          <div>
+            <h3>A / B 双轴对比</h3>
+            <p id="abNames" class="sub">先分别点「设为 A」和「设为 B」即可对比差异</p>
+          </div>
+          <div class="actions">
+            <button id="btnSwapAB" class="btn btn-outline btn-xs">互换 A/B</button>
+            <button id="btnClearAB" class="btn btn-ghost btn-xs">清空</button>
+          </div>
+        </div>
+
+        <div id="abDeltaRow" class="kpi-row"></div>
+
+        <div class="ab-label">方案 A</div>
+        <div id="ganttScrollA" class="gantt-scroll gantt-compact"><div id="ganttA" class="gantt-stage"></div></div>
+        <div class="ab-label">方案 B</div>
+        <div id="ganttScrollB" class="gantt-scroll gantt-compact"><div id="ganttB" class="gantt-stage"></div></div>
+
+        <details class="fold" style="margin-top:10px">
+          <summary>查看按技能差异明细（B − A）</summary>
+          <div class="table-wrap" style="margin-top:8px">
+            <table class="data-table">
+              <thead><tr><th>技能</th><th class="num">A 次数</th><th class="num">B 次数</th><th class="num">Δ 次数</th><th class="num">Δ 期望 EP</th></tr></thead>
+              <tbody id="abSkillDiffBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <!-- 折叠：手工排轴微调器 & 技能占比表 -->
+      <details class="card fold" id="plannerFold">
+        <summary>手工排轴微调器（点击展开，可导入当前序列手动改序测威力）</summary>
+        <div class="fold-body">
+          <div class="actions" style="margin-bottom:8px">
+            <button id="btnCloneToPlanner" class="btn btn-outline btn-xs">导入当前时间轴</button>
+            <button id="btnPlannerClear" class="btn btn-ghost btn-xs">清空</button>
+            <button id="btnPlannerRun" class="btn btn-primary btn-xs">按手工排轴运行</button>
+            <span id="plannerCount" class="pill-muted">0 步</span>
+          </div>
+          <div id="skillPalette" class="skill-palette"></div>
+          <div id="sequenceList" class="sequence-list"><div class="empty">点击「导入当前时间轴」或上方技能开始编辑</div></div>
+        </div>
+      </details>
+
+      <details class="card fold">
+        <summary>技能威力构成明细</summary>
+        <div class="fold-body table-wrap">
+          <table class="data-table">
+            <thead><tr><th>技能</th><th class="num">次数</th><th class="num">原始威力</th><th class="num">期望 EP</th><th class="num">占比</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 3: 自动寻优 ==================== -->
+    <section id="tab-explore" class="tab-view">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="sweepTitle">参数矩阵扫表（技速 × 起手 × 猛攻保留）</h2>
+            <p class="sub">多核并行对比所有常见组合，一键找出当前场景最高配置</p>
+          </div>
+          <div class="actions">
+            <input id="sweepSksInput" class="input-sm" type="text" value="420, 610, 840, 1120" title="技速档位，逗号分隔" />
+            <button id="btnRunSweep" class="btn btn-primary btn-sm">开始扫表</button>
+          </div>
+        </div>
+        <div id="sweepSummary" class="sub" style="margin-bottom:8px">点击「开始扫表」运行并行测试。</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>组合方案</th><th class="num">GCD</th><th class="num">EP/s</th><th class="num">团辅%</th><th class="num">卡GCD</th><th>操作</th></tr></thead>
+            <tbody id="sweepBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Beam Search 理论天花板 vs 真实 ACR</h2>
+            <p class="sub">不限 ACR 规则直接搜理论最优序列，用来发现隐藏打法差距</p>
+          </div>
+          <div class="actions">
+            <select id="optDuration" class="input-sm">
+              <option value="120">120s 窗口</option>
+              <option value="180" selected>180s 窗口</option>
+              <option value="240">240s 窗口</option>
+            </select>
+            <button id="btnRunOptimize" class="btn btn-primary btn-sm">开始寻优</button>
+          </div>
+        </div>
+        <div id="optMetrics" class="kpi-row"></div>
+        <div id="optActions" class="actions hidden" style="margin-top:10px">
+          <button id="btnOptToAB" class="btn btn-primary btn-sm">一键送入 A/B 对比（A=真实 ACR, B=理论最优）</button>
+          <button id="btnOptToPlanner" class="btn btn-outline btn-sm">导入理论最优到排轴器</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右侧滑出设置抽屉（平时隐藏，保持主界面极简） -->
+  <div id="drawerBackdrop" class="backdrop hidden"></div>
+  <aside id="settingsDrawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h3>参数与配装设置 <span id="drawerJobBadge" class="pill-accent">WAR 战士</span></h3>
+      <button id="btnCloseDrawer" class="btn btn-ghost btn-xs">关闭 ✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="group-title">ACR 策略（按当前职业动态适配）</div>
+      <div class="form-grid">
+        <label class="span-2">
+          <span>起手模式</span>
+          <select id="acrOpener">
+            <option value="lv100" selected>Lv100 完整起手</option>
+            <option value="none">None（直接走常规 Resolver）</option>
+            <option value="onslaught">猛攻突进起手</option>
+            <option value="lv90">Lv90 完整起手</option>
+            <option value="lv80">Lv80 完整起手</option>
+            <option value="lv70">Lv70 完整起手</option>
+          </select>
+        </label>
+        <label class="check-row"><input id="acrPotion" type="checkbox" checked /> 启用爆发药</label>
+        <label><span>爆发药提前 (ms)</span><input id="acrPotionLeadMs" type="number" min="0" max="10000" step="250" value="2500" /></label>
+      </div>
+
+      <!-- WAR 专属策略参数 -->
+      <div id="jobParams-WAR" class="form-grid" data-job-only="WAR" style="margin-top:8px">
+        <label class="check-row"><input id="acrReserveQt" type="checkbox" checked /> 保留猛攻 QT</label>
+        <label><span>保留猛攻层数</span><input id="acrReserveCount" type="number" min="0" max="3" value="1" /></label>
+        <label><span>红斩续补 (s)</span><input id="acrSurgingLeft" type="number" min="2" max="30" step="0.5" value="15" /></label>
+        <label><span>猛攻窗口 (s)</span><input id="acrBurstWindow" type="number" min="0.5" max="2.5" step="0.05" value="1.25" /></label>
+      </div>
+
+      <!-- PLD 专属策略参数 -->
+      <div id="jobParams-PLD" class="form-grid hidden" data-job-only="PLD" style="margin-top:8px">
+        <label class="check-row"><input id="pldAlign60Qt" type="checkbox" checked /> 60对齐 QT（战逃/绝对统治/2m吃药）</label>
+        <label><span>调停保留层数 (0-2)</span><input id="pldInterveneReserve" type="number" min="0" max="2" value="1" /></label>
+        <label class="check-row span-2"><input id="pldSaveResourcesQt" type="checkbox" /> 攒资源 QT（保留安魂/调停/爆发）</label>
+      </div>
+
+      <!-- DRK 专属策略参数 -->
+      <div id="jobParams-DRK" class="form-grid hidden" data-job-only="DRK" style="margin-top:8px">
+        <label><span>高难留蓝阈值 (MP)</span><input id="drkHighEndMp" type="number" min="3000" max="10000" step="200" value="9600" /></label>
+        <label><span>血乱防溢出 (MP)</span><input id="drkOvercapMp" type="number" min="3000" max="10000" step="200" value="7600" /></label>
+        <label><span>暗黑续补 (s)</span><input id="drkDarksideRefresh" type="number" min="3" max="30" step="0.5" value="15" /></label>
+        <label><span>暗影使者延迟 (s)</span><input id="drkShadowbringerDelay" type="number" min="0" max="12" step="0.5" value="4.5" /></label>
+      </div>
+
+      <div class="group-title">角色属性与配装 <span id="gcdBadge" class="pill-accent">GCD 2.50s</span></div>
+      <div class="actions" style="margin-bottom:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-xs sks-preset" data-sks="420">2.50s 零技速 (420)</button>
+        <button type="button" class="btn btn-ghost btn-xs sks-preset" data-sks="610">2.47s (610)</button>
+        <button type="button" class="btn btn-ghost btn-xs sks-preset" data-sks="840">2.45s (840)</button>
+        <button type="button" class="btn btn-ghost btn-xs sks-preset" data-sks="1120">2.42s (1120)</button>
+      </div>
+      <div class="form-grid">
+        <label><span>等级</span>
+          <select id="statLevel"><option value="100" selected>100</option><option value="90">90</option><option value="80">80</option><option value="70">70</option></select>
+        </label>
+        <label><span>技速 (SkS)</span><input id="statSks" type="number" min="364" max="3000" step="10" value="420" /></label>
+        <label><span>暴击 (Crit)</span><input id="statCrit" type="number" min="364" max="4500" step="10" value="2850" /></label>
+        <label><span>直击 (DH)</span><input id="statDh" type="number" min="364" max="4500" step="10" value="1350" /></label>
+        <label><span>信念 (Det)</span><input id="statDet" type="number" min="364" max="4500" step="10" value="2100" /></label>
+        <label><span>坚韧 (Ten)</span><input id="statTen" type="number" min="364" max="3000" step="10" value="750" /></label>
+      </div>
+      <div id="statMathLine" class="sub" style="margin-top:6px;font-family:var(--mono)"></div>
+
+      <details class="fold" style="margin-top:12px">
+        <summary>高级选项（倒计时动作 / 副本停手 / 锁税 / 刷新 sqpack）</summary>
+        <div class="form-grid" style="margin-top:8px">
+          <label><span>时间轴时长 (s)</span><input id="encDuration" type="number" min="60" max="900" step="30" value="600" /></label>
+          <label><span>目标数</span><input id="encTargets" type="number" min="1" max="10" value="1" /></label>
+          <label><span>网络锁税 (ms)</span><input id="statLockTax" type="number" min="0" max="200" step="5" value="50" /></label>
+          <label class="check-row"><input id="statAutoAttack" type="checkbox" checked /> 计入平 A 期望伤害</label>
+          <label class="span-2"><span>自定义上天停手 (如 145-165, 310-325)</span><input id="encDowntimes" type="text" placeholder="留空则按所选场景默认" /></label>
+          <label class="check-row"><input id="acrPrePullPot" type="checkbox" /> 倒计时偷药</label>
+          <!-- WAR 高级 -->
+          <label class="check-row" data-job-only="WAR"><input id="acrPrePullOnslaught" type="checkbox" /> 倒计时猛攻开怪 (-0.3s)</label>
+          <label class="check-row" data-job-only="WAR"><input id="acrDumpBurst" type="checkbox" /> 倾泻爆发 QT</label>
+          <!-- PLD 高级 -->
+          <label class="check-row hidden" data-job-only="PLD"><input id="pldPrePullHolySpirit" type="checkbox" /> 倒计时预读圣灵 (-1.8s)</label>
+          <label class="check-row hidden" data-job-only="PLD"><input id="pldPrePullIntervene" type="checkbox" /> 倒计时调停突进 (-0.15s)</label>
+          <!-- DRK 高级 -->
+          <label class="check-row hidden" data-job-only="DRK"><input id="drkPrePullPlunge" type="checkbox" /> 倒计时暗影步开怪 (-0.3s)</label>
+          <label class="check-row hidden" data-job-only="DRK"><input id="drkDumpBurst" type="checkbox" /> 倾泻爆发 QT</label>
+          <label class="check-row hidden" data-job-only="DRK"><input id="drkSaveResourcesQt" type="checkbox" /> 攒资源 QT</label>
+        </div>
+        <button id="btnExtract" class="btn btn-outline btn-sm btn-full" style="margin-top:10px">从本地 sqpack 重新提取客户端表</button>
+      </details>
+    </div>
+
+    <div class="drawer-foot">
+      <button id="btnApplyDrawer" class="btn btn-primary btn-full">应用并重新体检</button>
+    </div>
+  </aside>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

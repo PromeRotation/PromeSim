@@ -1,0 +1,548 @@
+{
+  "jobId": 24,
+  "jobAbbreviation": "WHM",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 0,
+  "defaultWeaponDelayMs": 3200,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "119": {
+      "id": 119,
+      "name": "飞石",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 140 }
+      ]
+    },
+    "127": {
+      "id": 127,
+      "name": "坚石",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 18, "potency": 190 }
+      ]
+    },
+    "3568": {
+      "id": 3568,
+      "name": "垒石",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 54, "potency": 220 }
+      ]
+    },
+    "7431": {
+      "id": 7431,
+      "name": "崩石",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 64, "potency": 260 }
+      ]
+    },
+    "16533": {
+      "id": 16533,
+      "name": "闪耀",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 290 }
+      ]
+    },
+    "25859": {
+      "id": 25859,
+      "name": "闪灼",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 350 },
+        { "minLevel": 82, "potency": 310 }
+      ]
+    },
+    "121": {
+      "id": 121,
+      "name": "疾风",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 4, "potency": 50 }
+      ]
+    },
+    "132": {
+      "id": 132,
+      "name": "烈风",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 46, "potency": 50 }
+      ]
+    },
+    "16532": {
+      "id": 16532,
+      "name": "天辉",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 85 },
+        { "minLevel": 72, "potency": 65 }
+      ]
+    },
+    "139": {
+      "id": 139,
+      "name": "神圣",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 140 }
+      ]
+    },
+    "25860": {
+      "id": 25860,
+      "name": "豪圣",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 8,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 82, "potency": 150 }
+      ]
+    },
+    "16535": {
+      "id": 16535,
+      "name": "苦难之心",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 1400 },
+        { "minLevel": 74, "potency": 1240 }
+      ]
+    },
+    "37009": {
+      "id": 37009,
+      "name": "闪飒",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.6,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 640 }
+      ]
+    },
+    "16531": {
+      "id": 16531,
+      "name": "安慰之心",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16534": {
+      "id": 16534,
+      "name": "狂喜之心",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "120": {
+      "id": 120,
+      "name": "治疗",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "135": {
+      "id": 135,
+      "name": "救疗",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "137": {
+      "id": 137,
+      "name": "再生",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "124": {
+      "id": 124,
+      "name": "医治",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "133": {
+      "id": 133,
+      "name": "医济",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37010": {
+      "id": 37010,
+      "name": "医养",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "131": {
+      "id": 131,
+      "name": "愈疗",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 2000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "125": {
+      "id": 125,
+      "name": "复活",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 8000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "136": {
+      "id": 136,
+      "name": "神速咏唱",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3571": {
+      "id": 3571,
+      "name": "法令",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 8,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 56, "potency": 400 }
+      ]
+    },
+    "7430": {
+      "id": 7430,
+      "name": "无中生有",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 19,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "140": {
+      "id": 140,
+      "name": "天赐祝福",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 180000,
+      "cooldownGroup": 24,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3569": {
+      "id": 3569,
+      "name": "庇护所",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 15,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3570": {
+      "id": 3570,
+      "name": "神名",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 20,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 98, "charges": 2 },
+        { "minLevel": 60, "charges": 1 }
+      ],
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7432": {
+      "id": 7432,
+      "name": "神祝祷",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 10,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 88, "charges": 2 },
+        { "minLevel": 66, "charges": 1 }
+      ],
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7433": {
+      "id": 7433,
+      "name": "全大赦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16536": {
+      "id": 16536,
+      "name": "节制",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25861": {
+      "id": 25861,
+      "name": "水流幕",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25862": {
+      "id": 25862,
+      "name": "礼仪之铃",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 180000,
+      "cooldownGroup": 23,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "28509": {
+      "id": 28509,
+      "name": "礼仪之铃(引爆)",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37008": {
+      "id": 37008,
+      "name": "以太变移",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37011": {
+      "id": 37011,
+      "name": "神爱抚",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7568": {
+      "id": 7568,
+      "name": "康复",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7571": {
+      "id": 7571,
+      "name": "营救",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

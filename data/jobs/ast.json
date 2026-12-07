@@ -1,0 +1,648 @@
+{
+  "jobId": 33,
+  "jobAbbreviation": "AST",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 0,
+  "defaultWeaponDelayMs": 3200,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "3596": {
+      "id": 3596,
+      "name": "凶星",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "3598": {
+      "id": 3598,
+      "name": "灾星",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 54, "potency": 160 }
+      ]
+    },
+    "7442": {
+      "id": 7442,
+      "name": "祸星",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 64, "potency": 190 }
+      ]
+    },
+    "16555": {
+      "id": 16555,
+      "name": "煞星",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 72, "potency": 230 }
+      ]
+    },
+    "25871": {
+      "id": 25871,
+      "name": "落陷凶星",
+      "isGcd": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 623,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 270 },
+        { "minLevel": 82, "potency": 250 }
+      ]
+    },
+    "3599": {
+      "id": 3599,
+      "name": "烧灼",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3608": {
+      "id": 3608,
+      "name": "炽灼",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16554": {
+      "id": 16554,
+      "name": "焚灼",
+      "isGcd": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3615": {
+      "id": 3615,
+      "name": "重力",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 45, "potency": 120 }
+      ]
+    },
+    "25872": {
+      "id": 25872,
+      "name": "中重力",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 140 },
+        { "minLevel": 82, "potency": 130 }
+      ]
+    },
+    "25874": {
+      "id": 25874,
+      "name": "大宇宙",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.6,
+      "castMs": 0,
+      "baseRecastMs": 180000,
+      "cooldownGroup": 23,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 270 },
+        { "minLevel": 90, "potency": 250 }
+      ]
+    },
+    "3594": {
+      "id": 3594,
+      "name": "吉星",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3610": {
+      "id": 3610,
+      "name": "福星",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3595": {
+      "id": 3595,
+      "name": "吉星相位",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3600": {
+      "id": 3600,
+      "name": "阳星",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3601": {
+      "id": 3601,
+      "name": "阳星相位",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37030": {
+      "id": 37030,
+      "name": "阳星合相",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 1500,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3603": {
+      "id": 3603,
+      "name": "生辰",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 8000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16552": {
+      "id": 16552,
+      "name": "占卜",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37029": {
+      "id": 37029,
+      "name": "神谕",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.5,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 5,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 92, "potency": 860 }
+      ]
+    },
+    "3606": {
+      "id": 3606,
+      "name": "光速",
+      "isGcd": false,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 19,
+      "maxCharges": 2,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37017": {
+      "id": 37017,
+      "name": "星极抽卡",
+      "isGcd": false,
+      "baseRecastMs": 55000,
+      "cooldownGroup": 17,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37018": {
+      "id": 37018,
+      "name": "灵极抽卡",
+      "isGcd": false,
+      "baseRecastMs": 55000,
+      "cooldownGroup": 17,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37019": {
+      "id": 37019,
+      "name": "出卡I",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37020": {
+      "id": 37020,
+      "name": "出卡II",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37021": {
+      "id": 37021,
+      "name": "出卡III",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 4,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37022": {
+      "id": 37022,
+      "name": "小奥秘卡",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 7,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37023": {
+      "id": 37023,
+      "name": "太阳神之衡",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37024": {
+      "id": 37024,
+      "name": "放浪神之箭",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37025": {
+      "id": 37025,
+      "name": "建筑神之塔",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 4,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37026": {
+      "id": 37026,
+      "name": "战争神之枪",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37027": {
+      "id": 37027,
+      "name": "世界树之干",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37028": {
+      "id": 37028,
+      "name": "河流神之瓶",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 4,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7444": {
+      "id": 7444,
+      "name": "王冠之领主",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 7,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 667,
+      "potencyByLevel": [
+        { "minLevel": 70, "potency": 400 }
+      ]
+    },
+    "7445": {
+      "id": 7445,
+      "name": "王冠之贵妇",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 7,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7439": {
+      "id": 7439,
+      "name": "地星",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 1.0,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 13,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "8324": {
+      "id": 8324,
+      "name": "星体爆轰",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 3000,
+      "cooldownGroup": 9,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3614": {
+      "id": 3614,
+      "name": "先天禀赋",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 40000,
+      "cooldownGroup": 11,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 98, "charges": 3 },
+        { "minLevel": 78, "charges": 2 },
+        { "minLevel": 15, "charges": 1 }
+      ],
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3612": {
+      "id": 3612,
+      "name": "星位合图",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "3613": {
+      "id": 3613,
+      "name": "命运之轮",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16553": {
+      "id": 16553,
+      "name": "天星冲日",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 14,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16558": {
+      "id": 16558,
+      "name": "天宫图(触发)",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 6,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16556": {
+      "id": 16556,
+      "name": "天星交错",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 10,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 88, "charges": 2 },
+        { "minLevel": 74, "charges": 1 }
+      ],
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16557": {
+      "id": 16557,
+      "name": "天宫图",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 15,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16559": {
+      "id": 16559,
+      "name": "中间学派",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25873": {
+      "id": 25873,
+      "name": "擢升",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 16,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25875": {
+      "id": 25875,
+      "name": "小宇宙",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 20,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "37031": {
+      "id": 37031,
+      "name": "太阳星座",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 8,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7562": {
+      "id": 7562,
+      "name": "醒梦",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 45,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7561": {
+      "id": 7561,
+      "name": "即刻咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 44,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7559": {
+      "id": 7559,
+      "name": "沉稳咏唱",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7568": {
+      "id": 7568,
+      "name": "康复",
+      "isGcd": true,
+      "isUtility": true,
+      "castMs": 0,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7571": {
+      "id": 7571,
+      "name": "营救",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Build outputs
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+.vscode/
+
+# Private external ACR plugins (runtime DLLs dropped here)
+plugins/
+
+# Local personal experiments, HTML reports, game snapshots, and FFLogs replay samples
+data/experiments/
+data/snapshots/
+data/fflogs/
+reports/

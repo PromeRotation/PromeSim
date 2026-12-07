@@ -1,0 +1,648 @@
+{
+  "jobId": 38,
+  "jobAbbreviation": "DNC",
+  "gameBuildVersion": "2026.11.25.0000.0000",
+  "dataSource": "Verified against local FFXIV client sqpack Action/ActionTransient/Trait sheets (Build 2026.11.25.0000.0000)",
+  "defaultAutoAttackPotency": 80,
+  "defaultWeaponDelayMs": 3120,
+  "defaultAnimationLockMs": 600,
+  "actions": {
+    "15989": {
+      "id": 15989,
+      "name": "瀑泻",
+      "isGcd": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 800,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "15990": {
+      "id": 15990,
+      "name": "喷泉",
+      "isGcd": true,
+      "comboFromId": 15989,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 980,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 120 },
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 94, "potency": 280 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "15991": {
+      "id": 15991,
+      "name": "逆瀑泻",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 280 },
+        { "minLevel": 1, "potency": 260 }
+      ]
+    },
+    "15992": {
+      "id": 15992,
+      "name": "坠喷泉",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1210,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 340 },
+        { "minLevel": 1, "potency": 320 }
+      ]
+    },
+    "15993": {
+      "id": 15993,
+      "name": "风车",
+      "isGcd": true,
+      "isAoe": true,
+      "startsCombo": true,
+      "breaksCombo": false,
+      "comboWindowMs": 30000,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 120 }
+      ]
+    },
+    "15994": {
+      "id": 15994,
+      "name": "落刃雨",
+      "isGcd": true,
+      "isAoe": true,
+      "comboFromId": 15993,
+      "breaksCombo": true,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ],
+      "comboPotencyByLevel": [
+        { "minLevel": 1, "potency": 160 }
+      ]
+    },
+    "15995": {
+      "id": 15995,
+      "name": "升风车",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 160 }
+      ]
+    },
+    "15996": {
+      "id": 15996,
+      "name": "落血雨",
+      "isGcd": true,
+      "isAoe": true,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "15997": {
+      "id": 15997,
+      "name": "标准舞步",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "15998": {
+      "id": 15998,
+      "name": "技巧舞步",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 20,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "15999": {
+      "id": 15999,
+      "name": "蔷薇曲脚步",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16000": {
+      "id": 16000,
+      "name": "小鸟交叠跳",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16001": {
+      "id": 16001,
+      "name": "绿叶小踢腿",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16002": {
+      "id": 16002,
+      "name": "金冠趾尖转",
+      "isGcd": true,
+      "breaksCombo": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 58,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16003": {
+      "id": 16003,
+      "name": "标准舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 360 }
+      ]
+    },
+    "16191": {
+      "id": 16191,
+      "name": "单色标准舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 540 }
+      ]
+    },
+    "16192": {
+      "id": 16192,
+      "name": "双色标准舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 850 },
+        { "minLevel": 1, "potency": 800 }
+      ]
+    },
+    "16004": {
+      "id": 16004,
+      "name": "技巧舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 350 }
+      ]
+    },
+    "16193": {
+      "id": 16193,
+      "name": "单色技巧舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 540 }
+      ]
+    },
+    "16194": {
+      "id": 16194,
+      "name": "双色技巧舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 720 }
+      ]
+    },
+    "16195": {
+      "id": 16195,
+      "name": "三色技巧舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 900 }
+      ]
+    },
+    "16196": {
+      "id": 16196,
+      "name": "四色技巧舞步结束",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 1300 },
+        { "minLevel": 1, "potency": 1200 }
+      ]
+    },
+    "16005": {
+      "id": 16005,
+      "name": "剑舞",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 440,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 540 },
+        { "minLevel": 1, "potency": 500 }
+      ]
+    },
+    "25790": {
+      "id": 25790,
+      "name": "提拉纳",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 850,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 600 }
+      ]
+    },
+    "25792": {
+      "id": 25792,
+      "name": "流星舞",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.25,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "guaranteedCrit": true,
+      "guaranteedDirectHit": true,
+      "animationLockMs": 600,
+      "applicationDelayMs": 890,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 600 }
+      ]
+    },
+    "36983": {
+      "id": 36983,
+      "name": "落幕舞",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1260,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 540 }
+      ]
+    },
+    "36984": {
+      "id": 36984,
+      "name": "结束动作",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 7,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1260,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 850 }
+      ]
+    },
+    "36985": {
+      "id": 36985,
+      "name": "拂晓舞",
+      "isGcd": true,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "breaksCombo": false,
+      "baseRecastMs": 2500,
+      "cooldownGroup": 58,
+      "range": 25,
+      "gaugeCost": 50,
+      "animationLockMs": 600,
+      "applicationDelayMs": 1340,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 1000 }
+      ]
+    },
+    "16007": {
+      "id": 16007,
+      "name": "扇舞·序",
+      "isGcd": false,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 2,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 180 },
+        { "minLevel": 1, "potency": 150 }
+      ]
+    },
+    "16008": {
+      "id": 16008,
+      "name": "扇舞·破",
+      "isGcd": false,
+      "isAoe": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 3,
+      "range": 5,
+      "animationLockMs": 600,
+      "applicationDelayMs": 540,
+      "potencyByLevel": [
+        { "minLevel": 1, "potency": 100 }
+      ]
+    },
+    "16009": {
+      "id": 16009,
+      "name": "扇舞·急",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 4,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 220 },
+        { "minLevel": 1, "potency": 200 }
+      ]
+    },
+    "25791": {
+      "id": 25791,
+      "name": "扇舞·终",
+      "isGcd": false,
+      "isAoe": true,
+      "aoeFalloffMultiplier": 0.40,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 1,
+      "range": 15,
+      "animationLockMs": 600,
+      "applicationDelayMs": 620,
+      "potencyByLevel": [
+        { "minLevel": 94, "potency": 460 },
+        { "minLevel": 1, "potency": 300 }
+      ]
+    },
+    "16011": {
+      "id": 16011,
+      "name": "进攻之探戈",
+      "isGcd": false,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 21,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16013": {
+      "id": 16013,
+      "name": "百花争艳",
+      "isGcd": false,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 11,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16006": {
+      "id": 16006,
+      "name": "闭式舞姿",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 8,
+      "range": 30,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "18073": {
+      "id": 18073,
+      "name": "解除闭式舞姿",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1000,
+      "cooldownGroup": 8,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16010": {
+      "id": 16010,
+      "name": "前冲步",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 15,
+      "maxCharges": 1,
+      "chargesByLevel": [
+        { "minLevel": 78, "charges": 3 },
+        { "minLevel": 68, "charges": 2 },
+        { "minLevel": 1, "charges": 1 }
+      ],
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16012": {
+      "id": 16012,
+      "name": "防守之桑巴",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 90000,
+      "cooldownGroup": 22,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16014": {
+      "id": 16014,
+      "name": "即兴表演",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 19,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "25789": {
+      "id": 25789,
+      "name": "即兴表演结束",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 1500,
+      "cooldownGroup": 5,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "16015": {
+      "id": 16015,
+      "name": "治疗之华尔兹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 60000,
+      "cooldownGroup": 12,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7541": {
+      "id": 7541,
+      "name": "内丹",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 50,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7548": {
+      "id": 7548,
+      "name": "亲疏自行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 120000,
+      "cooldownGroup": 49,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7551": {
+      "id": 7551,
+      "name": "伤头",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 30000,
+      "cooldownGroup": 44,
+      "range": 25,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    },
+    "7557": {
+      "id": 7557,
+      "name": "速行",
+      "isGcd": false,
+      "isUtility": true,
+      "baseRecastMs": 5000,
+      "cooldownGroup": 41,
+      "range": 0,
+      "animationLockMs": 600,
+      "applicationDelayMs": 0
+    }
+  }
+}
