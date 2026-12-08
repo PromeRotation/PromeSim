@@ -10,6 +10,7 @@ using PromeSim.Core.Experiments;
 using PromeSim.Core.Math;
 using PromeSim.Core.Optimization;
 using PromeSim.Core.Plugins;
+using PromeSim.Core.Replay;
 using PromeSim.Data;
 using PromeSim.HostShim;
 using PromeSim.Jobs;
@@ -22,6 +23,7 @@ public sealed class SimApiService
     private readonly string _repoRoot;
     private readonly string _jobsDataDir;
     private readonly string _suitesDir;
+    private readonly string _encountersDir;
     private readonly string _snapshotPath;
     private readonly string _defaultSqpackPath;
     private readonly ExperimentStore _experimentStore;
@@ -37,6 +39,7 @@ public sealed class SimApiService
         _repoRoot = ResolveRepoRoot();
         _jobsDataDir = Path.Combine(_repoRoot, "data", "jobs");
         _suitesDir = Path.Combine(_repoRoot, "data", "suites");
+        _encountersDir = Path.Combine(_repoRoot, "data", "encounters");
         _snapshotPath = Path.Combine(_repoRoot, "data", "snapshots", "latest.json");
         _defaultSqpackPath = Environment.GetEnvironmentVariable("PROMESIM_SQPACK_PATH") ?? string.Empty;
         _experimentStore = new ExperimentStore(Path.Combine(_repoRoot, "data", "experiments"));
@@ -376,17 +379,18 @@ public sealed class SimApiService
 
     public OptimizeResponse Optimize(OptimizeRequest req)
     {
-        var stats = ToPlayerStats(req.Stats);
-        // 限制 Beam Search 最长 300s，避免 Web 请求阻塞过长
         var cappedEncounterDto = new EncounterDto
         {
             Preset = req.Encounter.Preset,
-            DurationSec = System.Math.Clamp(req.Encounter.DurationSec, 30, 300),
+            DurationSec = System.Math.Clamp(req.Encounter.DurationSec, 30, 1200),
             TargetCount = req.Encounter.TargetCount,
             EnablePartyBuffs = req.Encounter.EnablePartyBuffs,
             PartyBuffFirstSec = req.Encounter.PartyBuffFirstSec,
             PartyBuffPeriodSec = req.Encounter.PartyBuffPeriodSec,
             PartyBuffDurationSec = req.Encounter.PartyBuffDurationSec,
+            TimelineId = req.Encounter.TimelineId,
+            CustomTimeline = req.Encounter.CustomTimeline,
+            DelayPeriodicPartyBuffsAcrossDowntime = req.Encounter.DelayPeriodicPartyBuffsAcrossDowntime,
             CustomDowntimes = req.Encounter.CustomDowntimes,
         };
         var encounter = ToEncounter(cappedEncounterDto);
@@ -394,7 +398,8 @@ public sealed class SimApiService
         var jobKey = NormalizeJob(req.Job);
         var rules = GetRules(jobKey);
         var stats2 = ToPlayerStats(req.Stats, rules.JobId);
-        var beam = System.Math.Clamp(req.BeamWidth, 8, 128);
+        var maxBeam = encounter.DurationMs > 480_000 ? 40 : 96;
+        var beam = System.Math.Clamp(req.BeamWidth, 8, maxBeam);
 
         var opt = RotationOptimizer.SearchBestSequence(
             stats2,
@@ -402,8 +407,10 @@ public sealed class SimApiService
             rules,
             _registry.CreateModule(jobKey),
             snap,
-            beamWidth: beam,
-            maxSteps: cappedEncounterDto.DurationSec * 2);
+            new BeamSearchOptions(
+                BeamWidth: beam,
+                MaxSteps: 0,
+                EnablePotion: req.EnablePotion));
 
         SimReport acrReport;
         IReadOnlyDictionary<string, string>? acrSourceHints;
@@ -415,16 +422,16 @@ public sealed class SimApiService
             var (plugin, acrDriver) = CreateAcrDriver(
                 jobKey,
                 acrMod,
-                new WarAcrConfigDto { Opener = "none", EnablePotion = false },
+                new WarAcrConfigDto { Opener = "none", EnablePotion = req.EnablePotion },
                 null,
                 stats2.SkillSpeed,
                 req.AdapterId);
             acrSourceHints = plugin.GetDiagnosticSourceHints(jobKey);
             acrDriver = plugin.CreateDriver(jobKey, acrMod, new AcrDriverOptions
             {
-                Label = $"{plugin.DisplayName}-{jobKey} (无药同条件对比)",
+                Label = $"{plugin.DisplayName}-{jobKey} ({(req.EnablePotion ? "有药" : "无药")}同条件对比)",
                 Opener = "none",
-                EnablePotion = false,
+                EnablePotion = req.EnablePotion,
             });
             acrReport = new SimulationEngine().Run(acrWorld, acrMod, acrDriver, recordTimeline: true);
         }
@@ -475,18 +482,17 @@ public sealed class SimApiService
         double elapsedMs,
         IReadOnlyDictionary<string, string>? diagnosticSourceHints = null)
     {
-        var raidWindows = new List<TimeWindowDto>();
-        if (encounter.PartyBuffs.Count > 0)
-        {
-            var primary = encounter.PartyBuffs[0];
-            for (long t = primary.FirstApplyMs; t < encounter.DurationMs; t += primary.PeriodMs)
-            {
-                raidWindows.Add(new TimeWindowDto(t, System.Math.Min(encounter.DurationMs, t + primary.DurationMs), "2m 团辅"));
-            }
-        }
+        var raidWindows = EncounterTimelineCodec
+            .GroupRaidBuffClusters(encounter.ExpandPartyBuffWindows())
+            .Select(c => new TimeWindowDto(c.StartMs, c.EndMs, c.Label))
+            .ToList();
 
         var dtWindows = encounter.Downtimes
             .Select(d => new TimeWindowDto(d.StartMs, d.EndMs, d.Label))
+            .ToList();
+
+        var phaseWindows = encounter.Phases
+            .Select(p => new TimeWindowDto(p.StartMs, p.EndMs, p.Name))
             .ToList();
 
         var extractedSeq = report.Timeline
@@ -507,7 +513,8 @@ public sealed class SimApiService
             extractedSeq,
             warnings,
             diagnostics,
-            System.Math.Round(elapsedMs, 2));
+            System.Math.Round(elapsedMs, 2),
+            phaseWindows);
     }
 
     public async Task<LivePlayerSnapshot> ReadDalamudLivePlayerAsync(string? endpoint, CancellationToken ct)
@@ -613,9 +620,223 @@ public sealed class SimApiService
         IncludeAutoAttacks = dto.IncludeAutoAttacks,
     };
 
-    private static EncounterProfile ToEncounter(EncounterDto dto)
+    public IReadOnlyList<TimelineListItemDto> ListTimelines()
     {
-        var durationMs = System.Math.Clamp(dto.DurationSec, 15, 900) * 1000L;
+        if (!Directory.Exists(_encountersDir))
+            return Array.Empty<TimelineListItemDto>();
+
+        var list = new List<TimelineListItemDto>();
+        foreach (var file in Directory.GetFiles(_encountersDir, "*.json").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+        {
+            var doc = EncounterTimelineCodec.LoadJsonFile(file);
+            var sum = EncounterTimelineCodec.Summarize(doc);
+            list.Add(new TimelineListItemDto(
+                sum.Id,
+                sum.Name,
+                sum.Source,
+                sum.DurationSec,
+                sum.UptimePct,
+                sum.DowntimeCount,
+                sum.PhaseCount,
+                sum.RaidBuffWindowCount,
+                sum.Level,
+                sum.DutyKey,
+                sum.DutyName,
+                sum.Category,
+                sum.MaxTargetCount));
+        }
+
+        return list;
+    }
+
+    public EncounterTimelineDocument GetTimeline(string id)
+    {
+        var safeId = SanitizeTimelineId(id);
+        var path = Path.Combine(_encountersDir, $"{safeId}.json");
+        if (!File.Exists(path))
+            throw new FileNotFoundException($"未找到时间轴：{safeId}");
+        return EncounterTimelineCodec.LoadJsonFile(path);
+    }
+
+    public async Task<TimelineImportResponse> ImportTimelineAsync(TimelineImportRequest req, CancellationToken ct)
+    {
+        var fmt = (req.Format ?? "cactbot").Trim().ToLowerInvariant();
+        EncounterTimelineDocument doc;
+        switch (fmt)
+        {
+            case "json":
+            {
+                if (string.IsNullOrWhiteSpace(req.Content))
+                    throw new ArgumentException("请提供时间轴 JSON 内容。");
+                doc = EncounterTimelineCodec.ParseJson(req.Content);
+                if (!string.IsNullOrWhiteSpace(req.Name))
+                    doc.Name = req.Name.Trim();
+                break;
+            }
+            case "cactbot":
+            {
+                if (string.IsNullOrWhiteSpace(req.Content))
+                    throw new ArgumentException("请提供 Cactbot / ACT 时间轴文本。");
+                doc = EncounterTimelineCodec.ParseCactbotTimeline(req.Content, req.Name, req.DurationOverrideSec);
+                break;
+            }
+            case "fflogs_replay":
+            {
+                if (string.IsNullOrWhiteSpace(req.Content))
+                    throw new ArgumentException("请提供本地 FFLogs 回放 JSON 内容。");
+                var ds = System.Text.Json.JsonSerializer.Deserialize<FflogsReplayDataset>(
+                    req.Content,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+                    ?? throw new InvalidOperationException("FFLogs 回放 JSON 解析失败。");
+                doc = EncounterTimelineCodec.FromFflogsReplayDataset(ds, req.InferDowntimeGapSec);
+                if (!string.IsNullOrWhiteSpace(req.Name))
+                    doc.Name = req.Name.Trim();
+                break;
+            }
+            case "fflogs":
+            {
+                if (string.IsNullOrWhiteSpace(req.ReportCode) || !req.FightId.HasValue)
+                    throw new ArgumentException("请提供 FFLogs ReportCode 和 FightId。");
+                using var client = new FflogsV1Client(string.IsNullOrWhiteSpace(req.ApiKey) ? null : req.ApiKey);
+                doc = await FflogsEncounterExtractor.ExtractFromFightAsync(client, req.ReportCode.Trim(), req.FightId.Value, req.ActorId, ct);
+                if (!string.IsNullOrWhiteSpace(req.Name))
+                    doc.Name = req.Name.Trim();
+                break;
+            }
+            default:
+                throw new ArgumentException($"不支持的时间轴格式：{req.Format}");
+        }
+
+        if (req.DurationOverrideSec is > 10)
+        {
+            var overridden = EncounterTimelineCodec.ToEncounter(doc).WithDurationMs((long)(req.DurationOverrideSec.Value * 1000.0));
+            doc = EncounterTimelineCodec.FromEncounter(overridden);
+        }
+
+        var fallbackId = !string.IsNullOrWhiteSpace(doc.Id)
+            ? doc.Id
+            : $"{fmt}_{DateTimeOffset.UtcNow:yyyyMMdd_HHmmss}";
+        doc.Id = SanitizeTimelineId(string.IsNullOrWhiteSpace(req.SaveAsId) ? fallbackId : req.SaveAsId);
+
+        var outPath = Path.Combine(_encountersDir, $"{doc.Id}.json");
+        EncounterTimelineCodec.SaveJsonFile(doc, outPath);
+        var summary = EncounterTimelineCodec.Summarize(doc);
+        return new TimelineImportResponse(doc.Id, doc, summary);
+    }
+
+    private static string SanitizeTimelineId(string raw)
+    {
+        var chars = raw.Trim().ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) || c is '_' or '-' ? c : '_').ToArray();
+        var cleaned = new string(chars).Trim('_');
+        return string.IsNullOrWhiteSpace(cleaned) ? $"timeline_{DateTimeOffset.UtcNow:yyyyMMdd_HHmmss}" : cleaned;
+    }
+
+    public TimelineImportResponse SaveTimeline(TimelineSaveRequest req)
+    {
+        var doc = req.Document ?? throw new ArgumentException("请提供时间轴数据。");
+        var fallback = !string.IsNullOrWhiteSpace(doc.Id) ? doc.Id : $"custom_{DateTimeOffset.UtcNow:yyyyMMdd_HHmmss}";
+        doc.Id = SanitizeTimelineId(string.IsNullOrWhiteSpace(req.SaveAsId) ? fallback : req.SaveAsId);
+        if (string.IsNullOrWhiteSpace(doc.Source))
+            doc.Source = "Custom Editor";
+
+        var outPath = Path.Combine(_encountersDir, $"{doc.Id}.json");
+        EncounterTimelineCodec.SaveJsonFile(doc, outPath);
+        var summary = EncounterTimelineCodec.Summarize(doc);
+        return new TimelineImportResponse(doc.Id, doc, summary);
+    }
+
+    public bool DeleteTimeline(string id)
+    {
+        var safeId = SanitizeTimelineId(id);
+        var path = Path.Combine(_encountersDir, $"{safeId}.json");
+        if (!File.Exists(path))
+            return false;
+        File.Delete(path);
+        return true;
+    }
+
+    public BatchSimulateResponse BatchSimulate(BatchSimulateRequest req)
+    {
+        var sw = Stopwatch.StartNew();
+        var jobKey = NormalizeJob(req.Job);
+        var rules = GetRules(jobKey);
+        var rows = new List<BatchSimulateRowDto>(req.TimelineIds.Count);
+
+        foreach (var id in req.TimelineIds.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var doc = GetTimeline(id);
+            var sum = EncounterTimelineCodec.Summarize(doc);
+            var encounter = EncounterTimelineCodec.ToEncounter(doc);
+
+            var stats = ToPlayerStats(req.Stats, rules.JobId);
+            var acrDto = req.Acr;
+            if (req.AutoSyncLevel && encounter.Level != stats.Level)
+            {
+                var synced = PlayerStats.CreateDefaultForLevel(encounter.Level, rules.JobId);
+                stats = new PlayerStats
+                {
+                    Level = encounter.Level,
+                    JobId = rules.JobId,
+                    SkillSpeed = synced.SkillSpeed,
+                    CriticalHit = synced.CriticalHit,
+                    DirectHit = synced.DirectHit,
+                    Determination = synced.Determination,
+                    Tenacity = synced.Tenacity,
+                    NetworkLockTaxMs = stats.NetworkLockTaxMs,
+                    IncludeAutoAttacks = stats.IncludeAutoAttacks,
+                };
+            }
+
+            SimReport report;
+            IReadOnlyList<RotationDiagnostic> diags;
+            lock (_staticSyncLock)
+            {
+                var world = new SimWorld(stats, encounter, rules, _snapshot);
+                var module = _registry.CreateModule(jobKey);
+                var (plugin, driver) = CreateAcrDriver(jobKey, module, acrDto, null, stats.SkillSpeed, req.AdapterId);
+                report = new SimulationEngine().Run(world, module, driver, recordTimeline: true);
+                diags = RotationLossAnalyzer.Analyze(report, encounter, rules, plugin.GetDiagnosticSourceHints(jobKey));
+            }
+
+            rows.Add(new BatchSimulateRowDto(
+                sum.Id,
+                sum.Name,
+                sum.DutyKey,
+                encounter.Level,
+                sum.DurationSec,
+                sum.UptimePct,
+                sum.DowntimeCount,
+                System.Math.Round(report.EffectivePotencyPerSecond, 2),
+                System.Math.Round(report.TotalEffectivePotency, 1),
+                System.Math.Round(report.RaidBuffEffectivePotencyShare, 1),
+                System.Math.Round(report.GcdUptimePercent, 2),
+                report.TotalClipMs,
+                report.GaugeOvercapTotal,
+                diags.Count));
+        }
+
+        sw.Stop();
+        return new BatchSimulateResponse(jobKey, System.Math.Round(sw.Elapsed.TotalMilliseconds, 2), rows);
+    }
+
+    private EncounterProfile ToEncounter(EncounterDto dto)
+    {
+        if (dto.CustomTimeline != null)
+        {
+            var custom = EncounterTimelineCodec.ToEncounter(dto.CustomTimeline);
+            return dto.DurationSec > 0 ? custom.WithDurationMs(System.Math.Clamp(dto.DurationSec, 15, 1800) * 1000L) : custom;
+        }
+
+        if (!string.IsNullOrWhiteSpace(dto.TimelineId))
+        {
+            var doc = GetTimeline(dto.TimelineId);
+            var profile = EncounterTimelineCodec.ToEncounter(doc);
+            if (dto.DurationSec > 0)
+                profile = profile.WithDurationMs(System.Math.Clamp(dto.DurationSec, 15, 1800) * 1000L);
+            return profile;
+        }
+
+        var durationMs = System.Math.Clamp(dto.DurationSec, 15, 1800) * 1000L;
         var targetCount = System.Math.Clamp(dto.TargetCount, 1, 10);
 
         var downtimes = new List<DowntimeWindow>();
@@ -666,6 +887,7 @@ public sealed class SimApiService
             Downtimes = downtimes,
             TargetCounts = [new(0, targetCount)],
             PartyBuffs = buffs,
+            DelayPeriodicPartyBuffsAcrossDowntime = dto.DelayPeriodicPartyBuffsAcrossDowntime,
         };
     }
 

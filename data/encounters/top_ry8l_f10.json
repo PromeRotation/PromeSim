@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "1.0",
+  "id": "top_ry8l_f10",
+  "name": "The Omega Protocol (ry8L13QPg7NkXGnF#f10)",
+  "source": "FFLogs v1 (ry8L13QPg7NkXGnF#f10)",
+  "level": 90,
+  "dutyKey": "top",
+  "dutyName": "欧米茄绝境验证战",
+  "category": "Ultimate",
+  "durationSec": 1130.29,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 124.95,
+      "endSec": 128.34,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 160.17,
+      "endSec": 188.74,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 273.65,
+      "endSec": 306.2,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 449.87,
+      "endSec": 457.06,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 512,
+      "endSec": 528.54,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 556.23,
+      "endSec": 604.67,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 638.48,
+      "endSec": 699.15,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 750.26,
+      "endSec": 782.35,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 813.23,
+      "endSec": 869.14,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 124.95,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 128.34,
+      "endSec": 160.17,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 188.74,
+      "endSec": 273.65,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 306.2,
+      "endSec": 449.87,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 457.06,
+      "endSec": 512,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 528.54,
+      "endSec": 556.23,
+      "name": "P6",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 604.67,
+      "endSec": 638.48,
+      "name": "P7",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 699.15,
+      "endSec": 750.26,
+      "name": "P8",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 782.35,
+      "endSec": 813.23,
+      "name": "P9",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 869.14,
+      "endSec": 1130.29,
+      "name": "P10",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 128.34,
+      "targetCount": 2
+    },
+    {
+      "startSec": 160.12,
+      "targetCount": 1
+    },
+    {
+      "startSec": 188.74,
+      "targetCount": 2
+    },
+    {
+      "startSec": 242.06,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 2.1,
+      "endSec": 22.12,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 2.73,
+      "endSec": 23.64,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 3.4,
+      "endSec": 23.37,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 128.07,
+      "endSec": 148.99,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 129.19,
+      "endSec": 149.21,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 130.57,
+      "endSec": 150.55,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 307.85,
+      "endSec": 327.86,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 308.03,
+      "endSec": 327.99,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 308.07,
+      "endSec": 328.97,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 428.02,
+      "endSec": 447.99,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 428.2,
+      "endSec": 449.11,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 494.98,
+      "endSec": 515,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 606.55,
+      "endSec": 626.51,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 610.84,
+      "endSec": 631.74,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 615.34,
+      "endSec": 635.36,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 727.13,
+      "endSec": 747.13,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 731.68,
+      "endSec": 752.58,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 735.75,
+      "endSec": 755.76,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 871.42,
+      "endSec": 891.39,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 871.91,
+      "endSec": 891.93,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 872.49,
+      "endSec": 893.4,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 992.51,
+      "endSec": 1013.42,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 994.12,
+      "endSec": 1014.14,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 995.01,
+      "endSec": 1014.98,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 1114.63,
+      "endSec": 1130.29,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 1116.06,
+      "endSec": 1130.24,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 1119.99,
+      "endSec": 1130.29,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

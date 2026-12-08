@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.0",
+  "id": "uwu_1nvd_f38",
+  "name": "究极神兵 (1NVdaRCLT6zPQZXg#f38)",
+  "source": "FFLogs v1 (1NVdaRCLT6zPQZXg#f38)",
+  "level": 70,
+  "dutyKey": "uwu",
+  "dutyName": "究极神兵绝境战",
+  "category": "Ultimate",
+  "durationSec": 682.74,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 34.56,
+      "endSec": 38.84,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 69.82,
+      "endSec": 74.1,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 111.7,
+      "endSec": 125.2,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 183.92,
+      "endSec": 188.21,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 207.64,
+      "endSec": 215.23,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 237.77,
+      "endSec": 245.36,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 291.95,
+      "endSec": 299.55,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 322.45,
+      "endSec": 415.73,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 443.98,
+      "endSec": 463.69,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 522.42,
+      "endSec": 526.71,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 559.31,
+      "endSec": 563.61,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 580.41,
+      "endSec": 620.78,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 34.56,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 38.84,
+      "endSec": 69.82,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 74.1,
+      "endSec": 111.7,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 125.2,
+      "endSec": 183.92,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 188.21,
+      "endSec": 207.64,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 215.23,
+      "endSec": 237.77,
+      "name": "P6",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 245.36,
+      "endSec": 291.95,
+      "name": "P7",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 299.55,
+      "endSec": 322.45,
+      "name": "P8",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 415.73,
+      "endSec": 443.98,
+      "name": "P9",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 463.69,
+      "endSec": 522.42,
+      "name": "P10",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 526.71,
+      "endSec": 559.31,
+      "name": "P11",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 563.61,
+      "endSec": 580.41,
+      "name": "P12",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 620.78,
+      "endSec": 682.74,
+      "name": "P13",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 0.58,
+      "endSec": 20.62,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 1.74,
+      "endSec": 22.76,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1185,
+      "name": "义结金兰",
+      "startSec": 2.59,
+      "endSec": 23.52,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 4.15,
+      "endSec": 24.15,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 124.85,
+      "endSec": 144.87,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1185,
+      "name": "义结金兰",
+      "startSec": 125.87,
+      "endSec": 146.78,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 126.27,
+      "endSec": 146.24,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 126.32,
+      "endSec": 147.31,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 264.7,
+      "endSec": 284.68,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 264.92,
+      "endSec": 284.95,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1185,
+      "name": "义结金兰",
+      "startSec": 268.58,
+      "endSec": 289.5,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 274.78,
+      "endSec": 295.79,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 412.64,
+      "endSec": 432.67,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1185,
+      "name": "义结金兰",
+      "startSec": 415.81,
+      "endSec": 436.73,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 416.93,
+      "endSec": 437.94,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 417.51,
+      "endSec": 437.5,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 535.41,
+      "endSec": 555.42,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 537.2,
+      "endSec": 558.2,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1185,
+      "name": "义结金兰",
+      "startSec": 537.6,
+      "endSec": 558.51,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 537.6,
+      "endSec": 557.57,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 655.4,
+      "endSec": 675.41,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 657.23,
+      "endSec": 678.22,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 657.94,
+      "endSec": 677.91,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1185,
+      "name": "义结金兰",
+      "startSec": 658.3,
+      "endSec": 679.21,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

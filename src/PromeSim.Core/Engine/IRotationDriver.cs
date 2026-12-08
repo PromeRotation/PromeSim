@@ -11,6 +11,8 @@ public interface IRotationDriver
 {
     string Name { get; }
 
+    bool SupportsDowntimeActions => false;
+
     void Initialize(SimWorld world);
 
     IReadOnlyList<ScheduledPrePullAction> GetPrePullActions(SimWorld world) => Array.Empty<ScheduledPrePullAction>();

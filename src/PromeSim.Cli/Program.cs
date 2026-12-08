@@ -27,6 +27,7 @@ internal static class Program
     private static readonly string JobsDataDir = Path.Combine(RepoRoot, "data", "jobs");
     private static readonly string SuitesDir = Path.Combine(RepoRoot, "data", "suites");
     private static readonly string FflogsDir = Path.Combine(RepoRoot, "data", "fflogs");
+    private static readonly string EncountersDir = Path.Combine(RepoRoot, "data", "encounters");
     private static readonly string ExperimentsDir = Path.Combine(RepoRoot, "data", "experiments");
 
     private static readonly JsonSerializerOptions JsonOpts = new()
@@ -61,6 +62,7 @@ internal static class Program
                 "suite" => await RunSuiteAsync(args.Skip(1).ToArray()),
                 "diagnose" => RunDiagnose(args.Skip(1).ToArray()),
                 "replay" => RunReplay(args.Skip(1).ToArray()),
+                "timeline" => await RunTimelineAsync(args.Skip(1).ToArray()),
                 "exp" => RunExperiments(args.Skip(1).ToArray()),
                 "live-stats" => await RunLiveStatsAsync(args.Skip(1).ToArray()),
                 _ => UnknownCommand(args[0]),
@@ -534,11 +536,21 @@ internal static class Program
         var snapshot = File.Exists(DefaultSnapshotPath) ? LuminaSnapshotExtractor.LoadSnapshot(DefaultSnapshotPath) : null;
         var registry = JobRegistry.CreateDefault();
         var rules = JobRegistry.LoadRulePack(JobsDataDir, jobKey);
-        var encounter = BuildEncounter(encounterKind, durationSec * 1000L);
-        var stats = new PlayerStats { Level = level, JobId = rules.JobId, SkillSpeed = sks };
+        var encounter = ResolveEncounter(args, encounterKind, durationSec);
+        var effectiveLevel = HasArg(args, "--level") ? level : encounter.Level;
+        var stats = HasArg(args, "--sks") || !HasArg(args, "--timeline")
+            ? new PlayerStats { Level = effectiveLevel, JobId = rules.JobId, SkillSpeed = sks }
+            : PlayerStats.CreateDefaultForLevel(effectiveLevel, rules.JobId);
+
+        if (!HasArg(args, "--opener") && effectiveLevel < 100)
+        {
+            var levelOpener = effectiveLevel <= 70 ? "lv70" : effectiveLevel <= 80 ? "lv80" : "lv90";
+            if (plugin.BuildSweepPresets(jobKey, potion).Any(p => string.Equals(p.OpenerKey, levelOpener, StringComparison.OrdinalIgnoreCase)))
+                openerArg = levelOpener;
+        }
 
         var jobModule = registry.CreateModule(jobKey);
-        var label = $"{plugin.DisplayName}-{jobKey} (Lv{level}, SkS={sks}, Opener={openerArg}, Pot={potion})";
+        var label = $"{plugin.DisplayName}-{jobKey} (Lv{effectiveLevel}, SkS={stats.SkillSpeed}, Opener={openerArg}, Pot={potion})";
         var world = new SimWorld(stats, encounter, rules, snapshot);
         var driver = plugin.CreateDriver(jobKey, jobModule, new AcrDriverOptions
         {
@@ -575,7 +587,7 @@ internal static class Program
         var snapshot = File.Exists(DefaultSnapshotPath) ? LuminaSnapshotExtractor.LoadSnapshot(DefaultSnapshotPath) : null;
         var registry = JobRegistry.CreateDefault();
         var rules = JobRegistry.LoadRulePack(JobsDataDir, jobKey);
-        var encounter = BuildEncounter(encounterKind, durationSec * 1000L);
+        var encounter = ResolveEncounter(args, encounterKind, durationSec);
 
         var plugins = CreatePluginRegistry(args);
         var plugin = plugins.Resolve(jobKey, adapterArg);
@@ -649,14 +661,23 @@ internal static class Program
         var durationSec = int.Parse(GetArg(args, "--duration", "180"));
         var sks = int.Parse(GetArg(args, "--sks", "420"));
         var beam = int.Parse(GetArg(args, "--beam", "48"));
+        var usePotion = args.Contains("--potion");
 
         var snapshot = File.Exists(DefaultSnapshotPath) ? LuminaSnapshotExtractor.LoadSnapshot(DefaultSnapshotPath) : null;
         var registry = JobRegistry.CreateDefault();
         var rules = JobRegistry.LoadRulePack(JobsDataDir, jobKey);
-        var encounter = BuildEncounter(encounterKind, durationSec * 1000L);
-        var stats = new PlayerStats { JobId = rules.JobId, SkillSpeed = sks };
+        var encounter = ResolveEncounter(args, encounterKind, durationSec);
+        var stats = HasArg(args, "--sks") || !HasArg(args, "--timeline")
+            ? new PlayerStats { Level = encounter.Level, JobId = rules.JobId, SkillSpeed = sks }
+            : PlayerStats.CreateDefaultForLevel(encounter.Level, rules.JobId);
 
-        var optResult = RotationOptimizer.SearchBestSequence(stats, encounter, rules, registry.CreateModule(jobKey), snapshot, beamWidth: beam, maxSteps: durationSec * 2);
+        var optResult = RotationOptimizer.SearchBestSequence(
+            stats,
+            encounter,
+            rules,
+            registry.CreateModule(jobKey),
+            snapshot,
+            new BeamSearchOptions(BeamWidth: beam, MaxSteps: 0, EnablePotion: usePotion));
         if (args.Contains("--json"))
         {
             Console.WriteLine(JsonSerializer.Serialize(new
@@ -665,13 +686,211 @@ internal static class Program
                 elapsedMs = optResult.Elapsed.TotalMilliseconds,
                 epPerSec = System.Math.Round(optResult.BestReport.EffectivePotencyPerSecond, 2),
                 timeline = optResult.BestReport.Timeline.Take(30),
+                tail = optResult.BestReport.Timeline.TakeLast(8),
             }, JsonOpts));
             return 0;
         }
 
-        Console.WriteLine($"BeamSearch ({jobKey}): EP/s={optResult.BestReport.EffectivePotencyPerSecond:F2} ({optResult.EvaluatedStates} states, {optResult.Elapsed.TotalMilliseconds:F0} ms)");
+        Console.WriteLine($"BeamSearch ({jobKey}, Lv{encounter.Level}, 时长 {encounter.DurationMs / 1000.0:F1}s): EP/s={optResult.BestReport.EffectivePotencyPerSecond:F2} ({optResult.EvaluatedStates} states, {optResult.Elapsed.TotalMilliseconds:F0} ms)");
+        var tail = string.Join(" -> ", optResult.BestReport.Timeline.TakeLast(6).Select(c => $"{c.Name}@{c.TimeMs / 1000.0:F1}s"));
+        if (!string.IsNullOrEmpty(tail))
+            Console.WriteLine($"  收尾序列: {tail}");
         return 0;
     }
+
+    private static async Task<int> RunTimelineAsync(string[] args)
+    {
+        var asJson = args.Contains("--json");
+        var sub = args.Length > 0 && !args[0].StartsWith("--") ? args[0].ToLowerInvariant() : "list";
+        var rest = args.Length > 0 && !args[0].StartsWith("--") ? args.Skip(1).ToArray() : args;
+
+        switch (sub)
+        {
+            case "list":
+            {
+                var items = new List<EncounterTimelineSummary>();
+                if (Directory.Exists(EncountersDir))
+                {
+                    foreach (var file in Directory.GetFiles(EncountersDir, "*.json").OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+                    {
+                        var doc = EncounterTimelineCodec.LoadJsonFile(file);
+                        items.Add(EncounterTimelineCodec.Summarize(doc));
+                    }
+                }
+
+                if (asJson)
+                {
+                    Console.WriteLine(JsonSerializer.Serialize(items, JsonOpts));
+                    return 0;
+                }
+
+                Console.WriteLine($"=== 已保存副本时间轴 ({items.Count}) ===");
+                foreach (var item in items)
+                {
+                    var dutyTag = string.IsNullOrWhiteSpace(item.DutyKey) ? item.Category : item.DutyKey.ToUpperInvariant();
+                    Console.WriteLine($"  {item.Id,-20} | Lv{item.Level,-3} | {dutyTag,-8} | {item.DurationSec,6:F1}s | 输出 {item.UptimePct,5:F1}% | 上天={item.DowntimeCount} | 团辅={item.RaidBuffWindowCount,2} | {item.Name}");
+                }
+                return 0;
+            }
+
+            case "inspect":
+            {
+                var target = rest.FirstOrDefault(a => !a.StartsWith("--"))
+                    ?? throw new ArgumentException("用法: timeline inspect <path-or-id> [--json]");
+                var doc = LoadTimelineDocument(target);
+                var summary = EncounterTimelineCodec.Summarize(doc);
+                if (asJson)
+                {
+                    Console.WriteLine(JsonSerializer.Serialize(new { summary, document = doc }, JsonOpts));
+                    return 0;
+                }
+
+                Console.WriteLine($"=== 时间轴: {summary.Name} ({summary.Id}) ===");
+                Console.WriteLine($"等级: Lv{summary.Level} | 分类: {summary.Category} ({summary.DutyName}) | 来源: {summary.Source} | 时长: {summary.DurationSec:F1}s | 有效输出: {summary.UptimeSec:F1}s ({summary.UptimePct:F1}%) | 团辅窗口: {summary.RaidBuffWindowCount}");
+                foreach (var dt in doc.Downtimes)
+                    Console.WriteLine($"  [上天/{dt.Kind}] {dt.StartSec:F1}s -> {dt.EndSec:F1}s ({dt.Label})");
+                foreach (var ph in doc.Phases)
+                    Console.WriteLine($"  [阶段] {ph.StartSec:F1}s -> {ph.EndSec:F1}s | {ph.Name} | 权重={ph.DamageWeight:F2}");
+                return 0;
+            }
+
+            case "import-cactbot":
+            {
+                var filePath = rest.FirstOrDefault(a => !a.StartsWith("--"))
+                    ?? throw new ArgumentException("用法: timeline import-cactbot <file.txt> [--id <id>] [--name <name>] [--duration <sec>] [--out <path>] [--json]");
+                var resolved = ResolveExistingPath(filePath);
+                var text = await File.ReadAllTextAsync(resolved);
+                var name = GetArg(rest, "--name", Path.GetFileNameWithoutExtension(resolved));
+                var durArg = GetArg(rest, "--duration", string.Empty);
+                double? durOverride = double.TryParse(durArg, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var dv) ? dv : null;
+
+                var doc = EncounterTimelineCodec.ParseCactbotTimeline(text, name, durOverride);
+                return SaveAndPrintImportedTimeline(doc, rest, asJson, Path.GetFileNameWithoutExtension(resolved));
+            }
+
+            case "import-replay":
+            {
+                var filePath = rest.FirstOrDefault(a => !a.StartsWith("--"))
+                    ?? throw new ArgumentException("用法: timeline import-replay <fflogs_replay.json> [--id <id>] [--infer-downtime-sec <sec>] [--out <path>] [--json]");
+                var resolved = ResolveExistingPath(filePath);
+                var ds = FflogsReplayDataset.LoadFromFile(resolved);
+                var gapArg = GetArg(rest, "--infer-downtime-sec", string.Empty);
+                double? gapSec = double.TryParse(gapArg, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gv) ? gv : null;
+
+                var doc = EncounterTimelineCodec.FromFflogsReplayDataset(ds, gapSec);
+                var fallbackId = $"{ds.Metadata.ReportCode}_f{ds.Metadata.FightId}".Trim('_').ToLowerInvariant();
+                return SaveAndPrintImportedTimeline(doc, rest, asJson, string.IsNullOrWhiteSpace(fallbackId) ? Path.GetFileNameWithoutExtension(resolved) : fallbackId);
+            }
+
+            case "import-fflogs":
+            {
+                var report = GetArg(rest, "--report", string.Empty);
+                var fightStr = GetArg(rest, "--fight", string.Empty);
+                if (string.IsNullOrWhiteSpace(report) || !int.TryParse(fightStr, out var fightId))
+                    throw new ArgumentException("用法: timeline import-fflogs --report <code> --fight <id> [--actor <id>] [--api-key <key>] [--id <id>] [--out <path>] [--json]");
+
+                var actorStr = GetArg(rest, "--actor", string.Empty);
+                int? actorId = int.TryParse(actorStr, out var aid) ? aid : null;
+                var apiKey = GetArg(rest, "--api-key", string.Empty);
+
+                using var client = new FflogsV1Client(string.IsNullOrWhiteSpace(apiKey) ? null : apiKey);
+                var doc = await FflogsEncounterExtractor.ExtractFromFightAsync(client, report, fightId, actorId);
+                var lvArg = GetArg(rest, "--level", string.Empty);
+                if (int.TryParse(lvArg, out var lvOverride) && lvOverride is >= 1 and <= 100)
+                    doc.Level = lvOverride;
+                var dutyArg = GetArg(rest, "--duty", string.Empty);
+                if (!string.IsNullOrWhiteSpace(dutyArg))
+                    doc.DutyKey = dutyArg.Trim().ToLowerInvariant();
+                var dutyNameArg = GetArg(rest, "--duty-name", string.Empty);
+                if (!string.IsNullOrWhiteSpace(dutyNameArg))
+                    doc.DutyName = dutyNameArg.Trim();
+                var catArg = GetArg(rest, "--category", string.Empty);
+                if (!string.IsNullOrWhiteSpace(catArg))
+                    doc.Category = catArg.Trim();
+                return SaveAndPrintImportedTimeline(doc, rest, asJson, $"{report}_f{fightId}".ToLowerInvariant());
+            }
+
+            default:
+                throw new ArgumentException($"未知 timeline 子命令: {sub}");
+        }
+    }
+
+    private static int SaveAndPrintImportedTimeline(EncounterTimelineDocument doc, string[] args, bool asJson, string fallbackId)
+    {
+        var idArg = GetArg(args, "--id", string.Empty);
+        doc.Id = SanitizeTimelineId(!string.IsNullOrWhiteSpace(idArg) ? idArg : (string.IsNullOrWhiteSpace(doc.Id) ? fallbackId : doc.Id));
+        var outArg = GetArg(args, "--out", string.Empty);
+        var outPath = string.IsNullOrWhiteSpace(outArg)
+            ? Path.Combine(EncountersDir, $"{doc.Id}.json")
+            : (Path.IsPathRooted(outArg) ? outArg : Path.Combine(RepoRoot, outArg));
+
+        EncounterTimelineCodec.SaveJsonFile(doc, outPath);
+        var summary = EncounterTimelineCodec.Summarize(doc);
+
+        if (asJson)
+        {
+            Console.WriteLine(JsonSerializer.Serialize(new { savedPath = outPath, summary, document = doc }, JsonOpts));
+            return 0;
+        }
+
+        Console.WriteLine($"[Timeline Saved] {outPath}");
+        Console.WriteLine($"  ID={summary.Id} | {summary.Name} | 时长={summary.DurationSec:F1}s | 有效输出={summary.UptimePct:F1}% | 上天={summary.DowntimeCount} | 团辅窗={summary.RaidBuffWindowCount}");
+        return 0;
+    }
+
+    private static EncounterProfile ResolveEncounter(string[] args, string defaultKind, int defaultDurationSec)
+    {
+        var timelineArg = GetArg(args, "--timeline", string.Empty);
+        if (string.IsNullOrWhiteSpace(timelineArg))
+            return BuildEncounter(defaultKind, defaultDurationSec * 1000L);
+
+        var doc = LoadTimelineDocument(timelineArg);
+        var profile = EncounterTimelineCodec.ToEncounter(doc);
+        if (HasArg(args, "--duration"))
+            profile = profile.WithDurationMs(defaultDurationSec * 1000L);
+        return profile;
+    }
+
+    private static EncounterTimelineDocument LoadTimelineDocument(string pathOrId)
+    {
+        var direct = Path.IsPathRooted(pathOrId) ? pathOrId : Path.Combine(RepoRoot, pathOrId);
+        if (!File.Exists(direct))
+        {
+            var inEncounters = Path.Combine(EncountersDir, pathOrId.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? pathOrId : $"{pathOrId}.json");
+            if (File.Exists(inEncounters))
+                direct = inEncounters;
+        }
+
+        if (!File.Exists(direct))
+            throw new FileNotFoundException($"未找到副本时间轴文件或 ID：{pathOrId}");
+
+        if (direct.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+        {
+            var doc = EncounterTimelineCodec.ParseCactbotTimeline(File.ReadAllText(direct), Path.GetFileNameWithoutExtension(direct));
+            doc.Id = SanitizeTimelineId(Path.GetFileNameWithoutExtension(direct));
+            return doc;
+        }
+
+        return EncounterTimelineCodec.LoadJsonFile(direct);
+    }
+
+    private static string ResolveExistingPath(string path)
+    {
+        var resolved = Path.IsPathRooted(path) ? path : Path.Combine(RepoRoot, path);
+        if (!File.Exists(resolved))
+            throw new FileNotFoundException($"文件不存在：{resolved}");
+        return resolved;
+    }
+
+    private static string SanitizeTimelineId(string raw)
+    {
+        var chars = raw.Trim().ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) || c is '_' or '-' ? c : '_').ToArray();
+        var cleaned = new string(chars).Trim('_');
+        return string.IsNullOrWhiteSpace(cleaned) ? $"timeline_{DateTimeOffset.UtcNow:yyyyMMddHHmmss}" : cleaned;
+    }
+
+    private static bool HasArg(string[] args, string name)
+        => args.Any(a => string.Equals(a, name, StringComparison.OrdinalIgnoreCase));
 
     private static BenchmarkSuiteSpec LoadSuite(string suiteId)
     {
@@ -741,11 +960,12 @@ internal static class Program
         Console.WriteLine("  suite      [--job <21职业缩写>] [--suite <job>_default] [--adapter <id>] [--opener <name>] [--sks 420] [--live] [--save-exp <name>] [--note <text>] [--json]");
         Console.WriteLine("  diagnose   [--job <21职业缩写>] [--scenario dummy_600|raid_2gcd_600|raid_3gcd_600] [--adapter <id>] [--json]");
         Console.WriteLine("  replay     [--file <fflogs.json>] [--all] [--job <职业>] [--tolerance 120] [--json]");
+        Console.WriteLine("  timeline   list | inspect <path-or-id> | import-cactbot <txt> | import-replay <json> | import-fflogs --report <code> --fight <id> [--json]");
         Console.WriteLine("  exp        list | feedback | brief [id] | promote <id> [note] | reject <id> <reason> [--json]");
         Console.WriteLine("  live-stats [--endpoint http://127.0.0.1:18777/mcp] [--json]  从卫月 MCP 读取实时面板");
         Console.WriteLine("  extract    <sqpackPath> [outJson]");
         Console.WriteLine("  diff       <oldSnap.json> <newSnap.json> [--json]");
-        Console.WriteLine("  run / sweep / optimize [--job <21职业缩写>] [--adapter <id>] [--plugin <path>] [--json]");
+        Console.WriteLine("  run / sweep / optimize [--job <21职业缩写>] [--timeline <path-or-id>] [--adapter <id>] [--plugin <path>] [--json]");
     }
 
     private static string ResolveRepoRoot()

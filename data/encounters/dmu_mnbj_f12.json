@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.0",
+  "id": "dmu_mnbj_f12",
+  "name": "Dancing Mad (mNBjTfQ8y3V91Xdx#f12)",
+  "source": "FFLogs v1 (mNBjTfQ8y3V91Xdx#f12)",
+  "level": 100,
+  "dutyKey": "dmu",
+  "dutyName": "妖星乱舞绝境战",
+  "category": "Ultimate",
+  "durationSec": 1115.07,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 199.1,
+      "endSec": 209.46,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 383.31,
+      "endSec": 429.27,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 729.18,
+      "endSec": 733.64,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 865.89,
+      "endSec": 896.86,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 199.1,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 209.46,
+      "endSec": 383.31,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 429.27,
+      "endSec": 729.18,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 733.64,
+      "endSec": 865.89,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 896.86,
+      "endSec": 1115.07,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 429.27,
+      "targetCount": 2
+    },
+    {
+      "startSec": 725.12,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 3.43,
+      "endSec": 24.34,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 3.79,
+      "endSec": 24.78,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 3.79,
+      "endSec": 24.69,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 3.83,
+      "endSec": 24.6,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 4.54,
+      "endSec": 24.52,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 123.52,
+      "endSec": 144.29,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 123.74,
+      "endSec": 144.73,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 124.06,
+      "endSec": 144.96,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 124.46,
+      "endSec": 145.22,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 124.55,
+      "endSec": 144.51,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 244.1,
+      "endSec": 265.02,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 244.24,
+      "endSec": 265.24,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 244.55,
+      "endSec": 265.47,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 245.3,
+      "endSec": 266.09,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 245.39,
+      "endSec": 265.38,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 364.21,
+      "endSec": 385.09,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 364.52,
+      "endSec": 385.45,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 364.52,
+      "endSec": 385.45,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 365.82,
+      "endSec": 386.6,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 366,
+      "endSec": 386,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 484.88,
+      "endSec": 505.89,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 485.5,
+      "endSec": 506.43,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 485.82,
+      "endSec": 506.6,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 486,
+      "endSec": 506.92,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 486.04,
+      "endSec": 506.03,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 605.2,
+      "endSec": 626.2,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 606.05,
+      "endSec": 626.02,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 606.58,
+      "endSec": 627.49,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 606.9,
+      "endSec": 627.67,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 607.52,
+      "endSec": 628.43,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 729.49,
+      "endSec": 750.4,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 730.21,
+      "endSec": 751.12,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 731.59,
+      "endSec": 752.36,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 736.14,
+      "endSec": 756.11,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 737.03,
+      "endSec": 758.03,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 849.48,
+      "endSec": 870.4,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 850.6,
+      "endSec": 871.51,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 851.98,
+      "endSec": 872.76,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 856.26,
+      "endSec": 876.23,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 856.93,
+      "endSec": 877.93,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 977.22,
+      "endSec": 998.14,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 977.22,
+      "endSec": 998.14,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 978.02,
+      "endSec": 998.81,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 978.11,
+      "endSec": 998.1,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 979.23,
+      "endSec": 1000.24,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 1097.23,
+      "endSec": 1115.07,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 1097.23,
+      "endSec": 1115.07,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1297,
+      "name": "鼓励",
+      "startSec": 1098.03,
+      "endSec": 1115.07,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 1098.3,
+      "endSec": 1115.02,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 1099.05,
+      "endSec": 1115.07,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

@@ -632,6 +632,373 @@ internal static class Program
             Console.WriteLine("[SKIP] Optional Local FFLogs Replay Regression (no local data/fflogs/*.json present)");
         }
 
+        Run("EncounterProfile: Delayed periodic buffs across downtime, WithDurationMs & GetLookahead", () =>
+        {
+            var enc = new EncounterProfile
+            {
+                Id = "test_dt",
+                Name = "Test DT",
+                DurationMs = 200_000,
+                Downtimes = [new DowntimeWindow(115_000, 140_000, "Jump")],
+                Phases = [new EncounterPhase(0, 115_000, "P1", 1.0), new EncounterPhase(140_000, 200_000, "P2", 1.25, true)],
+                PartyBuffs = [new PartyBuffSpec(1878, "占卜", 5_000, 120_000, 20_000, DamageMultiplier: 1.06)],
+                ExplicitPartyBuffs = [new ExplicitPartyBuffWindow(1185, "义结金兰", 6_000, 26_000, DamageMultiplier: 1.05)],
+                DelayPeriodicPartyBuffsAcrossDowntime = true,
+                PeriodicBuffDelayAfterDowntimeMs = 2_500,
+            };
+
+            var windows = enc.ExpandPartyBuffWindows();
+            // 5s, then 125s falls in [115s,140s) -> delayed to 142.5s
+            var divWindows = windows.Where(w => w.StatusId == 1878).ToList();
+            AssertEqual(2, divWindows.Count, "Expected 2 Divination windows");
+            AssertEqual(5_000L, divWindows[0].StartMs, "1st Divination at 5s");
+            AssertEqual(142_500L, divWindows[1].StartMs, "2nd Divination delayed to 142.5s");
+            AssertTrue(windows.Any(w => w.StatusId == 1185 && w.StartMs == 6_000), "Explicit buff preserved");
+
+            var laBefore = enc.GetLookahead(100_000);
+            AssertEqual(15_000L, laBefore.MsToNextDowntime, "Lookahead MsToNextDowntime");
+            AssertEqual(25_000L, laBefore.NextDowntimeDurationMs, "Lookahead NextDowntimeDurationMs");
+            AssertEqual(100_000L, laBefore.MsToFightEnd, "Lookahead MsToFightEnd");
+
+            var laP2 = enc.GetLookahead(150_000);
+            AssertEqual(1.25, laP2.CurrentDamageWeight, "P2 DamageWeight");
+
+            var shortened = enc.WithDurationMs(130_000);
+            AssertEqual(130_000L, shortened.DurationMs, "WithDurationMs updates duration");
+            AssertEqual(130_000L, shortened.Downtimes[0].EndMs, "WithDurationMs clamps downtime end");
+            AssertEqual(1, shortened.Phases.Count, "WithDurationMs drops out-of-range P2");
+        });
+
+        Run("DES Engine: Phase DamageWeight & Downtime ClearsTargetDebuffs", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var enc = new EncounterProfile
+            {
+                DurationMs = 20_000,
+                Downtimes = [new DowntimeWindow(10_000, 12_000, "Jump", DowntimeKind.Untargetable, ClearsTargetDebuffs: true)],
+                Phases =
+                [
+                    new EncounterPhase(0, 5_000, "P1-Normal", DamageWeight: 1.0),
+                    new EncounterPhase(5_000, 10_000, "P1-Locked", DamageWeight: 0.0),
+                ],
+            };
+            var world = new SimWorld(stats, enc, rules, snapshot);
+            world.TargetStatuses[88888] = new ActiveStatus
+            {
+                StatusId = 88888,
+                Name = "TestDot",
+                AppliedAtMs = 0,
+                ExpiresAtMs = 19_000,
+                DotTickPotency = 100,
+                DotSnapshotModifiers = new DamageModifiers(1.0, 0, 0, false, false),
+                IsTargetDebuff = true,
+            };
+
+            var rep = new SimulationEngine().Run(world, new WarJobModule(), new SequenceRotationDriver("Idle", Array.Empty<DriverActionRequest>()));
+            // ServerTick at 1.5s and 4.5s are in P1-Normal (2 ticks), 7.5s is in P1-Locked (0 weight), 10s clears TargetStatuses -> no ticks after 12s.
+            AssertTrue(rep.DotEffectivePotency > 150 && rep.DotEffectivePotency < 290, $"Expected 2 DoT ticks before lock/clear, got {rep.DotEffectivePotency:F1}");
+        });
+
+        Run("DES Engine + PCT: Untargetable allows Motifs, CutsceneStun blocks Motifs", () =>
+        {
+            var pctRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "PCT");
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var seq = new List<DriverActionRequest>
+            {
+                new(PctJobModule.FireInRed, false, true),
+                new(PctJobModule.LivingMuse, false, false), // consumes Pom canvas so CreatureMotif becomes executable during downtime
+                new(PctJobModule.CreatureMotif, false, true),
+                new(PctJobModule.FireInRed, false, true),
+            };
+
+            var encUntargetable = new EncounterProfile
+            {
+                DurationMs = 20_000,
+                Downtimes = [new DowntimeWindow(2_000, 9_000, "Jump", DowntimeKind.Untargetable)],
+            };
+            var mod1 = new PctJobModule();
+            var rep1 = new SimulationEngine().Run(
+                new SimWorld(stats, encUntargetable, pctRules, snapshot),
+                mod1,
+                new SequenceRotationDriver("PCT-Untargetable", seq, jobModule: mod1));
+            var motif1 = rep1.Timeline.FirstOrDefault(c => c.ActionId == PctJobModule.WingMotif || c.ActionId == PctJobModule.PomMotif);
+            AssertTrue(motif1 != null && motif1.TimeMs >= 2_000 && motif1.TimeMs < 9_000, "Motif should cast during Untargetable downtime");
+
+            var encCutscene = new EncounterProfile
+            {
+                DurationMs = 20_000,
+                Downtimes = [new DowntimeWindow(2_000, 9_000, "Cutscene", DowntimeKind.CutsceneStun)],
+            };
+            var mod2 = new PctJobModule();
+            var rep2 = new SimulationEngine().Run(
+                new SimWorld(stats, encCutscene, pctRules, snapshot),
+                mod2,
+                new SequenceRotationDriver("PCT-Cutscene", seq, jobModule: mod2));
+            var motif2 = rep2.Timeline.FirstOrDefault(c => c.ActionId == PctJobModule.WingMotif || c.ActionId == PctJobModule.PomMotif);
+            AssertTrue(motif2 != null && motif2.TimeMs >= 9_000, "Motif must wait until CutsceneStun ends");
+        });
+
+        Run("EncounterTimelineCodec: Cactbot .txt, JSON round-trip & FFLogs Replay extraction", () =>
+        {
+            const string cactbot = """
+                hideall "--Reset--"
+                0.0 "--sync--" InCombat { inGameCombat: "1" }
+                145.0 "Boss Jump --untargetable--"
+                165.0 "Boss Land --targetable--"
+                310.0 "Cutscene Transition --untargetable--"
+                325.0 "Phase 3 --targetable--"
+                480.0 "Enrage"
+                """;
+            var parsed = EncounterTimelineCodec.ParseCactbotTimeline(cactbot, "Test Raid");
+            AssertEqual(480.0, parsed.DurationSec, "Cactbot enrage duration");
+            AssertEqual(2, parsed.Downtimes.Count, "Cactbot downtimes count");
+            AssertEqual("Untargetable", parsed.Downtimes[0].Kind, "1st downtime kind");
+            AssertEqual("CutsceneStun", parsed.Downtimes[1].Kind, "2nd downtime cutscene kind");
+
+            var roundTrip = EncounterTimelineCodec.FromEncounter(EncounterTimelineCodec.ToEncounter(parsed));
+            AssertEqual(parsed.Downtimes.Count, roundTrip.Downtimes.Count, "JSON round-trip downtimes");
+
+            var sampleReplay = Path.Combine(root, "data", "fflogs", "6NLCJDp2gknxRT1B_f1_s10.json");
+            if (File.Exists(sampleReplay))
+            {
+                var ds = FflogsReplayDataset.LoadFromFile(sampleReplay);
+                var fromReplay = EncounterTimelineCodec.FromFflogsReplayDataset(ds, inferDowntimeGapSec: 8.0);
+                AssertTrue(fromReplay.DurationSec > 400, "Replay timeline duration should match fight");
+            }
+        });
+
+        Run("FflogsEncounterExtractor: Synthetic raw events -> downtimes, target counts & raid buffs", () =>
+        {
+            const long baseTs = 1_000_000;
+            var enemyJson = System.Text.Json.JsonDocument.Parse("""
+                [
+                  {"type":"targetabilityupdate","timestamp":1100000,"targetID":100,"targetInstance":0,"targetable":0},
+                  {"type":"targetabilityupdate","timestamp":1120000,"targetID":100,"targetInstance":0,"targetable":1},
+                  {"type":"targetabilityupdate","timestamp":1150000,"targetID":101,"targetInstance":0,"targetable":1},
+                  {"type":"death","timestamp":1170000,"targetID":101,"targetInstance":0}
+                ]
+                """).RootElement.EnumerateArray().ToList();
+
+            var buffJson = System.Text.Json.JsonDocument.Parse("""
+                [
+                  {"type":"applybuff","timestamp":1007500,"targetID":1,"ability":{"guid":1878}},
+                  {"type":"removebuff","timestamp":1027500,"targetID":1,"ability":{"guid":1878}}
+                ]
+                """).RootElement.EnumerateArray().ToList();
+
+            var debuffJson = System.Text.Json.JsonDocument.Parse("""
+                [
+                  {"type":"applydebuff","timestamp":1008000,"targetID":100,"ability":{"guid":1221}},
+                  {"type":"removedebuff","timestamp":1028000,"targetID":100,"ability":{"guid":1221}}
+                ]
+                """).RootElement.EnumerateArray().ToList();
+
+            var doc = FflogsEncounterExtractor.ExtractFromRawEvents(
+                "Synthetic Boss",
+                "TESTCODE",
+                1,
+                isKill: true,
+                baseTs,
+                baseTs + 300_000,
+                enemyJson,
+                buffJson,
+                debuffJson,
+                preferredTargetActorId: 100);
+
+            AssertEqual(1, doc.Downtimes.Count, "Expected 1 downtime window");
+            AssertEqual(100.0, doc.Downtimes[0].StartSec, "Downtime start");
+            AssertEqual(120.0, doc.Downtimes[0].EndSec, "Downtime end");
+            AssertTrue(doc.TargetCounts.Any(t => t.TargetCount == 2 && System.Math.Abs(t.StartSec - 150.0) < 0.1), "Expected 2-target segment at 150s");
+            AssertEqual(2, doc.ExplicitPartyBuffs.Count, "Expected Divination + Chain Stratagem");
+        });
+
+        Run("FflogsEncounterExtractor: 100xxxx GUIDs, targetInstance normalization & implicit phase end", () =>
+        {
+            const long baseTs = 2_000_000;
+            var enemyJson = System.Text.Json.JsonDocument.Parse("""
+                [
+                  {"type":"targetabilityupdate","timestamp":2198800,"targetID":105,"targetInstance":1,"targetable":0},
+                  {"type":"targetabilityupdate","timestamp":2209200,"targetID":113,"targetable":1},
+                  {"type":"targetabilityupdate","timestamp":2429000,"targetID":115,"targetable":1},
+                  {"type":"targetabilityupdate","timestamp":2429000,"targetID":116,"targetable":1}
+                ]
+                """).RootElement.EnumerateArray().ToList();
+
+            var buffJson = System.Text.Json.JsonDocument.Parse("""
+                [
+                  {"type":"applybuff","timestamp":2007000,"targetID":1,"ability":{"guid":1001878}},
+                  {"type":"removebuff","timestamp":2027000,"targetID":1,"ability":{"guid":1001878}},
+                  {"type":"applybuff","timestamp":2007000,"targetID":2,"ability":{"guid":1003887}},
+                  {"type":"removebuff","timestamp":2022000,"targetID":2,"ability":{"guid":1003887}}
+                ]
+                """).RootElement.EnumerateArray().ToList();
+
+            var debuffJson = System.Text.Json.JsonDocument.Parse("""
+                [
+                  {"type":"applydebuff","timestamp":2008000,"targetID":105,"ability":{"guid":1001221}},
+                  {"type":"removedebuff","timestamp":2028000,"targetID":105,"ability":{"guid":1001221}}
+                ]
+                """).RootElement.EnumerateArray().ToList();
+
+            var implicitEnds = new Dictionary<(int TargetId, int InstanceId), long>
+            {
+                [(113, 1)] = 383_000L,
+            };
+
+            var docNoActor = FflogsEncounterExtractor.ExtractFromRawEvents(
+                "Dancing Mad",
+                "DMU",
+                21,
+                isKill: true,
+                baseTs,
+                baseTs + 1_074_000,
+                enemyJson,
+                buffJson,
+                debuffJson,
+                bossActorIds: new HashSet<int> { 105, 113, 115, 116 },
+                friendlyActorId: null,
+                implicitEndRelMsByTarget: implicitEnds);
+
+            AssertEqual(2, docNoActor.Downtimes.Count, "Expected P1->P2 and P2->P3 downtimes");
+            AssertEqual(198.8, docNoActor.Downtimes[0].StartSec, "P1->P2 downtime start");
+            AssertEqual(209.2, docNoActor.Downtimes[0].EndSec, "P1->P2 downtime end");
+            AssertEqual(383.0, docNoActor.Downtimes[1].StartSec, "P2->P3 implicit downtime start");
+            AssertEqual(429.0, docNoActor.Downtimes[1].EndSec, "P2->P3 implicit downtime end");
+            AssertTrue(docNoActor.TargetCounts.Any(t => t.TargetCount == 2 && System.Math.Abs(t.StartSec - 429.0) < 0.1), "P3 dual-boss target count = 2");
+            AssertTrue(!docNoActor.TargetCounts.Any(t => t.TargetCount > 2), "Must never inflate target count above 2");
+            AssertEqual(2, docNoActor.ExplicitPartyBuffs.Count, "Single-target Balance excluded when friendlyActorId is null");
+
+            var docActor2 = FflogsEncounterExtractor.ExtractFromRawEvents(
+                "Dancing Mad",
+                "DMU",
+                21,
+                isKill: true,
+                baseTs,
+                baseTs + 1_074_000,
+                enemyJson,
+                buffJson,
+                debuffJson,
+                bossActorIds: new HashSet<int> { 105, 113, 115, 116 },
+                friendlyActorId: 2,
+                implicitEndRelMsByTarget: implicitEnds);
+            AssertTrue(docActor2.ExplicitPartyBuffs.Any(b => b.StatusId == 3887), "Single-target Balance included for targetID=2");
+        });
+
+        Run("Ultimates: KnownUltimateCatalog, Level-sync stats & EncounterProfile metadata round-trip", () =>
+        {
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1073, out var ucob) && ucob.Level == 70 && ucob.DutyKey == "ucob", "UCOB Lv70");
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1074, out var uwu) && uwu.Level == 70 && uwu.DutyKey == "uwu", "UWU Lv70");
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1075, out var tea) && tea.Level == 80 && tea.DutyKey == "tea", "TEA Lv80");
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1076, out var dsr) && dsr.Level == 90 && dsr.DutyKey == "dsr", "DSR Lv90");
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1077, out var top) && top.Level == 90 && top.DutyKey == "top", "TOP Lv90");
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1079, out var fru) && fru.Level == 100 && fru.DutyKey == "fru", "FRU Lv100");
+            AssertTrue(KnownUltimateCatalog.TryGetByEncounterId(1085, out var dmu) && dmu.Level == 100 && dmu.DutyKey == "dmu", "DMU Lv100");
+
+            foreach (var lv in new[] { 70, 80, 90, 100 })
+            {
+                var st = PlayerStats.CreateDefaultForLevel(lv, rules.JobId);
+                AssertEqual(lv, st.Level, $"Stats level {lv}");
+                AssertEqual(2500, FfxivDamageMath.ComputeGcdMs(2500, st.SkillSpeed, lv, 0, snapshot), $"Base GCD at Lv{lv} should be 2500ms");
+            }
+
+            var doc = new EncounterTimelineDocument
+            {
+                Id = "test_tea",
+                Name = "Test TEA",
+                Level = 80,
+                DutyKey = "tea",
+                DutyName = "亚历山大绝境战",
+                Category = "Ultimate",
+                DurationSec = 900,
+            };
+            var enc = EncounterTimelineCodec.ToEncounter(doc).WithDurationMs(880_000);
+            AssertEqual(80, enc.Level, "WithDurationMs preserves Level");
+            AssertEqual("tea", enc.DutyKey, "WithDurationMs preserves DutyKey");
+            var rt = EncounterTimelineCodec.FromEncounter(enc);
+            AssertEqual(80, rt.Level, "FromEncounter preserves Level");
+            AssertEqual("Ultimate", rt.Category, "FromEncounter preserves Category");
+        });
+
+        Run("RotationOptimizer Step2: Kill-time dump & Pre-downtime anti-ghosting (WAR)", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var encKill = EncounterProfile.StandardTwoMinuteRaid(60_000);
+            var optKill = RotationOptimizer.SearchBestSequence(
+                stats,
+                encKill,
+                rules,
+                new WarJobModule(),
+                snapshot,
+                new BeamSearchOptions(BeamWidth: 32, MaxSteps: 0, EnablePotion: false));
+            AssertTrue(optKill.BestReport.TotalEffectivePotency > 20_000, $"Expected high 60s potency, got {optKill.BestReport.TotalEffectivePotency:F1}");
+            var lastCast = optKill.BestReport.Timeline[^1];
+            AssertTrue(lastCast.TimeMs <= 60_000, "Last cast must be within fight duration");
+
+            var encDt = new EncounterProfile
+            {
+                DurationMs = 70_000,
+                Downtimes = [new DowntimeWindow(30_000, 50_000, "Jump", DowntimeKind.Untargetable)],
+            };
+            var optDt = RotationOptimizer.SearchBestSequence(
+                stats,
+                encDt,
+                rules,
+                new WarJobModule(),
+                snapshot,
+                new BeamSearchOptions(BeamWidth: 32, MaxSteps: 0, EnablePotion: false));
+            AssertTrue(!optDt.BestReport.Timeline.Any(c => c.TimeMs >= 30_000 && c.TimeMs < 50_000), "WAR must not cast during Untargetable downtime");
+            var preJumpCasts = optDt.BestReport.Timeline.Where(c => c.TimeMs < 30_000).ToList();
+            AssertTrue(preJumpCasts.Count > 10, "Should execute full pre-jump rotation");
+        });
+
+        Run("RotationOptimizer Step2: Downtime Prep (PCT paints Motifs during Untargetable)", () =>
+        {
+            var pctRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "PCT");
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var enc = new EncounterProfile
+            {
+                DurationMs = 55_000,
+                Downtimes = [new DowntimeWindow(20_000, 35_000, "P1->P2 Jump", DowntimeKind.Untargetable)],
+            };
+            var optPct = RotationOptimizer.SearchBestSequence(
+                stats,
+                enc,
+                pctRules,
+                new PctJobModule(),
+                snapshot,
+                new BeamSearchOptions(BeamWidth: 32, MaxSteps: 0, EnableDowntimePrep: true));
+            var motifInDt = optPct.BestReport.Timeline.Any(c =>
+                c.TimeMs >= 20_000 && c.TimeMs < 35_000 &&
+                c.ActionId is PctJobModule.PomMotif or PctJobModule.WingMotif or PctJobModule.ClawMotif or PctJobModule.MawMotif or PctJobModule.HammerMotif or PctJobModule.StarrySkyMotif);
+            AssertTrue(motifInDt, "PCT Beam Search should automatically paint Motif during Untargetable downtime");
+        });
+
+        Run("RotationOptimizer Step2: HP-Lock (DamageWeight=0) avoids wasting burst", () =>
+        {
+            var stats = new PlayerStats { Level = 100, SkillSpeed = 420, IncludeAutoAttacks = false };
+            var enc = new EncounterProfile
+            {
+                DurationMs = 70_000,
+                Phases =
+                [
+                    new EncounterPhase(0, 20_000, "P1", 1.0),
+                    new EncounterPhase(20_000, 35_000, "HP-Lock", 0.0),
+                    new EncounterPhase(35_000, 70_000, "P2", 1.0),
+                ],
+            };
+            var optLock = RotationOptimizer.SearchBestSequence(
+                stats,
+                enc,
+                rules,
+                new WarJobModule(),
+                snapshot,
+                new BeamSearchOptions(BeamWidth: 32, MaxSteps: 0));
+            var zeroPhaseEp = optLock.BestReport.Timeline.Where(c => c.TimeMs >= 20_000 && c.TimeMs < 35_000).Sum(c => c.EffectivePotency);
+            AssertEqual(0.0, zeroPhaseEp, "HP-Lock phase must yield 0 EP");
+            var postLockBurst = optLock.BestReport.Timeline.Any(c => c.TimeMs >= 35_000 && c.ActionId is WarJobModule.PrimalRend or WarJobModule.PrimalRuination);
+            AssertTrue(postLockBurst, "High-potency finishers should land in active damage phases");
+        });
+
         Console.WriteLine($"\n=== PUBLIC TEST SUMMARY: {_passed} passed, {_failed} failed, {_skipped} skipped ===");
         return _failed == 0 ? 0 : 1;
     }

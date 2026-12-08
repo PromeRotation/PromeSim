@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1.0",
+  "id": "tea_zbr1_f1",
+  "name": "The Epic of Alexander (ZBr1C6MTXFcQ3YgV#f1)",
+  "source": "FFLogs v1 (ZBr1C6MTXFcQ3YgV#f1)",
+  "level": 80,
+  "dutyKey": "tea",
+  "dutyName": "亚历山大绝境战",
+  "category": "Ultimate",
+  "durationSec": 916.86,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 283.07,
+      "endSec": 309.75,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 339.6,
+      "endSec": 399.23,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 431.1,
+      "endSec": 473.03,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 544.11,
+      "endSec": 615.35,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 707.39,
+      "endSec": 721.57,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 795.3,
+      "endSec": 821.48,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 283.07,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 309.75,
+      "endSec": 339.6,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 399.23,
+      "endSec": 431.1,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 473.03,
+      "endSec": 544.11,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 615.35,
+      "endSec": 707.39,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 721.57,
+      "endSec": 795.3,
+      "name": "P6",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 821.48,
+      "endSec": 916.86,
+      "name": "P7",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 141.89,
+      "targetCount": 2
+    },
+    {
+      "startSec": 278.26,
+      "targetCount": 1
+    },
+    {
+      "startSec": 505.75,
+      "targetCount": 2
+    },
+    {
+      "startSec": 506.68,
+      "targetCount": 3
+    },
+    {
+      "startSec": 524.74,
+      "targetCount": 2
+    },
+    {
+      "startSec": 535.2,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 6.59,
+      "endSec": 27.51,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 7.66,
+      "endSec": 27.68,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 9.22,
+      "endSec": 30.22,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 10.02,
+      "endSec": 30,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 142.02,
+      "endSec": 162.05,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 143.18,
+      "endSec": 164.19,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 143.71,
+      "endSec": 164.63,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 146.69,
+      "endSec": 166.68,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 265,
+      "endSec": 286.01,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 265.97,
+      "endSec": 286.01,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 267.26,
+      "endSec": 288.19,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 267.84,
+      "endSec": 287.83,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 399.81,
+      "endSec": 419.83,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 400.88,
+      "endSec": 421.89,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 401.1,
+      "endSec": 422.02,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 402.03,
+      "endSec": 422.02,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 519.78,
+      "endSec": 539.81,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 521.08,
+      "endSec": 542,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 521.93,
+      "endSec": 542.95,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 522.15,
+      "endSec": 542.14,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 639.8,
+      "endSec": 659.82,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 649.73,
+      "endSec": 669.7,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 650.45,
+      "endSec": 671.35,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 655.4,
+      "endSec": 676.41,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 760.21,
+      "endSec": 780.24,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 771.12,
+      "endSec": 792.04,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 775.55,
+      "endSec": 796.56,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 776.9,
+      "endSec": 796.87,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 886.09,
+      "endSec": 906.11,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 891.14,
+      "endSec": 912.04,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 896.86,
+      "endSec": 916.82,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 897.93,
+      "endSec": 916.86,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

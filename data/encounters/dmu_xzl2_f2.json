@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "1.0",
+  "id": "dmu_xzl2_f2",
+  "name": "凯夫卡 / 卡奥斯 / 艾克斯迪司 (xzL2qcNtgYVQKpGX#f2)",
+  "source": "FFLogs v1 (xzL2qcNtgYVQKpGX#f2)",
+  "level": 100,
+  "dutyKey": "dmu",
+  "dutyName": "妖星乱舞绝境战",
+  "category": "Ultimate",
+  "durationSec": 1103.58,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 199.04,
+      "endSec": 209.37,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 382.88,
+      "endSec": 429.01,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 722.25,
+      "endSec": 726.7,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 859.07,
+      "endSec": 890.07,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 199.04,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 209.37,
+      "endSec": 382.88,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 429.01,
+      "endSec": 722.25,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 726.7,
+      "endSec": 859.07,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 890.07,
+      "endSec": 1103.58,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 429.01,
+      "targetCount": 2
+    },
+    {
+      "startSec": 720.78,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 1.83,
+      "endSec": 21.8,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 2.59,
+      "endSec": 23.49,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 4.2,
+      "endSec": 25.1,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 118.97,
+      "endSec": 139.88,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 121.86,
+      "endSec": 141.84,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 123.33,
+      "endSec": 144.24,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 125.01,
+      "endSec": 145.93,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 239.57,
+      "endSec": 260.48,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 241.85,
+      "endSec": 261.81,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 243.36,
+      "endSec": 264.26,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 245.18,
+      "endSec": 266.09,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 360.46,
+      "endSec": 381.37,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 361.84,
+      "endSec": 381.82,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 363.97,
+      "endSec": 384.89,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 365.48,
+      "endSec": 386.4,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 480.99,
+      "endSec": 501.92,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 483.75,
+      "endSec": 503.75,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 484.15,
+      "endSec": 505.08,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 485.49,
+      "endSec": 506.42,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 600.95,
+      "endSec": 621.84,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 604.65,
+      "endSec": 625.58,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 605.05,
+      "endSec": 625.01,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 605.94,
+      "endSec": 626.83,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 720.96,
+      "endSec": 741.88,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 725.23,
+      "endSec": 746.16,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 726.12,
+      "endSec": 747.04,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 728.04,
+      "endSec": 748.02,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 842.54,
+      "endSec": 863.44,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 845.52,
+      "endSec": 866.42,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 846.81,
+      "endSec": 867.71,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 849.08,
+      "endSec": 869.05,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 968.82,
+      "endSec": 989.74,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 969.26,
+      "endSec": 989.25,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 969.48,
+      "endSec": 990.41,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 974.86,
+      "endSec": 995.8,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 1086.17,
+      "endSec": 1103.58,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 1089.24,
+      "endSec": 1103.53,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 1089.82,
+      "endSec": 1103.58,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 1095.08,
+      "endSec": 1103.58,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

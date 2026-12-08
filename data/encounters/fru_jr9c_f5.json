@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "1.0",
+  "id": "fru_jr9c_f5",
+  "name": "Futures Rewritten (JR9CFVH2WrDqPZ3Q#f5)",
+  "source": "FFLogs v1 (JR9CFVH2WrDqPZ3Q#f5)",
+  "level": 100,
+  "dutyKey": "fru",
+  "dutyName": "光暗未来绝境战",
+  "category": "Ultimate",
+  "durationSec": 1111.88,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 35.76,
+      "endSec": 80.92,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 149.44,
+      "endSec": 151.63,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 186.75,
+      "endSec": 223.7,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 283.57,
+      "endSec": 312.55,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 336.94,
+      "endSec": 429.47,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 591.17,
+      "endSec": 596.57,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 696.12,
+      "endSec": 744.99,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 768.31,
+      "endSec": 844.33,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 35.76,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 80.92,
+      "endSec": 149.44,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 151.63,
+      "endSec": 186.75,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 223.7,
+      "endSec": 283.57,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 312.55,
+      "endSec": 336.94,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 429.47,
+      "endSec": 591.17,
+      "name": "P6",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 596.57,
+      "endSec": 696.12,
+      "name": "P7",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 744.99,
+      "endSec": 768.31,
+      "name": "P8",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 844.33,
+      "endSec": 1111.88,
+      "name": "P9",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 621.98,
+      "targetCount": 2
+    },
+    {
+      "startSec": 695.05,
+      "targetCount": 1
+    },
+    {
+      "startSec": 744.99,
+      "targetCount": 2
+    },
+    {
+      "startSec": 767.29,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 5.39,
+      "endSec": 26.29,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 5.62,
+      "endSec": 26.51,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 5.88,
+      "endSec": 25.84,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 6.24,
+      "endSec": 27.75,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 125.98,
+      "endSec": 146.9,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 126.16,
+      "endSec": 147.08,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 126.65,
+      "endSec": 146.63,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 127.1,
+      "endSec": 148.59,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 246.19,
+      "endSec": 267.12,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 246.28,
+      "endSec": 267.21,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 247.71,
+      "endSec": 269.21,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 248.33,
+      "endSec": 268.32,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 366.28,
+      "endSec": 387.19,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 366.32,
+      "endSec": 387.1,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 368.33,
+      "endSec": 382.59,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 369.84,
+      "endSec": 391.34,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 494.19,
+      "endSec": 515.12,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 495.08,
+      "endSec": 515.07,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 495.84,
+      "endSec": 517.34,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 496.41,
+      "endSec": 517.34,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 624.07,
+      "endSec": 644.84,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 624.29,
+      "endSec": 645.64,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 625.67,
+      "endSec": 645.64,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 626.52,
+      "endSec": 647.28,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 768.44,
+      "endSec": 789.23,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 847.94,
+      "endSec": 869.42,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 848.3,
+      "endSec": 868.26,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 850.71,
+      "endSec": 871.6,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 967.92,
+      "endSec": 989.41,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 968.58,
+      "endSec": 988.56,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 970.9,
+      "endSec": 991.82,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 971.08,
+      "endSec": 992,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 1089.61,
+      "endSec": 1109.6,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 1090.28,
+      "endSec": 1111.78,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2599,
+      "name": "神秘环",
+      "startSec": 1091.52,
+      "endSec": 1111.88,
+      "damageMultiplier": 1.03,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1878,
+      "name": "占卜",
+      "startSec": 1091.7,
+      "endSec": 1111.88,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

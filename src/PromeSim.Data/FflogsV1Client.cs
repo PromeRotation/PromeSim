@@ -67,6 +67,7 @@ public sealed class FflogsV1Client : IDisposable
         long endMs,
         int? sourceId = null,
         int hostility = 0,
+        string? filter = null,
         CancellationToken ct = default)
     {
         ValidateReportCode(reportCode);
@@ -78,6 +79,8 @@ public sealed class FflogsV1Client : IDisposable
             var qs = $"start={pageStart}&end={endMs}&hostility={hostility}&translate=true&api_key={Uri.EscapeDataString(_apiKey)}";
             if (sourceId.HasValue)
                 qs += $"&sourceid={sourceId.Value}";
+            if (!string.IsNullOrWhiteSpace(filter))
+                qs += $"&filter={Uri.EscapeDataString(filter)}";
 
             var url = $"{_baseUrl}/report/events/{view}/{reportCode}?{qs}";
             using var doc = await GetJsonAsync(url, ct);

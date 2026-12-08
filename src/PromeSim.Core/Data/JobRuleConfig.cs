@@ -41,6 +41,7 @@ public sealed class JobActionRule
     public bool IsGcd { get; set; }
     public bool IsAoe { get; set; }
     public bool IsUtility { get; set; }
+    public bool CanUseWithoutTarget { get; set; }
     public double AoeFalloffMultiplier { get; set; } = 1.0;
     public int CastMs { get; set; }
     public int BaseRecastMs { get; set; } = 2500;

@@ -9,18 +9,23 @@ public sealed class SequenceRotationDriver : IRotationDriver
 {
     private readonly IReadOnlyList<DriverActionRequest> _sequence;
     private readonly IReadOnlyList<ScheduledPrePullAction> _prePull;
+    private readonly IJobModule? _jobModule;
     private int _cursor;
 
     public string Name { get; }
 
+    public bool SupportsDowntimeActions => _jobModule != null;
+
     public SequenceRotationDriver(
         string name,
         IReadOnlyList<DriverActionRequest> sequence,
-        IReadOnlyList<ScheduledPrePullAction>? prePull = null)
+        IReadOnlyList<ScheduledPrePullAction>? prePull = null,
+        IJobModule? jobModule = null)
     {
         Name = name;
         _sequence = sequence;
         _prePull = prePull ?? Array.Empty<ScheduledPrePullAction>();
+        _jobModule = jobModule;
     }
 
     public void Initialize(SimWorld world)
@@ -36,6 +41,14 @@ public sealed class SequenceRotationDriver : IRotationDriver
             return null;
 
         var next = _sequence[_cursor];
+        if (!world.IsBossTargetable)
+        {
+            if (_jobModule == null)
+                return null;
+            if (!next.IsItem && !_jobModule.CanExecuteDuringDowntime(world, next.ActionId))
+                return null;
+        }
+
         if (next.IsGcd)
         {
             if (!isGcdReady)

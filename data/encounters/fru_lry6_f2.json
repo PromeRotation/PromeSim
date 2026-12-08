@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.0",
+  "id": "fru_lry6_f2",
+  "name": "Futures Rewritten (LRy6gzdQ9pDCqMVr#f2)",
+  "source": "FFLogs v1 (LRy6gzdQ9pDCqMVr#f2)",
+  "level": 100,
+  "dutyKey": "fru",
+  "dutyName": "光暗未来绝境战",
+  "category": "Ultimate",
+  "durationSec": 1100.46,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 35.83,
+      "endSec": 81.01,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 152.57,
+      "endSec": 154.75,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 189.9,
+      "endSec": 226.86,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 286.43,
+      "endSec": 315.39,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 339.63,
+      "endSec": 432.13,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 593.52,
+      "endSec": 598.92,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 698.57,
+      "endSec": 747.07,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 764.41,
+      "endSec": 841.49,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 35.83,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 81.01,
+      "endSec": 152.57,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 154.75,
+      "endSec": 189.9,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 226.86,
+      "endSec": 286.43,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 315.39,
+      "endSec": 339.63,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 432.13,
+      "endSec": 593.52,
+      "name": "P6",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 598.92,
+      "endSec": 698.57,
+      "name": "P7",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 747.07,
+      "endSec": 764.41,
+      "name": "P8",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 841.49,
+      "endSec": 1100.46,
+      "name": "P9",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 624.32,
+      "targetCount": 2
+    },
+    {
+      "startSec": 697.5,
+      "targetCount": 1
+    },
+    {
+      "startSec": 747.07,
+      "targetCount": 2
+    },
+    {
+      "startSec": 841.49,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 5.66,
+      "endSec": 27.14,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 6.55,
+      "endSec": 27.45,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 7.22,
+      "endSec": 28.12,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 7.84,
+      "endSec": 28.74,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 10.47,
+      "endSec": 30.43,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 126.5,
+      "endSec": 147.98,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 127.25,
+      "endSec": 148.16,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 127.39,
+      "endSec": 148.29,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 128.01,
+      "endSec": 148.92,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 131.49,
+      "endSec": 150.52,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 247.45,
+      "endSec": 268.38,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 251.1,
+      "endSec": 272.62,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 251.86,
+      "endSec": 271.86,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 252.08,
+      "endSec": 272.97,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 252.66,
+      "endSec": 273.55,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 368.49,
+      "endSec": 389.24,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 371.2,
+      "endSec": 392.68,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 372,
+      "endSec": 392.9,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 372.62,
+      "endSec": 393.52,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 374.18,
+      "endSec": 385.06,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 496.91,
+      "endSec": 516.91,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 497.93,
+      "endSec": 518.82,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 499.98,
+      "endSec": 521.45,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 501.94,
+      "endSec": 522.87,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 502.6,
+      "endSec": 523.54,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 621.64,
+      "endSec": 642.55,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 622.76,
+      "endSec": 644.24,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 626.68,
+      "endSec": 647.58,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 626.73,
+      "endSec": 646.69,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 627.31,
+      "endSec": 648.2,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 846.17,
+      "endSec": 867.68,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 846.26,
+      "endSec": 867.19,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 846.44,
+      "endSec": 867.37,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 846.62,
+      "endSec": 866.62,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 847.06,
+      "endSec": 868,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 966.21,
+      "endSec": 987.68,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 966.43,
+      "endSec": 987.32,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 966.83,
+      "endSec": 986.83,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 967.06,
+      "endSec": 987.95,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 967.59,
+      "endSec": 988.48,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 141,
+      "name": "战斗之声",
+      "startSec": 1086.65,
+      "endSec": 1100.46,
+      "damageMultiplier": 1,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0.2,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2964,
+      "name": "光明神的最终乐章",
+      "startSec": 1087.32,
+      "endSec": 1100.46,
+      "damageMultiplier": 1.06,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 3685,
+      "name": "星空构想",
+      "startSec": 1087.94,
+      "endSec": 1100.46,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 1088.56,
+      "endSec": 1100.46,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1221,
+      "name": "连环计",
+      "startSec": 1089.28,
+      "endSec": 1100.41,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": true
+    }
+  ]
+}

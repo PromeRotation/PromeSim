@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ucob_vljn_f18",
+  "name": "Bahamut Prime (VLjNb6T9AtGnZM2X#f18)",
+  "source": "FFLogs v1 (VLjNb6T9AtGnZM2X#f18)",
+  "level": 70,
+  "dutyKey": "ucob",
+  "dutyName": "巴哈姆特绝境战",
+  "category": "Ultimate",
+  "durationSec": 989.03,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": false,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 132.18,
+      "endSec": 154.08,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 271.21,
+      "endSec": 287.54,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 310.94,
+      "endSec": 322.49,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 352.06,
+      "endSec": 368.65,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 403.27,
+      "endSec": 419.79,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 455.55,
+      "endSec": 483.18,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 516.82,
+      "endSec": 536.17,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 573.87,
+      "endSec": 627.73,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 747.33,
+      "endSec": 803.66,
+      "label": "Boss 上天/不可选中",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 132.18,
+      "name": "P1",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 154.08,
+      "endSec": 271.21,
+      "name": "P2",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 287.54,
+      "endSec": 310.94,
+      "name": "P3",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 322.49,
+      "endSec": 352.06,
+      "name": "P4",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 368.65,
+      "endSec": 403.27,
+      "name": "P5",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 419.79,
+      "endSec": 455.55,
+      "name": "P6",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 483.18,
+      "endSec": 516.82,
+      "name": "P7",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 536.17,
+      "endSec": 573.87,
+      "name": "P8",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 627.73,
+      "endSec": 747.33,
+      "name": "P9",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 803.66,
+      "endSec": 989.03,
+      "name": "P10",
+      "damageWeight": 1,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    {
+      "startSec": 0,
+      "targetCount": 1
+    },
+    {
+      "startSec": 627.73,
+      "targetCount": 2
+    },
+    {
+      "startSec": 743.57,
+      "targetCount": 1
+    }
+  ],
+  "partyBuffs": [],
+  "explicitPartyBuffs": [
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 6.19,
+      "endSec": 27.09,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 7.71,
+      "endSec": 27.72,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 9.36,
+      "endSec": 30.34,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 155.46,
+      "endSec": 176.47,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 156.75,
+      "endSec": 177.66,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 157.46,
+      "endSec": 177.49,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 289.05,
+      "endSec": 310.05,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 290.17,
+      "endSec": 311.08,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 294.14,
+      "endSec": 314.15,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 424.16,
+      "endSec": 445.17,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 425.54,
+      "endSec": 445.57,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 427.85,
+      "endSec": 448.78,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 544.15,
+      "endSec": 565.16,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 546.91,
+      "endSec": 566.94,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 549.19,
+      "endSec": 570.09,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 669.3,
+      "endSec": 690.3,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 670.95,
+      "endSec": 690.96,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 694.14,
+      "endSec": 715.03,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 805.09,
+      "endSec": 826.09,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 807.1,
+      "endSec": 827.11,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 814.23,
+      "endSec": 835.13,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 1822,
+      "name": "技巧舞步结束",
+      "startSec": 920.5,
+      "endSec": 941.47,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 2703,
+      "name": "灼热之光",
+      "startSec": 928.39,
+      "endSec": 948.39,
+      "damageMultiplier": 1.05,
+      "critRateBonus": 0,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    },
+    {
+      "statusId": 786,
+      "name": "战斗连祷",
+      "startSec": 938.15,
+      "endSec": 959.04,
+      "damageMultiplier": 1,
+      "critRateBonus": 0.1,
+      "directHitRateBonus": 0,
+      "isTargetDebuff": false
+    }
+  ]
+}

@@ -53,6 +53,7 @@
       <button class="tab active" data-tab="workflow">1. 总控台 <span id="pendingBadge" class="count-pill hidden">0</span></button>
       <button class="tab" data-tab="timeline">2. 时间轴与对比 <span id="abBadge" class="count-pill hidden">A/B</span></button>
       <button class="tab" data-tab="explore">3. 自动寻优</button>
+      <a class="tab" href="/ultimates.html" style="text-decoration:none">4. 绝境战 / 自定义副本 ↗</a>
     </nav>
 
     <div class="top-right">
@@ -136,6 +137,7 @@
               <option value="raid_2gcd">2GCD 团辅 (10m)</option>
               <option value="dummy">木桩 (10m)</option>
               <option value="downtime">含上天停手本</option>
+              <optgroup id="savedTimelinesGroup" label="已导入副本时间轴"></optgroup>
             </select>
             <button id="btnRunTimeline" class="btn btn-primary btn-sm">运行</button>
             <button id="btnPinA" class="btn btn-outline btn-sm">设为 A</button>
@@ -197,6 +199,43 @@
           </div>
         </details>
       </div>
+
+      <!-- 折叠：导入副本时间轴（Cactbot / FFLogs / JSON） -->
+      <details class="card fold" id="timelineImportFold">
+        <summary>导入副本时间轴（Cactbot .txt / FFLogs 报告 / 标准 JSON）</summary>
+        <div class="fold-body">
+          <div class="form-grid">
+            <label>
+              <span>导入格式</span>
+              <select id="tlImportFormat">
+                <option value="cactbot" selected>Cactbot / ACT (.txt)</option>
+                <option value="fflogs">FFLogs v1 战斗报告</option>
+                <option value="fflogs_replay">本地 FFLogs 回放 JSON</option>
+                <option value="json">标准时间轴 JSON</option>
+              </select>
+            </label>
+            <label><span>保存 ID（可选）</span><input id="tlImportId" type="text" placeholder="如 m4s_p1" /></label>
+            <label><span>自定义名称（可选）</span><input id="tlImportName" type="text" placeholder="留空自动识别" /></label>
+            <label><span>覆盖击杀时间 (s，可选)</span><input id="tlImportDuration" type="number" min="15" max="1200" step="1" placeholder="留空按轴/狂暴" /></label>
+          </div>
+          <div id="tlImportFflogsFields" class="form-grid hidden" style="margin-top:8px">
+            <label><span>FFLogs Report Code</span><input id="tlFflogsReport" type="text" placeholder="如 6NLCJDp2gknxRT1B" /></label>
+            <label><span>Fight ID</span><input id="tlFflogsFight" type="number" min="1" value="1" /></label>
+            <label><span>Actor ID（可选）</span><input id="tlFflogsActor" type="number" min="1" placeholder="留空拉全队" /></label>
+            <label><span>API Key（可选）</span><input id="tlFflogsKey" type="password" placeholder="留空读环境变量" /></label>
+          </div>
+          <div id="tlImportTextWrap" style="margin-top:8px">
+            <label style="display:block">
+              <span class="sub">粘贴时间轴文本或 JSON（也可点击下方加载文件）</span>
+              <textarea id="tlImportContent" rows="6" style="width:100%;margin-top:4px;font-family:var(--mono);font-size:12px;background:#111318;color:#e5e7eb;border:1px solid #2b3242;border-radius:6px;padding:8px" placeholder='例如：&#10;145.0 "--untargetable--"&#10;165.0 "--targetable--"&#10;480.0 "Enrage"'></textarea>
+            </label>
+          </div>
+          <div class="actions" style="margin-top:10px">
+            <input id="tlImportFile" type="file" accept=".txt,.json" style="font-size:12px" />
+            <button id="btnImportTimeline" class="btn btn-primary btn-sm">导入并保存时间轴</button>
+          </div>
+        </div>
+      </details>
 
       <!-- 折叠：手工排轴微调器 & 技能占比表 -->
       <details class="card fold" id="plannerFold">
@@ -368,6 +407,6 @@
   </aside>
 
   <div id="tooltip" class="tooltip hidden"></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

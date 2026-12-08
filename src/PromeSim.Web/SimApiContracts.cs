@@ -34,8 +34,82 @@ public sealed class EncounterDto
     public double PartyBuffFirstSec { get; set; } = 7.5;
     public double PartyBuffPeriodSec { get; set; } = 120.0;
     public double PartyBuffDurationSec { get; set; } = 20.0;
+    public string? TimelineId { get; set; }
+    public EncounterTimelineDocument? CustomTimeline { get; set; }
+    public bool DelayPeriodicPartyBuffsAcrossDowntime { get; set; } = false;
     public List<DowntimeDto>? CustomDowntimes { get; set; }
 }
+
+public sealed class TimelineImportRequest
+{
+    public string Format { get; set; } = "cactbot"; // "cactbot" | "json" | "fflogs" | "fflogs_replay"
+    public string? Content { get; set; }
+    public string? ReportCode { get; set; }
+    public int? FightId { get; set; }
+    public int? ActorId { get; set; }
+    public string? ApiKey { get; set; }
+    public string? Name { get; set; }
+    public double? DurationOverrideSec { get; set; }
+    public double? InferDowntimeGapSec { get; set; }
+    public string? SaveAsId { get; set; }
+}
+
+public sealed record TimelineListItemDto(
+    string Id,
+    string Name,
+    string Source,
+    double DurationSec,
+    double UptimePct,
+    int DowntimeCount,
+    int PhaseCount,
+    int RaidBuffWindowCount,
+    int Level,
+    string DutyKey,
+    string DutyName,
+    string Category,
+    int MaxTargetCount);
+
+public sealed record TimelineImportResponse(
+    string SavedId,
+    EncounterTimelineDocument Document,
+    EncounterTimelineSummary Summary);
+
+public sealed class TimelineSaveRequest
+{
+    public EncounterTimelineDocument Document { get; set; } = new();
+    public string? SaveAsId { get; set; }
+}
+
+public sealed class BatchSimulateRequest
+{
+    public string Job { get; set; } = "WAR";
+    public string? AdapterId { get; set; }
+    public StatsDto Stats { get; set; } = new();
+    public WarAcrConfigDto Acr { get; set; } = new();
+    public List<string> TimelineIds { get; set; } = new();
+    public bool AutoSyncLevel { get; set; } = true;
+}
+
+public sealed record BatchSimulateRowDto(
+    string TimelineId,
+    string Name,
+    string DutyKey,
+    int Level,
+    double DurationSec,
+    double UptimePct,
+    int DowntimeCount,
+    double EffectivePotencyPerSecond,
+    double TotalEffectivePotency,
+    double RaidBuffSharePct,
+    double GcdUptimePct,
+    long TotalClipMs,
+    int GaugeOvercapTotal,
+    int DiagnosticCount);
+
+public sealed record BatchSimulateResponse(
+    string Job,
+    double ElapsedMs,
+    IReadOnlyList<BatchSimulateRowDto> Rows);
 
 public sealed class WarAcrConfigDto
 {
@@ -101,6 +175,7 @@ public sealed class OptimizeRequest
     public StatsDto Stats { get; set; } = new();
     public EncounterDto Encounter { get; set; } = new();
     public int BeamWidth { get; set; } = 48;
+    public bool EnablePotion { get; set; } = false;
 }
 
 public sealed class ExtractRequest
@@ -156,7 +231,8 @@ public sealed record SimulateResponse(
     IReadOnlyList<SequenceStepDto> ExtractedSequence,
     IReadOnlyList<string> Warnings,
     IReadOnlyList<RotationDiagnostic> Diagnostics,
-    double ElapsedMs);
+    double ElapsedMs,
+    IReadOnlyList<TimeWindowDto>? PhaseWindows = null);
 
 public sealed class SuiteRunRequest
 {

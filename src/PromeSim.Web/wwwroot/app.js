@@ -103,6 +103,7 @@
     plannerSteps: [],
     plannerSelectedIdx: -1,
     lastOptimize: null,
+    timelines: [],
     zoomPxPerSec: 32,
     acrByJob: {
       WAR: { ...JOB_PROFILES.WAR.defaultAcr },
@@ -265,6 +266,22 @@
   }
 
   function buildEncounter(preset, durationOverride = null) {
+    if (typeof preset === 'string' && preset.startsWith('timeline:')) {
+      const id = preset.slice('timeline:'.length);
+      const saved = state.timelines.find((t) => t.id === id);
+      const dur = durationOverride || Number($('encDuration').value) || (saved ? Math.round(saved.durationSec) : 480);
+      return {
+        preset: 'custom',
+        timelineId: id,
+        durationSec: dur,
+        targetCount: Number($('encTargets').value) || 1,
+        enablePartyBuffs: true,
+        partyBuffFirstSec: 7.5,
+        partyBuffPeriodSec: 120.0,
+        partyBuffDurationSec: 20.0,
+      };
+    }
+
     const dur = durationOverride || Number($('encDuration').value) || 600;
     const first = preset === 'raid_2gcd' ? 5.0 : preset === 'raid_3gcd' ? 7.5 : preset === 'downtime' ? 7.5 : 0;
     return {
@@ -277,6 +294,24 @@
       partyBuffDurationSec: 20.0,
       customDowntimes: parseDowntimes($('encDowntimes').value),
     };
+  }
+
+  async function refreshTimelines(selectId = null) {
+    try {
+      const list = await api('/api/timelines');
+      state.timelines = Array.isArray(list) ? list : [];
+      const grp = $('savedTimelinesGroup');
+      if (grp) {
+        grp.innerHTML = state.timelines
+          .map((t) => `<option value="timeline:${escapeHtml(t.id)}">${escapeHtml(t.name)} (${Math.round(t.durationSec)}s)</option>`)
+          .join('');
+      }
+      if (selectId && $('quickScenarioSelect')) {
+        $('quickScenarioSelect').value = `timeline:${selectId}`;
+      }
+    } catch (_) {
+      // 忽略旧版后端未重启时的 404
+    }
   }
 
   function getActiveAdapter() {
@@ -948,6 +983,45 @@
     });
 
     $('btnRunTimeline').addEventListener('click', () => runTimeline());
+    $('quickScenarioSelect').addEventListener('change', () => {
+      const val = $('quickScenarioSelect').value;
+      if (val.startsWith('timeline:')) {
+        const id = val.slice('timeline:'.length);
+        const tl = state.timelines.find((t) => t.id === id);
+        if (tl) $('encDuration').value = Math.round(tl.durationSec);
+      }
+    });
+    $('tlImportFormat').addEventListener('change', () => {
+      const fmt = $('tlImportFormat').value;
+      $('tlImportFflogsFields').classList.toggle('hidden', fmt !== 'fflogs');
+      $('tlImportTextWrap').classList.toggle('hidden', fmt === 'fflogs');
+    });
+    $('tlImportFile').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      $('tlImportContent').value = await file.text();
+      if (!$('tlImportId').value) $('tlImportId').value = file.name.replace(/\.[^.]+$/, '');
+    });
+    $('btnImportTimeline').addEventListener('click', async () => {
+      const fmt = $('tlImportFormat').value;
+      const durVal = $('tlImportDuration').value ? Number($('tlImportDuration').value) : null;
+      const payload = {
+        format: fmt,
+        content: $('tlImportContent').value,
+        reportCode: $('tlFflogsReport').value || null,
+        fightId: $('tlFflogsFight').value ? Number($('tlFflogsFight').value) : null,
+        actorId: $('tlFflogsActor').value ? Number($('tlFflogsActor').value) : null,
+        apiKey: $('tlFflogsKey').value || null,
+        name: $('tlImportName').value || null,
+        durationOverrideSec: durVal,
+        saveAsId: $('tlImportId').value || null,
+      };
+      const resp = await api('/api/timelines/import', payload);
+      await refreshTimelines(resp.savedId);
+      $('encDuration').value = Math.round(resp.summary.durationSec);
+      await runTimeline(`timeline:${resp.savedId}`);
+      showToast(`已导入时间轴 ${resp.savedId} (${resp.summary.durationSec}s, 上天 ${resp.summary.downtimeCount} 次)`);
+    });
     $('btnPinA').addEventListener('click', () => pinSlot('A', state.currentSim));
     $('btnPinB').addEventListener('click', () => pinSlot('B', state.currentSim));
     $('btnToggleCompare').addEventListener('click', () => setCompareOpen(!state.compareOpen));
@@ -1049,6 +1123,7 @@
       showToast(`已更新 sqpack (${meta.gameBuildVersion})`);
     });
 
+    await refreshTimelines();
     await refreshExperiments();
     await runSuite(false);
     await runTimeline('raid_3gcd');

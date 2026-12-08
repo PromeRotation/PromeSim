@@ -83,6 +83,63 @@ app.MapPost("/api/extract", (ExtractRequest req, SimApiService svc) =>
     }
 });
 
+app.MapGet("/api/timelines", (SimApiService svc) => Results.Ok(svc.ListTimelines()));
+
+app.MapGet("/api/timelines/{id}", (string id, SimApiService svc) =>
+{
+    try
+    {
+        return Results.Ok(svc.GetTimeline(id));
+    }
+    catch (FileNotFoundException ex)
+    {
+        return Results.NotFound(new { error = ex.Message });
+    }
+});
+
+app.MapPost("/api/timelines/import", async (TimelineImportRequest req, SimApiService svc, CancellationToken ct) =>
+{
+    try
+    {
+        return Results.Ok(await svc.ImportTimelineAsync(req, ct));
+    }
+    catch (Exception ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
+app.MapPost("/api/timelines/save", (TimelineSaveRequest req, SimApiService svc) =>
+{
+    try
+    {
+        return Results.Ok(svc.SaveTimeline(req));
+    }
+    catch (Exception ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
+app.MapDelete("/api/timelines/{id}", (string id, SimApiService svc) =>
+{
+    return svc.DeleteTimeline(id)
+        ? Results.Ok(new { deleted = true, id })
+        : Results.NotFound(new { error = $"未找到时间轴：{id}" });
+});
+
+app.MapPost("/api/simulate/batch", (BatchSimulateRequest req, SimApiService svc) =>
+{
+    try
+    {
+        return Results.Ok(svc.BatchSimulate(req));
+    }
+    catch (Exception ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
 app.MapGet("/api/dalamud/player", async (string? endpoint, SimApiService svc, CancellationToken ct) =>
 {
     return Results.Ok(await svc.ReadDalamudLivePlayerAsync(endpoint, ct));

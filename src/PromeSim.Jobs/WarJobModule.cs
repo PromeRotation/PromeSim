@@ -484,6 +484,55 @@ public sealed class WarJobModule : IJobModule
         return v;
     }
 
+    public double EstimateHorizonResourceValue(SimWorld world, EncounterLookahead lookahead)
+    {
+        if (lookahead.MsToFightEnd <= 0)
+            return 0.0;
+
+        var killDecay = System.Math.Clamp(lookahead.MsToFightEnd / 15_000.0, 0.0, 1.0);
+        var dtEndMs = !lookahead.IsInDowntime && lookahead.MsToNextDowntime <= 18_000 && lookahead.NextDowntimeDurationMs >= 3_000
+            ? world.NowMs + lookahead.MsToNextDowntime + lookahead.NextDowntimeDurationMs
+            : long.MaxValue;
+
+        double TimedFactor(uint statusId)
+        {
+            if (!world.SelfStatuses.TryGetValue(statusId, out var st) || st.ExpiresAtMs <= world.NowMs)
+                return 0.0;
+            if (dtEndMs < long.MaxValue && st.ExpiresAtMs <= dtEndMs + 1500)
+                return System.Math.Clamp(lookahead.MsToNextDowntime / 10_000.0, 0.05, 1.0);
+            return 1.0;
+        }
+
+        // 持久量谱可跨短上天保留，但临近击杀同样归零
+        double v = world.PrimaryGauge * 4.2 * killDecay;
+        if (world.HasSelfStatus(BuffSurgingTempest))
+            v += System.Math.Min(30_000, world.GetSelfStatusRemainMs(BuffSurgingTempest)) * 0.015 * TimedFactor(BuffSurgingTempest);
+        if (world.HasSelfStatus(BuffInnerRelease))
+            v += world.GetSelfStatusStacks(BuffInnerRelease) * 950.0 * TimedFactor(BuffInnerRelease);
+        if (world.HasSelfStatus(BuffPrimalRendReady))
+            v += 1100.0 * TimedFactor(BuffPrimalRendReady);
+        if (world.HasSelfStatus(BuffPrimalRuinationReady))
+            v += 1250.0 * TimedFactor(BuffPrimalRuinationReady);
+        if (world.HasSelfStatus(BuffPrimalWrathReady))
+            v += 700.0 * TimedFactor(BuffPrimalWrathReady);
+        if (world.HasSelfStatus(BuffNascentChaos))
+            v += 450.0 * TimedFactor(BuffNascentChaos);
+
+        var remainingGcds = (double)lookahead.MsToFightEnd / System.Math.Max(1500, world.BaseGcdMs);
+        v = System.Math.Min(v * killDecay, remainingGcds * 650.0);
+
+        if (lookahead.MsToFightEnd > 30_000
+            && lookahead.CurrentRaidBuffRemainMs <= 0
+            && lookahead.MsToNextRaidBuff > 0
+            && lookahead.MsToNextRaidBuff <= 15_000
+            && lookahead.MsToNextRaidBuff < lookahead.MsToNextDowntime)
+        {
+            v *= 1.08;
+        }
+
+        return v;
+    }
+
     private void TryAdd(SimWorld world, List<uint> list, uint actionId)
     {
         if (CanExecute(world, actionId, out _))

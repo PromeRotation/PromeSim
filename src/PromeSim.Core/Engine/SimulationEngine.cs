@@ -13,6 +13,8 @@ internal enum SimEventKind
     PrePullAction = 7,
     DecisionPoint = 8,
     PetAttack = 9,
+    PhaseTransition = 10,
+    DowntimeStart = 11,
 }
 
 internal sealed record SimEvent(
@@ -307,22 +309,31 @@ public sealed class SimulationEngine
             Enqueue(t, SimEventKind.ServerTick);
         }
 
-        // 3. 排入副本团辅周期轴
-        foreach (var buff in world.Encounter.PartyBuffs)
+        // 3. 排入副本团辅周期与显式时间轴窗口
+        foreach (var win in world.Encounter.ExpandPartyBuffWindows())
         {
-            for (long t = buff.FirstApplyMs; t <= world.Encounter.DurationMs; t += buff.PeriodMs)
+            if (win.StartMs >= 0 && win.StartMs < world.Encounter.DurationMs)
             {
-                Enqueue(t, SimEventKind.PartyBuffApply, buff);
+                Enqueue(win.StartMs, SimEventKind.PartyBuffApply, win);
                 // 团辅开启瞬间给决策器一次唤醒机会，便于对齐能力技
-                Enqueue(t, SimEventKind.DecisionPoint);
+                Enqueue(win.StartMs, SimEventKind.DecisionPoint);
             }
         }
 
-        // 4. 排入副本转场恢复节点（上天结束立即唤醒决策器）
+        // 4. 排入副本上天开始与落地恢复节点
         foreach (var dt in world.Encounter.Downtimes)
         {
+            if (dt.StartMs >= 0 && dt.StartMs < world.Encounter.DurationMs)
+                Enqueue(dt.StartMs, SimEventKind.DowntimeStart, dt);
             if (dt.EndMs > 0 && dt.EndMs < world.Encounter.DurationMs)
                 Enqueue(dt.EndMs, SimEventKind.DecisionPoint);
+        }
+
+        // 4b. 排入阶段切换节点（处理转场清除目标 DoT/Debuff）
+        foreach (var phase in world.Encounter.Phases)
+        {
+            if (phase.ClearsTargetDebuffsOnStart && phase.StartMs > 0 && phase.StartMs < world.Encounter.DurationMs)
+                Enqueue(phase.StartMs, SimEventKind.PhaseTransition, phase);
         }
 
         // 5. 排入平 A 周期（开怪起每 WeaponDelayMs 一次）
@@ -343,18 +354,22 @@ public sealed class SimulationEngine
             {
                 case SimEventKind.PartyBuffApply:
                 {
-                    var spec = (PartyBuffSpec)ev.Payload!;
-                    if (spec.StatusId == 1221) // 连环计为目标易伤/暴击 Debuff
+                    var win = (ExplicitPartyBuffWindow)ev.Payload!;
+                    var durMs = win.EndMs - win.StartMs;
+                    if (durMs <= 0)
+                        break;
+
+                    if (win.IsTargetDebuff || win.StatusId is 1221 or 638) // 连环计 / 夺取 为目标易伤/暴击 Debuff
                     {
-                        world.TargetStatuses[spec.StatusId] = new ActiveStatus
+                        world.TargetStatuses[win.StatusId] = new ActiveStatus
                         {
-                            StatusId = spec.StatusId,
-                            Name = spec.Name,
+                            StatusId = win.StatusId,
+                            Name = win.Name,
                             AppliedAtMs = world.NowMs,
-                            ExpiresAtMs = world.NowMs + spec.DurationMs,
-                            DamageMultiplier = spec.DamageMultiplier,
-                            CritRateBonus = spec.CritRateBonus,
-                            DirectHitRateBonus = spec.DirectHitRateBonus,
+                            ExpiresAtMs = world.NowMs + durMs,
+                            DamageMultiplier = win.DamageMultiplier,
+                            CritRateBonus = win.CritRateBonus,
+                            DirectHitRateBonus = win.DirectHitRateBonus,
                             IsRaidBuff = true,
                             IsTargetDebuff = true,
                         };
@@ -362,14 +377,36 @@ public sealed class SimulationEngine
                     else
                     {
                         world.ApplySelfStatus(
-                            spec.StatusId,
-                            spec.Name,
-                            spec.DurationMs,
-                            damageMultiplier: spec.DamageMultiplier,
-                            critRateBonus: spec.CritRateBonus,
-                            directHitRateBonus: spec.DirectHitRateBonus,
+                            win.StatusId,
+                            win.Name,
+                            durMs,
+                            damageMultiplier: win.DamageMultiplier,
+                            critRateBonus: win.CritRateBonus,
+                            directHitRateBonus: win.DirectHitRateBonus,
                             isRaidBuff: true);
                     }
+                    break;
+                }
+
+                case SimEventKind.DowntimeStart:
+                {
+                    var dt = (DowntimeWindow)ev.Payload!;
+                    if (dt.ClearsTargetDebuffs)
+                        world.TargetStatuses.Clear();
+                    if (dt.Kind == DowntimeKind.Untargetable && driver.SupportsDowntimeActions && world.InCombat)
+                    {
+                        var wakeAt = System.Math.Max(world.NowMs, world.AnimationLockUntilMs);
+                        if (wakeAt < dt.EndMs && wakeAt < world.Encounter.DurationMs)
+                            Enqueue(wakeAt, SimEventKind.DecisionPoint);
+                    }
+                    break;
+                }
+
+                case SimEventKind.PhaseTransition:
+                {
+                    var phase = (EncounterPhase)ev.Payload!;
+                    if (phase.ClearsTargetDebuffsOnStart)
+                        world.TargetStatuses.Clear();
                     break;
                 }
 
@@ -394,6 +431,10 @@ public sealed class SimulationEngine
                 {
                     if (world.InCombat && world.IsBossTargetable)
                     {
+                        var weight = world.Encounter.GetDamageWeight(world.NowMs);
+                        if (weight <= 0)
+                            break;
+
                         var petHit = (DelayedPetHit)ev.Payload!;
                         var petMods = world.CollectDamageModifiers(false, false, includePersonalBuffs: false);
                         var ep = FfxivDamageMath.ComputeEffectivePotency(
@@ -403,7 +444,7 @@ public sealed class SimulationEngine
                             world.CurrentTargetCount,
                             petHit.IsAoe,
                             petHit.AoeFalloff,
-                            world.Snapshot);
+                            world.Snapshot) * weight;
                         world.TotalRawPotency += petHit.RawPotency;
                         world.TotalEffectivePotency += ep;
                         if (world.IsInRaidBuffWindow())
@@ -416,19 +457,23 @@ public sealed class SimulationEngine
                 {
                     if (world.InCombat && world.IsBossTargetable && !world.IsCasting)
                     {
-                        var mods = world.CollectDamageModifiers(false, false);
-                        var ep = FfxivDamageMath.ComputeEffectivePotency(
-                            world.Stats.AutoAttackPotency,
-                            world.Stats,
-                            mods,
-                            targetCount: 1,
-                            isAoe: false,
-                            snapshot: world.Snapshot);
-                        world.AutoAttackEffectivePotency += ep;
-                        world.TotalEffectivePotency += ep;
-                        world.TotalRawPotency += world.Stats.AutoAttackPotency;
-                        if (world.IsInRaidBuffWindow())
-                            world.RaidBuffEffectivePotency += ep;
+                        var weight = world.Encounter.GetDamageWeight(world.NowMs);
+                        if (weight > 0)
+                        {
+                            var mods = world.CollectDamageModifiers(false, false);
+                            var ep = FfxivDamageMath.ComputeEffectivePotency(
+                                world.Stats.AutoAttackPotency,
+                                world.Stats,
+                                mods,
+                                targetCount: 1,
+                                isAoe: false,
+                                snapshot: world.Snapshot) * weight;
+                            world.AutoAttackEffectivePotency += ep;
+                            world.TotalEffectivePotency += ep;
+                            world.TotalRawPotency += world.Stats.AutoAttackPotency;
+                            if (world.IsInRaidBuffWindow())
+                                world.RaidBuffEffectivePotency += ep;
+                        }
                     }
                     Enqueue(world.NowMs + world.Stats.WeaponDelayMs, SimEventKind.AutoAttack);
                     break;
@@ -491,7 +536,10 @@ public sealed class SimulationEngine
         Action<long> scheduleIdleWakeup,
         bool recordTimeline)
     {
-        if (!world.InCombat || !world.IsBossTargetable)
+        if (!world.InCombat || !world.Encounter.IsPlayerActionable(world.NowMs))
+            return;
+
+        if (!world.IsBossTargetable && !driver.SupportsDowntimeActions)
             return;
 
         if (world.AnimationLockRemainMs > 0 || world.IsCasting)
@@ -511,7 +559,7 @@ public sealed class SimulationEngine
             {
                 if (!isGcdReady)
                     enqueue(world.NowMs + gcdRemain, SimEventKind.DecisionPoint, null);
-                else
+                else if (world.IsBossTargetable)
                     scheduleIdleWakeup(world.NowMs + 200);
                 return;
             }
@@ -522,7 +570,7 @@ public sealed class SimulationEngine
 
         if (!isGcdReady)
             enqueue(world.NowMs + gcdRemain, SimEventKind.DecisionPoint, null);
-        else
+        else if (world.IsBossTargetable)
             scheduleIdleWakeup(world.NowMs + 200);
     }
 
@@ -533,6 +581,12 @@ public sealed class SimulationEngine
         Action<long, SimEventKind, object?> enqueue,
         bool recordTimeline)
     {
+        if (!world.Encounter.IsPlayerActionable(world.NowMs))
+            return false;
+
+        if (!world.IsBossTargetable && !request.IsItem && !jobModule.CanExecuteDuringDowntime(world, request.ActionId))
+            return false;
+
         if (request.IsItem)
         {
             if (world.NowMs + world.CooldownToleranceMs < world.PotionReadyAtMs)
@@ -619,7 +673,7 @@ public sealed class SimulationEngine
         long clipMs = 0;
         if (res.IsGcd)
         {
-            if (world.InCombat && world.NextExpectedGcdReadyMs > 0 && world.NowMs > world.NextExpectedGcdReadyMs)
+            if (world.InCombat && world.IsBossTargetable && world.NextExpectedGcdReadyMs > 0 && world.NowMs > world.NextExpectedGcdReadyMs)
             {
                 // 只统计非上天停手期间的卡 GCD 漂移
                 if (world.Encounter.IsBossTargetable(world.NextExpectedGcdReadyMs))
@@ -633,7 +687,8 @@ public sealed class SimulationEngine
             gcdGroup.ConsumeCharge(world.NowMs, res.RecastMs, 1);
             gcdGroup.LastActionId = res.EffectiveActionId;
             world.LastGcdActionId = res.EffectiveActionId;
-            world.ActiveGcdTimeMs += System.Math.Min(res.RecastMs, System.Math.Max(0, world.Encounter.DurationMs - world.NowMs));
+            if (world.IsBossTargetable)
+                world.ActiveGcdTimeMs += System.Math.Min(res.RecastMs, System.Math.Max(0, world.Encounter.DurationMs - world.NowMs));
             world.NextExpectedGcdReadyMs = world.NowMs + res.RecastMs;
             world.OgcdsUsedInCurrentGcd = 0;
             world.LastGcdAnimationLockMs = res.AnimationLockMs;
@@ -669,14 +724,17 @@ public sealed class SimulationEngine
             res.GuaranteedCrit,
             res.GuaranteedDirectHit);
         var targets = world.CurrentTargetCount;
-        var expectedEp = FfxivDamageMath.ComputeEffectivePotency(
-            res.RawPotency,
-            world.Stats,
-            mods,
-            targets,
-            res.IsAoe,
-            res.AoeFalloff,
-            world.Snapshot);
+        var phaseWeight = world.Encounter.GetDamageWeight(world.NowMs);
+        var expectedEp = res.RawPotency > 0 && phaseWeight > 0
+            ? FfxivDamageMath.ComputeEffectivePotency(
+                res.RawPotency,
+                world.Stats,
+                mods,
+                targets,
+                res.IsAoe,
+                res.AoeFalloff,
+                world.Snapshot) * phaseWeight
+            : 0.0;
 
         if (recordTimeline)
         {
@@ -753,19 +811,23 @@ public sealed class SimulationEngine
 
         if (pending.Resolution.RawPotency > 0)
         {
-            var ep = FfxivDamageMath.ComputeEffectivePotency(
-                pending.Resolution.RawPotency,
-                world.Stats,
-                pending.SnapshotModifiers,
-                pending.TargetCount,
-                pending.Resolution.IsAoe,
-                pending.Resolution.AoeFalloff,
-                world.Snapshot);
+            var weight = world.Encounter.GetDamageWeight(world.NowMs);
+            if (weight > 0)
+            {
+                var ep = FfxivDamageMath.ComputeEffectivePotency(
+                    pending.Resolution.RawPotency,
+                    world.Stats,
+                    pending.SnapshotModifiers,
+                    pending.TargetCount,
+                    pending.Resolution.IsAoe,
+                    pending.Resolution.AoeFalloff,
+                    world.Snapshot) * weight;
 
-            world.TotalRawPotency += pending.Resolution.RawPotency;
-            world.TotalEffectivePotency += ep;
-            if (pending.InRaidBuff)
-                world.RaidBuffEffectivePotency += ep;
+                world.TotalRawPotency += pending.Resolution.RawPotency;
+                world.TotalEffectivePotency += ep;
+                if (pending.InRaidBuff)
+                    world.RaidBuffEffectivePotency += ep;
+            }
         }
 
         jobModule.OnActionApplied(world, pending.Resolution);
@@ -774,6 +836,10 @@ public sealed class SimulationEngine
     private static void ProcessDotTicks(SimWorld world)
     {
         if (!world.IsBossTargetable)
+            return;
+
+        var weight = world.Encounter.GetDamageWeight(world.NowMs);
+        if (weight <= 0)
             return;
 
         foreach (var st in world.TargetStatuses.Values)
@@ -787,7 +853,7 @@ public sealed class SimulationEngine
                 st.DotSnapshotModifiers.Value,
                 targetCount: 1,
                 isAoe: false,
-                snapshot: world.Snapshot);
+                snapshot: world.Snapshot) * weight;
 
             world.DotEffectivePotency += ep;
             world.TotalEffectivePotency += ep;

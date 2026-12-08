@@ -191,4 +191,12 @@ public sealed class PlayerStats
         WeaponDelayMs = WeaponDelayMs,
         IncludeAutoAttacks = IncludeAutoAttacks,
     };
+
+    public static PlayerStats CreateDefaultForLevel(int level, byte jobId = 21) => level switch
+    {
+        <= 70 => new PlayerStats { Level = 70, JobId = jobId, SkillSpeed = 364, CriticalHit = 1500, DirectHit = 800, Determination = 1100, Tenacity = 550 },
+        <= 80 => new PlayerStats { Level = 80, JobId = jobId, SkillSpeed = 380, CriticalHit = 1900, DirectHit = 1000, Determination = 1450, Tenacity = 600 },
+        <= 90 => new PlayerStats { Level = 90, JobId = jobId, SkillSpeed = 400, CriticalHit = 2400, DirectHit = 1200, Determination = 1800, Tenacity = 700 },
+        _ => new PlayerStats { Level = System.Math.Clamp(level, 1, 100), JobId = jobId, SkillSpeed = 420, CriticalHit = 2850, DirectHit = 1350, Determination = 2100, Tenacity = 750 },
+    };
 }

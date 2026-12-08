@@ -269,6 +269,15 @@ public sealed class PctJobModule : IJobModule
         };
     }
 
+    public bool CanExecuteDuringDowntime(SimWorld world, uint rawActionId)
+    {
+        var resolved = ResolveAdjustedActionId(world, rawActionId);
+        if (IsMotifSpell(resolved) || resolved is Swiftcast or LucidDreaming or TemperaCoat or TemperaGrassa or Smudge)
+            return true;
+        var rule = world.Rules.GetAction(resolved);
+        return rule is { CanUseWithoutTarget: true };
+    }
+
     public bool CanExecute(SimWorld world, uint rawActionId, out string reason)
     {
         var actionId = ResolveAdjustedActionId(world, rawActionId);
@@ -790,6 +799,18 @@ public sealed class PctJobModule : IJobModule
         return list;
     }
 
+    public IReadOnlyList<uint> GetDowntimeCandidateActions(SimWorld world, bool isGcdWindow, bool canWeaveOffGcd)
+    {
+        if (!isGcdWindow)
+            return Array.Empty<uint>();
+
+        var list = new List<uint>(3);
+        if (CanExecute(world, LandscapeMotif, out _)) list.Add(LandscapeMotif);
+        if (CanExecute(world, CreatureMotif, out _)) list.Add(CreatureMotif);
+        if (CanExecute(world, WeaponMotif, out _)) list.Add(WeaponMotif);
+        return list;
+    }
+
     public double EstimateRemainingResourceValue(SimWorld world)
     {
         double val = world.PrimaryGauge * 12.0;
@@ -799,9 +820,64 @@ public sealed class PctJobModule : IJobModule
         if (world.HasSelfStatus(BuffStarstruck)) val += 1100.0;
         if (world.HasSelfStatus(BuffRainbowBright)) val += 1000.0;
         if (world.HasSelfStatus(BuffMonochromeTones)) val += 370.0;
+        var canvas = world.GetJobInt("pct_canvas");
+        if ((canvas & CanvasCreatureMask) != 0) val += 380.0;
+        if ((canvas & CanvasWeapon) != 0) val += 380.0;
+        if ((canvas & CanvasLandscape) != 0) val += 420.0;
         var creature = world.GetJobInt("pct_creature");
         if ((creature & CreatureMooglePortrait) != 0) val += 1000.0;
         if ((creature & CreatureMadeenPortrait) != 0) val += 1100.0;
+        return val;
+    }
+
+    public double EstimateHorizonResourceValue(SimWorld world, EncounterLookahead lookahead)
+    {
+        if (lookahead.MsToFightEnd <= 0)
+            return 0.0;
+
+        var killDecay = System.Math.Clamp(lookahead.MsToFightEnd / 15_000.0, 0.0, 1.0);
+        var dtEndMs = !lookahead.IsInDowntime && lookahead.MsToNextDowntime <= 18_000 && lookahead.NextDowntimeDurationMs >= 3_000
+            ? world.NowMs + lookahead.MsToNextDowntime + lookahead.NextDowntimeDurationMs
+            : long.MaxValue;
+
+        double TimedFactor(uint statusId)
+        {
+            if (!world.SelfStatuses.TryGetValue(statusId, out var st) || st.ExpiresAtMs <= world.NowMs)
+                return 0.0;
+            if (dtEndMs < long.MaxValue && st.ExpiresAtMs <= dtEndMs + 1500)
+                return System.Math.Clamp(lookahead.MsToNextDowntime / 10_000.0, 0.05, 1.0);
+            return 1.0;
+        }
+
+        double val = world.PrimaryGauge * 12.0 * killDecay;
+        val += world.SecondaryGauge * 120.0 * killDecay;
+        val += world.GetSelfStatusStacks(BuffSubtractivePalette) * 350.0 * TimedFactor(BuffSubtractivePalette);
+        val += world.GetSelfStatusStacks(BuffHammerTime) * 650.0 * TimedFactor(BuffHammerTime);
+        if (world.HasSelfStatus(BuffStarstruck)) val += 1100.0 * TimedFactor(BuffStarstruck);
+        if (world.HasSelfStatus(BuffRainbowBright)) val += 1000.0 * TimedFactor(BuffRainbowBright);
+        if (world.HasSelfStatus(BuffMonochromeTones)) val += 370.0 * TimedFactor(BuffMonochromeTones);
+
+        var canvas = world.GetJobInt("pct_canvas");
+        if ((canvas & CanvasCreatureMask) != 0) val += 380.0 * killDecay;
+        if ((canvas & CanvasWeapon) != 0) val += 380.0 * killDecay;
+        if ((canvas & CanvasLandscape) != 0) val += 420.0 * killDecay;
+
+        var creature = world.GetJobInt("pct_creature");
+        if ((creature & CreatureMooglePortrait) != 0) val += 1000.0 * killDecay;
+        if ((creature & CreatureMadeenPortrait) != 0) val += 1100.0 * killDecay;
+
+        var remainingGcds = (double)lookahead.MsToFightEnd / System.Math.Max(1500, world.BaseGcdMs);
+        val = System.Math.Min(val * killDecay, remainingGcds * 700.0);
+
+        if (lookahead.MsToFightEnd > 30_000
+            && lookahead.CurrentRaidBuffRemainMs <= 0
+            && lookahead.MsToNextRaidBuff > 0
+            && lookahead.MsToNextRaidBuff <= 15_000
+            && lookahead.MsToNextRaidBuff < lookahead.MsToNextDowntime)
+        {
+            val *= 1.08;
+        }
+
         return val;
     }
 }

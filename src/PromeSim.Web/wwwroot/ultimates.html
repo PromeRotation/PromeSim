@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromeSim — 绝境战 &amp; 自定义副本</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .duty-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .duty-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); cursor: pointer; font-size: 12.5px; font-weight: 600;
+    }
+    .duty-pill:hover { border-color: var(--accent); }
+    .duty-pill.active { border-color: var(--accent); background: rgba(59,130,246,0.16); color: #fff; }
+    .lv-tag { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #fde68a; }
+
+    .kill-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .kill-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .kill-pill {
+      padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); cursor: pointer; font-size: 12px; font-family: var(--mono);
+    }
+    .kill-pill:hover { color: var(--text); border-color: var(--accent); }
+    .kill-pill.active { color: #fff; border-color: var(--good); background: rgba(34,197,94,0.14); }
+    .nudge-box { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nudge-input { width: 70px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-family: var(--mono); font-size: 12px; }
+    .mini-btn { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .mini-btn:hover { border-color: var(--accent); }
+
+    .rhythm-bar {
+      position: relative; height: 24px; border-radius: 6px; background: #101520;
+      border: 1px solid var(--border); overflow: hidden; margin: 10px 0 12px;
+    }
+    .rhythm-phase {
+      position: absolute; top: 0; height: 100%; border-right: 1px dashed rgba(147,197,253,0.35);
+      font-size: 10.5px; color: #93c5fd; padding: 4px 6px; white-space: nowrap; overflow: hidden;
+    }
+    .rhythm-dt {
+      position: absolute; top: 0; height: 100%; background: rgba(239,68,68,0.28);
+      border-left: 1px solid rgba(239,68,68,0.6); border-right: 1px solid rgba(239,68,68,0.6);
+      cursor: pointer;
+    }
+    .rhythm-dt:hover { background: rgba(239,68,68,0.45); }
+    .rhythm-buff {
+      position: absolute; bottom: 0; height: 5px; background: rgba(250,204,21,0.75);
+    }
+
+    .drawer-wide { width: min(640px, 96vw); }
+    .drawer-tabs { display: flex; gap: 6px; margin: 10px 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .d-tab { padding: 5px 11px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-size: 12.5px; font-weight: 600; }
+    .d-tab.active { background: var(--surface-2); color: #fff; border-color: var(--accent); }
+    .tbl-edit input, .tbl-edit select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; padding: 4px 6px; font-size: 12px; width: 100%; }
+    .tbl-edit td { padding: 4px 5px; }
+    .phase-band {
+      position: absolute; top: 110px; height: 22px; line-height: 20px; background: rgba(59,130,246,0.14); border-right: 1px dashed rgba(147,197,253,0.4);
+      font-size: 10.5px; color: #93c5fd; padding: 1px 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">PromeSim · 绝境战</span>
+      <select id="jobSelect" class="pill-job" title="切换职业（全 21 战斗职业）">
+        <optgroup label="防护职业 (Tank)">
+          <option value="WAR" selected>WAR 战士</option>
+          <option value="PLD">PLD 骑士</option>
+          <option value="DRK">DRK 暗骑</option>
+          <option value="GNB">GNB 绝枪</option>
+        </optgroup>
+        <optgroup label="近战职业 (Melee)">
+          <option value="MNK">MNK 武僧</option>
+          <option value="DRG">DRG 龙骑</option>
+          <option value="NIN">NIN 忍者</option>
+          <option value="SAM">SAM 武士</option>
+          <option value="RPR">RPR 镰刀</option>
+          <option value="VPR">VPR 蝰蛇</option>
+        </optgroup>
+        <optgroup label="远敏职业 (Ranged)">
+          <option value="BRD">BRD 诗人</option>
+          <option value="MCH">MCH 机工</option>
+          <option value="DNC">DNC 舞者</option>
+        </optgroup>
+        <optgroup label="法系职业 (Caster)">
+          <option value="BLM">BLM 黑魔</option>
+          <option value="SMN">SMN 召唤</option>
+          <option value="RDM">RDM 赤魔</option>
+          <option value="PCT">PCT 画家</option>
+        </optgroup>
+        <optgroup label="治疗职业 (Healer)">
+          <option value="WHM">WHM 白魔</option>
+          <option value="SCH">SCH 学者</option>
+          <option value="AST">AST 占星</option>
+          <option value="SGE">SGE 贤者</option>
+        </optgroup>
+      </select>
+      <select id="adapterSelect" class="pill-adapter" title="切换当前 ACR 适配器插件"></select>
+      <button id="btnReloadAdapters" class="btn btn-ghost btn-xs" title="无锁热重载">⟳</button>
+    </div>
+
+    <nav class="tabs">
+      <a class="tab" href="/" style="text-decoration:none">← 主工作台</a>
+      <span class="tab active">绝境战 &amp; 自定义副本</span>
+    </nav>
+
+    <div class="top-right">
+      <button id="btnOpenTimelineDrawer" class="btn btn-outline btn-sm">✎ 编辑副本/上天</button>
+      <button id="btnNewCustom" class="btn btn-outline btn-sm">＋ 新建副本</button>
+      <button id="btnOpenStatsDrawer" class="btn btn-ghost btn-sm">⚙ 配装</button>
+    </div>
+  </header>
+
+  <div class="context-strip">
+    <div id="contextLine" class="strip-text">Lv100 · GCD 2.50s · 自动同步等级已开启</div>
+    <div class="strip-actions">
+      <button id="btnBatchCompare" class="btn btn-outline btn-xs">对比本副本全部击杀时间</button>
+      <button id="btnOptimizeQuick" class="btn btn-primary btn-xs">⚡ Beam Search 寻优</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 选本 & 选击杀时间（简洁两行） -->
+    <section class="card" style="padding:12px 14px">
+      <div id="dutyStrip" class="duty-strip"></div>
+      <div class="kill-bar">
+        <div id="killPills" class="kill-pills"></div>
+        <div class="nudge-box">
+          <span class="sub">结束时间</span>
+          <input id="quickDurInput" class="nudge-input" type="number" min="15" max="1800" step="1" />
+          <span class="sub">s</span>
+          <button type="button" class="mini-btn dur-nudge" data-delta="-15">-15s</button>
+          <button type="button" class="mini-btn dur-nudge" data-delta="-5">-5s</button>
+          <button type="button" class="mini-btn dur-nudge" data-delta="5">+5s</button>
+          <button type="button" class="mini-btn dur-nudge" data-delta="15">+15s</button>
+          <button id="btnRerunQuick" type="button" class="btn btn-primary btn-xs">重跑</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 批量对比（点击上方按钮才展开） -->
+    <section id="batchSection" class="card hidden">
+      <div class="card-head">
+        <div>
+          <h3 id="batchTitle">同副本击杀时间对比</h3>
+          <p class="sub">点击任意一行可切换到该时间轴</p>
+        </div>
+        <button id="btnCloseBatch" class="btn btn-ghost btn-xs">✕</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>时间轴</th><th class="num">等级</th><th class="num">时长</th><th class="num">输出%</th><th class="num">上天</th><th class="num">EP/s</th><th class="num">总 EP</th><th class="num">团辅%</th><th class="num">GCD%</th><th class="num">Clip</th></tr>
+          </thead>
+          <tbody id="batchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 首屏核心结果区 -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="simTitle">循环模拟结果</h2>
+          <p id="simSub" class="sub">加载中...</p>
+        </div>
+        <label class="zoom-ctl">
+          <span>缩放</span>
+          <input id="zoomSlider" type="range" min="10" max="64" value="24" />
+        </label>
+      </div>
+
+      <!-- 一眼看懂的副本节奏总览条（点红色上天块可直接编辑） -->
+      <div id="rhythmBar" class="rhythm-bar" title="蓝=阶段 · 红=上天停手（点击可编辑） · 黄=团辅"></div>
+
+      <div id="kpiRow" class="kpi-row"></div>
+      <div id="optBanner" class="banner hidden" style="margin-top:8px"></div>
+
+      <div class="gantt-toolbar" style="margin-top:10px">
+        <div class="legend">
+          <span><i class="dot dot-gcd"></i>GCD</span>
+          <span><i class="dot dot-burst"></i>必暴直</span>
+          <span><i class="dot dot-ogcd"></i>能力技</span>
+          <span><i class="dot dot-item"></i>爆发药</span>
+          <span><i class="dot dot-raid"></i>团辅</span>
+          <span><i class="dot dot-dt"></i>上天停手</span>
+        </div>
+      </div>
+
+      <div id="ganttScroll" class="gantt-scroll">
+        <div id="ganttCanvas" class="gantt-stage"></div>
+      </div>
+
+      <details class="fold" style="margin-top:12px">
+        <summary>查看扣分诊断与技能威力构成</summary>
+        <div class="two-col" style="margin-top:10px">
+          <div>
+            <h3>扣分诊断</h3>
+            <div id="diagList" class="diag-list"><div class="empty">暂无</div></div>
+          </div>
+          <div>
+            <h3>技能威力构成</h3>
+            <div class="table-wrap" style="max-height:280px;overflow:auto">
+              <table class="data-table">
+                <thead><tr><th>技能</th><th class="num">次数</th><th class="num">原始威力</th><th class="num">期望 EP</th><th class="num">占比</th></tr></thead>
+                <tbody id="breakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- 抽屉遮罩 -->
+  <div id="drawerBackdrop" class="backdrop hidden"></div>
+
+  <!-- 抽屉 1：副本时间轴编辑器（按需滑出） -->
+  <aside id="timelineDrawer" class="drawer drawer-wide hidden">
+    <div class="drawer-head">
+      <h3>编辑副本时间轴 <span id="edBadge" class="pill-accent">Lv100</span></h3>
+      <button id="btnCloseTimelineDrawer" class="btn btn-ghost btn-xs">关闭 ✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="form-grid">
+        <label><span>副本名称</span><input id="edName" type="text" /></label>
+        <label><span>保存 ID</span><input id="edId" type="text" /></label>
+        <label>
+          <span>同步等级</span>
+          <select id="edLevel">
+            <option value="70">Lv70（巴哈/神兵）</option>
+            <option value="80">Lv80（亚历山大）</option>
+            <option value="90">Lv90（龙诗/欧米茄）</option>
+            <option value="100">Lv100（伊甸/妖星）</option>
+          </select>
+        </label>
+        <label>
+          <span>所属分类</span>
+          <select id="edDutyKey">
+            <option value="custom">自定义副本</option>
+            <option value="ucob">巴哈姆特绝境战 (UCOB)</option>
+            <option value="uwu">究极神兵绝境战 (UWU)</option>
+            <option value="tea">亚历山大绝境战 (TEA)</option>
+            <option value="dsr">幻想龙诗绝境战 (DSR)</option>
+            <option value="top">欧米茄绝境验证战 (TOP)</option>
+            <option value="fru">光暗未来绝境战 (FRU)</option>
+            <option value="dmu">妖星乱舞绝境战 (DMU)</option>
+          </select>
+        </label>
+        <label><span>结束时间 (s)</span><input id="edDuration" type="number" min="15" max="1800" /></label>
+        <label class="check-row"><input id="edDelayPeriodic" type="checkbox" checked /> 2m 团辅遇上天顺延</label>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="d-tab active" data-dtab="dt">上天 / 落地</button>
+        <button type="button" class="d-tab" data-dtab="ph">转阶段 / 多目标</button>
+        <button type="button" class="d-tab" data-dtab="bf">团辅 / 导入</button>
+      </div>
+
+      <!-- Inner Tab 1: 上天/落地 -->
+      <div id="dtab-dt">
+        <div class="actions" style="margin-bottom:8px;justify-content:space-between">
+          <span class="sub">设置 Boss 不可选中时间段与类型</span>
+          <button id="btnAddDowntime" type="button" class="btn btn-outline btn-xs">＋ 添加上天</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table tbl-edit">
+            <thead><tr><th>上天(s)</th><th>落地(s)</th><th>标签</th><th>类型</th><th>清DoT</th><th></th></tr></thead>
+            <tbody id="edDowntimesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inner Tab 2: 转阶段/多目标 -->
+      <div id="dtab-ph" class="hidden">
+        <div class="actions" style="margin-bottom:8px;justify-content:space-between">
+          <span class="sub">权重 0 = 锁血停手，1 = 正常，1.2 = 易伤</span>
+          <div class="actions">
+            <button id="btnAutoPhases" type="button" class="btn btn-ghost btn-xs">按上天切分阶段</button>
+            <button id="btnAddPhase" type="button" class="btn btn-outline btn-xs">＋ 添加阶段</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:12px">
+          <table class="data-table tbl-edit">
+            <thead><tr><th>开始(s)</th><th>结束(s)</th><th>阶段名</th><th>权重</th><th>清DoT</th><th></th></tr></thead>
+            <tbody id="edPhasesBody"></tbody>
+          </table>
+        </div>
+        <div class="actions" style="margin-bottom:8px;justify-content:space-between">
+          <span class="sub">多目标分段</span>
+          <button id="btnAddTarget" type="button" class="btn btn-outline btn-xs">＋ 添加目标段</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table tbl-edit">
+            <thead><tr><th>起始(s)</th><th>目标数</th><th></th></tr></thead>
+            <tbody id="edTargetsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Inner Tab 3: 团辅/导入 -->
+      <div id="dtab-bf" class="hidden">
+        <div class="actions" style="margin-bottom:8px;justify-content:space-between">
+          <span id="edBuffCountSub" class="sub">实测团辅窗口</span>
+          <div class="actions">
+            <button id="btnClearExplicitBuffs" type="button" class="btn btn-ghost btn-xs">改用2m周期</button>
+            <button id="btnAddBuff" type="button" class="btn btn-outline btn-xs">＋ 添加团辅</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:200px;overflow:auto;margin-bottom:12px">
+          <table class="data-table tbl-edit">
+            <thead><tr><th>ID</th><th>名称</th><th>开始(s)</th><th>结束(s)</th><th>倍率</th><th></th></tr></thead>
+            <tbody id="edBuffsBody"></tbody>
+          </table>
+        </div>
+        <div class="group-title">从 FFLogs / Cactbot 导入</div>
+        <div class="form-grid">
+          <label><span>格式</span>
+            <select id="impFormat">
+              <option value="fflogs">FFLogs v1 报告</option>
+              <option value="cactbot">Cactbot (.txt)</option>
+              <option value="json">标准 JSON</option>
+            </select>
+          </label>
+          <label><span>保存 ID</span><input id="impId" type="text" placeholder="可选" /></label>
+          <label><span>Report Code</span><input id="impReport" type="text" placeholder="如 NL8jRH7WP2yrJTcb" /></label>
+          <label><span>Fight ID</span><input id="impFight" type="number" min="1" value="1" /></label>
+        </div>
+        <textarea id="impContent" class="hidden" rows="4" style="width:100%;margin-top:8px;font-family:var(--mono);font-size:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px" placeholder="粘贴 Cactbot .txt 或 JSON..."></textarea>
+        <button id="btnDoImport" type="button" class="btn btn-outline btn-sm btn-full" style="margin-top:8px">导入并加载</button>
+      </div>
+    </div>
+    <div class="drawer-foot" style="display:flex;gap:8px">
+      <button id="btnApplyTimeline" class="btn btn-primary" style="flex:1">▶ 应用并模拟</button>
+      <button id="btnSaveTimeline" class="btn btn-outline">💾 保存</button>
+      <button id="btnDeleteTimeline" class="btn btn-ghost">🗑</button>
+    </div>
+  </aside>
+
+  <!-- 抽屉 2：配装与属性（按需滑出） -->
+  <aside id="statsDrawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h3>配装与属性设置</h3>
+      <button id="btnCloseStatsDrawer" class="btn btn-ghost btn-xs">关闭 ✕</button>
+    </div>
+    <div class="drawer-body">
+      <label class="check-row" style="margin-bottom:10px">
+        <input id="chkAutoSyncLevel" type="checkbox" checked /> 切换绝境战时自动同步等级与副属性
+      </label>
+      <div class="actions" style="margin-bottom:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-xs lv-preset" data-lv="70">Lv70 基准</button>
+        <button type="button" class="btn btn-ghost btn-xs lv-preset" data-lv="80">Lv80 基准</button>
+        <button type="button" class="btn btn-ghost btn-xs lv-preset" data-lv="90">Lv90 基准</button>
+        <button type="button" class="btn btn-ghost btn-xs lv-preset" data-lv="100">Lv100 基准</button>
+      </div>
+      <div class="form-grid">
+        <label><span>技速 (SkS)</span><input id="stSks" type="number" min="364" max="3000" value="420" /></label>
+        <label><span>暴击 (Crit)</span><input id="stCrit" type="number" min="364" max="4500" value="2850" /></label>
+        <label><span>直击 (DH)</span><input id="stDh" type="number" min="364" max="4500" value="1350" /></label>
+        <label><span>信念 (Det)</span><input id="stDet" type="number" min="364" max="4500" value="2100" /></label>
+        <label><span>坚韧 (Ten)</span><input id="stTen" type="number" min="364" max="3000" value="750" /></label>
+        <label><span>起手模式</span>
+          <select id="acrOpener">
+            <option value="default">默认 (auto)</option>
+            <option value="lv100">lv100</option>
+            <option value="lv90">lv90</option>
+            <option value="lv80">lv80</option>
+            <option value="lv70">lv70</option>
+            <option value="none">none</option>
+          </select>
+        </label>
+        <label class="check-row"><input id="acrPotion" type="checkbox" checked /> 启用爆发药</label>
+        <label class="check-row"><input id="stAuto" type="checkbox" checked /> 计入平 A</label>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <button id="btnApplyStats" class="btn btn-primary btn-full">应用并重新模拟</button>
+    </div>
+  </aside>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+  <script src="ultimates.js?v=4"></script>
+</body>
+</html>

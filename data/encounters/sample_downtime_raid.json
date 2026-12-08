@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "id": "sample_downtime_raid",
+  "name": "示例高难本（含转场上天、动画硬直与2目标阶段）",
+  "source": "Sample Preset",
+  "durationSec": 480,
+  "prePullCountdownSec": 5,
+  "serverTickOffsetSec": 1.5,
+  "delayPeriodicPartyBuffsAcrossDowntime": true,
+  "periodicBuffDelayAfterDowntimeSec": 2.5,
+  "downtimes": [
+    {
+      "startSec": 145,
+      "endSec": 165,
+      "label": "P1→P2 转场上天（可做无目标准备）",
+      "kind": "Untargetable",
+      "clearsTargetDebuffs": true
+    },
+    {
+      "startSec": 310,
+      "endSec": 325,
+      "label": "运动会过场动画硬直",
+      "kind": "CutsceneStun",
+      "clearsTargetDebuffs": true
+    }
+  ],
+  "phases": [
+    {
+      "startSec": 0,
+      "endSec": 145,
+      "name": "P1",
+      "damageWeight": 1.0,
+      "clearsTargetDebuffsOnStart": false
+    },
+    {
+      "startSec": 165,
+      "endSec": 310,
+      "name": "P2 (含小怪双目标)",
+      "damageWeight": 1.0,
+      "clearsTargetDebuffsOnStart": true
+    },
+    {
+      "startSec": 325,
+      "endSec": 480,
+      "name": "P3 最终阶段",
+      "damageWeight": 1.0,
+      "clearsTargetDebuffsOnStart": true
+    }
+  ],
+  "targetCounts": [
+    { "startSec": 0, "targetCount": 1 },
+    { "startSec": 210, "targetCount": 2 },
+    { "startSec": 245, "targetCount": 1 }
+  ],
+  "partyBuffs": [
+    { "statusId": 1878, "name": "占卜", "firstApplySec": 7.5, "periodSec": 120, "durationSec": 20, "damageMultiplier": 1.06 },
+    { "statusId": 1185, "name": "义结金兰", "firstApplySec": 7.5, "periodSec": 120, "durationSec": 20, "damageMultiplier": 1.05 },
+    { "statusId": 786, "name": "战斗连祷", "firstApplySec": 7.5, "periodSec": 120, "durationSec": 20, "critRateBonus": 0.10 },
+    { "statusId": 141, "name": "战斗之声", "firstApplySec": 7.5, "periodSec": 120, "durationSec": 20, "directHitRateBonus": 0.20 },
+    { "statusId": 1221, "name": "连环计", "firstApplySec": 8.0, "periodSec": 120, "durationSec": 20, "critRateBonus": 0.10 }
+  ],
+  "explicitPartyBuffs": []
+}
