@@ -60,6 +60,38 @@ public sealed class SampleAcrAdapterPlugin : IAcrAdapterPlugin
             ],
         };
     }
+
+    public IReadOnlyDictionary<string, string>? GetDiagnosticSourceHints(string jobKey)
+    {
+        return jobKey.Trim().ToUpperInvariant() switch
+        {
+            "WAR" => new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["UNCOMBOED_GCD"] = "SampleAcrAdapterPlugin.cs (SampleWarRotationDriver)",
+                ["INNER_RELEASE_INCOMPLETE"] = "SampleAcrAdapterPlugin.cs (SampleWarRotationDriver)",
+                ["SURGING_TEMPEST_DROPPED"] = "SampleAcrAdapterPlugin.cs (SampleWarRotationDriver)",
+                ["RAID_BUFF_NEAR_MISS"] = "SampleAcrAdapterPlugin.cs (SampleWarRotationDriver)",
+                ["GCD_CLIP"] = "SampleAcrAdapterPlugin.cs (SampleWarRotationDriver)",
+                ["GAUGE_OVERCAP"] = "SampleAcrAdapterPlugin.cs (SampleWarRotationDriver)",
+            },
+            "PLD" => new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["UNCOMBOED_GCD"] = "SampleAcrAdapterPlugin.cs (SamplePldRotationDriver)",
+                ["PLD_BLADE_COMBO_INCOMPLETE"] = "SampleAcrAdapterPlugin.cs (SamplePldRotationDriver)",
+                ["RAID_BUFF_NEAR_MISS"] = "SampleAcrAdapterPlugin.cs (SamplePldRotationDriver)",
+                ["GCD_CLIP"] = "SampleAcrAdapterPlugin.cs (SamplePldRotationDriver)",
+            },
+            "DRK" => new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["UNCOMBOED_GCD"] = "SampleAcrAdapterPlugin.cs (SampleDrkRotationDriver)",
+                ["DARKSIDE_DROPPED"] = "SampleAcrAdapterPlugin.cs (SampleDrkRotationDriver)",
+                ["DRK_DELIRIUM_INCOMPLETE"] = "SampleAcrAdapterPlugin.cs (SampleDrkRotationDriver)",
+                ["RAID_BUFF_NEAR_MISS"] = "SampleAcrAdapterPlugin.cs (SampleDrkRotationDriver)",
+                ["GCD_CLIP"] = "SampleAcrAdapterPlugin.cs (SampleDrkRotationDriver)",
+            },
+            _ => null,
+        };
+    }
 }
 
 internal sealed class SampleWarRotationDriver(IJobModule jobModule, AcrDriverOptions options) : IRotationDriver

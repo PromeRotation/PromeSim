@@ -1,4 +1,13 @@
+using System.Numerics;
 using System.Text;
+using Dalamud.Game.ClientState.Objects.Enums;
+using ECommons.DalamudServices;
+using ECommons.ExcelServices;
+using ECommons.Logging;
+using FFXIVClientStructs.FFXIV.Client.Game;
+using PromeRotation.Data;
+using PromeRotation.Helpers;
+using PromeRotation.LogSystem;
 using PromeSim.Adapters.Sample;
 using PromeSim.Core.Benchmark;
 using PromeSim.Core.Data;
@@ -496,6 +505,108 @@ internal static class Program
                 AssertTrue(rep.EffectivePotencyPerSecond >= 150.0, $"{jobKey}: EP/s unexpectedly low ({rep.EffectivePotencyPerSecond:F2})");
                 AssertTrue(rep.GcdUptimePercent >= 85.0, $"{jobKey}: GCD uptime unexpectedly low ({rep.GcdUptimePercent:F2}%)");
             }
+        });
+
+        Run("HostShim Issue #1 APIs: Helpers, ActionManager.Combo thread-local projection, Lumina, ECommons, Svc", () =>
+        {
+            var w = new SimWorld(new PlayerStats { Level = 100, JobId = 34, SkillSpeed = 420 }, EncounterProfile.StandardDummy(30_000), rules, snapshot);
+            w.NowMs = 5_000;
+            w.LastComboActionId = 7477;
+            w.ComboExpiresAtMs = 20_000;
+            w.SelfStatuses[1234] = new ActiveStatus { StatusId = 1234, Name = "TestBuff", AppliedAtMs = 0, ExpiresAtMs = 15_000, Stacks = 2 };
+
+            using (SimHostScope.Enter(w, new WarJobModule()))
+            {
+                AssertTrue(ActionHelper.IsUnlocked(WarJobModule.HeavySwing), "ActionHelper.IsUnlocked must work");
+                AssertTrue(!ActionHelper.IsActionRecharging(0f, 1f, 2), "0s cooldown is not recharging");
+                AssertTrue(ActionHelper.IsActionRecharging(10f, 1f, 2), "1/2 charges with >0.05s cd must be recharging");
+                ActionHelper.UseActionLocation(WarJobModule.Onslaught, 2ul, Vector3.Zero);
+                AssertTrue(w.RecentlyUsed(WarJobModule.Onslaught, 100), "UseActionLocation must record LastUsedAtMs");
+
+                AssertTrue(StatusHelper.HasStatus(PromeRotation.Core.Core.Me, 1234), "StatusHelper.HasStatus must match self status");
+                AssertEqual(100.0f, PartyHelper.GetHpPercent(PromeRotation.Core.Core.Me), "PartyHelper.GetHpPercent must return 100%");
+                AssertTrue(!TargetHelper.TargetHasInvincibilityStatus(PromeRotation.Core.Core.Target), "Targetable boss must not be invincible");
+                AssertTrue(TargetHelper.GetMostCanTargetObjects(WarJobModule.Overpower, 1, 0f) != null, "GetMostCanTargetObjects(1) must return target");
+                AssertTrue(TargetHelper.GetMostCanTargetObjects(WarJobModule.Overpower, 3, 0f) == null, "GetMostCanTargetObjects(3) on ST must return null");
+
+                PromeSettings.Instance.QuickToggles["qt_test"] = true;
+                AssertTrue(w.QtStates["qt_test"], "PromeSettings.QuickToggles must alias World.QtStates");
+                PromeSettings.Instance.ClearQts();
+                AssertEqual(0, w.QtStates.Count, "ClearQts must clear QtStates");
+                AssertTrue(PromeSettings.HasAttackableTarget(), "HasAttackableTarget must reflect target state");
+                AssertEqual(0, PromeBattleData.ImmobilizingStatuses.Count, "PromeBattleData must provide empty sets");
+
+                AssertTrue(ExcelActionHelper.GetActionName(WarJobModule.HeavySwing, false).Length > 0, "GetActionName(uint,bool) must resolve");
+                AssertEqual("SAM", ExcelJobHelper.GetJobNameById(34), "ExcelJobHelper.GetJobNameById(34) must return SAM");
+                PluginLog.Log("test");
+                PluginLog.Debug("test");
+
+                unsafe
+                {
+                    var am = ActionManager.Instance();
+                    AssertEqual(7477u, am->Combo.Action, "ActionManager.Combo.Action must project LastComboActionId");
+                    AssertTrue(System.Math.Abs(am->Combo.Timer - 15.0f) < 0.01f, "ActionManager.Combo.Timer must project remaining seconds");
+                }
+
+                using var sub = PromeRotation.Plugin.Instance.LogSystem.Events.Subscribe<LogSystemActionEffectEvent>(_ => { });
+
+                var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>();
+                AssertEqual(WarJobModule.HeavySwing, sheet.GetRow(WarJobModule.HeavySwing).RowId, "ExcelSheet.GetRow must resolve");
+
+                AssertEqual(ObjectKind.Pc, PromeRotation.Core.Core.Me!.ObjectKind, "Me.ObjectKind must be Pc");
+                AssertEqual("Player", PromeRotation.Core.Core.Me!.Name.TextValue, "Me.Name must be SeString");
+                AssertEqual(0u, Svc.ClientState.MapId, "Svc.ClientState.MapId must be accessible");
+                _ = Svc.Objects.Length;
+            }
+
+            // 验证多线程并发时 ActionManager.Instance()->Combo 互不串态
+            Parallel.For(0, 8, idx =>
+            {
+                var tw = new SimWorld(new PlayerStats { Level = 100, JobId = 34 }, EncounterProfile.StandardDummy(10_000), rules, snapshot)
+                {
+                    NowMs = 1_000,
+                    LastComboActionId = (uint)(7000 + idx),
+                    ComboExpiresAtMs = 11_000,
+                };
+                using var _ = SimHostScope.Enter(tw, new WarJobModule());
+                unsafe
+                {
+                    var am = ActionManager.Instance();
+                    AssertEqual((uint)(7000 + idx), am->Combo.Action, "ActionManager.Combo must be thread-isolated");
+                }
+            });
+        });
+
+        Run("LossAnalyzer Issue #2: Generic hints by default on non-WAR jobs & configurable per-adapter map", () =>
+        {
+            var samRules = JobRegistry.LoadRulePack(Path.Combine(root, "data", "jobs"), "SAM");
+            var samEnc = EncounterProfile.StandardTwoMinuteRaid(60_000);
+            var samWorld = new SimWorld(new PlayerStats { Level = 100, JobId = 34, SkillSpeed = 420 }, samEnc, samRules, snapshot);
+            var gekkoRule = samRules.Actions.Values.FirstOrDefault(a => a.ComboFromId != 0 && a.ComboPotencyByLevel != null);
+            AssertTrue(gekkoRule != null, "SAM must have combo GCD rule");
+
+            var badSeq = new List<DriverActionRequest>
+            {
+                new(gekkoRule!.Id, false, true),
+                new(7487, false, false),
+            };
+            var rep = new SimulationEngine().Run(samWorld, new SamJobModule(), new SequenceRotationDriver("SamBroken", badSeq), recordTimeline: true);
+            rep = rep with { TotalClipMs = 600, GaugeOvercapTotal = 20 };
+
+            var genericDiags = RotationLossAnalyzer.Analyze(rep, samEnc, samRules);
+            AssertTrue(genericDiags.Count >= 3, "Expected UNCOMBOED_GCD, GCD_CLIP, GAUGE_OVERCAP");
+            foreach (var d in genericDiags)
+            {
+                AssertTrue(!d.SuggestedSourceHint!.Contains("WAR", StringComparison.OrdinalIgnoreCase), $"Default hint must not leak WAR: {d.SuggestedSourceHint}");
+                AssertTrue(!d.SuggestedSourceHint!.Contains(".cs", StringComparison.OrdinalIgnoreCase), $"Default hint must not hardcode .cs file: {d.SuggestedSourceHint}");
+            }
+            var overcap = genericDiags.Single(d => d.Code == "GAUGE_OVERCAP");
+            AssertTrue(!overcap.Summary.Contains("兽魂"), $"SAM overcap summary must not say 兽魂: {overcap.Summary}");
+
+            var customHints = new Dictionary<string, string> { ["UNCOMBOED_GCD"] = "SamComboResolver.cs" };
+            var customDiags = RotationLossAnalyzer.Analyze(rep, samEnc, samRules, customHints);
+            AssertEqual("SamComboResolver.cs", customDiags.Single(d => d.Code == "UNCOMBOED_GCD").SuggestedSourceHint, "Configured hint must override generic fallback");
+            AssertTrue(!customDiags.Single(d => d.Code == "GCD_CLIP").SuggestedSourceHint!.Contains(".cs"), "Unconfigured code must fall back to generic hint");
         });
 
         // 本地若存在 data/fflogs 样本则顺带执行实战日志回放校验；公开仓库无本地日志时自动跳过不报错

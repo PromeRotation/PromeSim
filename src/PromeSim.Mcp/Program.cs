@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using PromeSim.Adapters.PromeBinary;
 using PromeSim.Adapters.Sample;
 using PromeSim.Core.Benchmark;
 using PromeSim.Core.Data;
@@ -53,7 +52,6 @@ internal static class Program
         _plugins = new AcrPluginRegistry();
         _plugins.RegisterBuiltIn(new SampleAcrAdapterPlugin());
         _plugins.DiscoverDefaultLocations(RepoRoot);
-        PromeBinaryPluginLoader.DiscoverAndRegister(_plugins, RepoRoot);
 
         string? line;
         while ((line = await Console.In.ReadLineAsync()) != null)
@@ -287,7 +285,8 @@ internal static class Program
             baseline?.Id,
             baseline?.Name,
             baseline?.Scenarios,
-            baseline?.CompositeEpPerSecond);
+            baseline?.CompositeEpPerSecond,
+            plugin.GetDiagnosticSourceHints(jobKey));
 
         ExperimentRecord? saved = null;
         if (GetBool(args, "saveAsExperiment", false))
@@ -352,7 +351,7 @@ internal static class Program
             EnablePotion = GetBool(args, "enablePotion", true),
         });
         var report = new SimulationEngine().Run(world, mod, driver, recordTimeline: true);
-        var diags = RotationLossAnalyzer.Analyze(report, encounter, rules);
+        var diags = RotationLossAnalyzer.Analyze(report, encounter, rules, plugin.GetDiagnosticSourceHints(jobKey));
 
         return new
         {

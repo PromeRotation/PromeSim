@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using PromeSim.Adapters.PromeBinary;
 using PromeSim.Adapters.Sample;
 using PromeSim.Core.Benchmark;
 using PromeSim.Core.Data;
@@ -88,9 +87,6 @@ internal static class Program
 
         var extraPaths = GetMultiArgs(args, "--plugin");
         registry.DiscoverDefaultLocations(RepoRoot, extraPaths);
-
-        var prDlls = GetMultiArgs(args, "--pr-dll");
-        PromeBinaryPluginLoader.DiscoverAndRegister(registry, RepoRoot, prDlls);
         return registry;
     }
 
@@ -182,7 +178,8 @@ internal static class Program
             baseline?.Id,
             baseline?.Name,
             baseline?.Scenarios,
-            baseline?.CompositeEpPerSecond);
+            baseline?.CompositeEpPerSecond,
+            plugin.GetDiagnosticSourceHints(jobKey));
 
         ExperimentRecord? saved = null;
         if (!string.IsNullOrWhiteSpace(saveExp))
@@ -273,7 +270,7 @@ internal static class Program
             EnablePotion = potion,
         });
         var report = new SimulationEngine().Run(world, mod, driver, recordTimeline: true);
-        var diags = RotationLossAnalyzer.Analyze(report, encounter, rules);
+        var diags = RotationLossAnalyzer.Analyze(report, encounter, rules, plugin.GetDiagnosticSourceHints(jobKey));
 
         if (asJson)
         {
@@ -551,7 +548,7 @@ internal static class Program
             PrePullGapCloser = prePullGapCloser,
         });
         var report = new SimulationEngine().Run(world, jobModule, driver, recordTimeline: true);
-        var diags = RotationLossAnalyzer.Analyze(report, encounter, rules);
+        var diags = RotationLossAnalyzer.Analyze(report, encounter, rules, plugin.GetDiagnosticSourceHints(jobKey));
 
         if (!string.IsNullOrWhiteSpace(htmlPath))
             HtmlTimelineExporter.Export(report, htmlPath);
@@ -739,8 +736,8 @@ internal static class Program
 
     private static void PrintUsage()
     {
-        Console.WriteLine("PromeSim CLI (全部核心命令支持 --json、--adapter <id>、--plugin <dll|dir> 与 --pr-dll <prAcr.dll>)");
-        Console.WriteLine("  plugins    [--plugin <path>] [--pr-dll <prAcr.dll>] [--json]  列出已加载的 ACR 适配器插件");
+        Console.WriteLine("PromeSim CLI (全部核心命令支持 --json、--adapter <id> 与 --plugin <dll|dir>)");
+        Console.WriteLine("  plugins    [--plugin <path>] [--json]  列出已加载的 ACR 适配器插件");
         Console.WriteLine("  suite      [--job <21职业缩写>] [--suite <job>_default] [--adapter <id>] [--opener <name>] [--sks 420] [--live] [--save-exp <name>] [--note <text>] [--json]");
         Console.WriteLine("  diagnose   [--job <21职业缩写>] [--scenario dummy_600|raid_2gcd_600|raid_3gcd_600] [--adapter <id>] [--json]");
         Console.WriteLine("  replay     [--file <fflogs.json>] [--all] [--job <职业>] [--tolerance 120] [--json]");
@@ -748,7 +745,7 @@ internal static class Program
         Console.WriteLine("  live-stats [--endpoint http://127.0.0.1:18777/mcp] [--json]  从卫月 MCP 读取实时面板");
         Console.WriteLine("  extract    <sqpackPath> [outJson]");
         Console.WriteLine("  diff       <oldSnap.json> <newSnap.json> [--json]");
-        Console.WriteLine("  run / sweep / optimize [--job <21职业缩写>] [--adapter <id>] [--plugin <path>] [--pr-dll <prAcr.dll>] [--json]");
+        Console.WriteLine("  run / sweep / optimize [--job <21职业缩写>] [--adapter <id>] [--plugin <path>] [--json]");
     }
 
     private static string ResolveRepoRoot()

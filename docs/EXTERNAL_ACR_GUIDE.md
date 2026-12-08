@@ -178,26 +178,6 @@ dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- plugins
 
 预期输出中会出现 `[External] my-acr` 以及对应 DLL 路径。需要显式切换内置示例与外部插件时，在任意命令加上 `--adapter sample` 或 `--adapter my-acr`。
 
-### 2.5 无源码直接加载第三方 PR 二进制 DLL（`PromeSim.Adapters.PromeBinary`）
-
-如果你只有已编译的 `PromeRotation` 框架 `.dll`（没有源码），`PromeSim` 内置了基于 `Mono.Cecil` 的内存程序集重绑定加载器（`PromeBinaryRewriter`），会在内存中完成三项透明重写（原 DLL **零修改、零文件锁**）：
-- 将对 `PromeRotation` / `Dalamud` / `FFXIVClientStructs` / `ECommons` / `Lumina` / `ImGui` 的程序集引用统一重绑定至 `PromeSim.HostShim`；
-- 重定向 `Type.GetType("..., PromeRotation")` 等动态反射查找字符串至 `PromeSim.HostShim`（兼容通过反射读取治疗量谱的 ACR）；
-- 将 `Environment.TickCount64 / TickCount` 实时墙钟调用重定向至与 DES 仿真时间同步的 `SimClock`，防止离线高速仿真下内部防抖/窗口计时器停滞。
-
-两种接入方式：
-1. **目录自动发现（推荐，支持 Web 热重载）**：将第三方 PR ACR 的 `.dll` 放入 `PromeSim/plugins/pr-binary/`（已加入 `.gitignore`），或设置环境变量 `PROMESIM_PR_BINARY_DIR`（支持分号分隔多路径）。CLI / Web / MCP 启动时均会自动发现其中的全部 `[RotationMetadataAttribute]` + `IRotation` 职业入口。
-2. **命令行临时指定**：
-   ```powershell
-   # 查看该二进制 DLL 发现的全部职业与自动分配的 adapterId（格式 prbin-<文件名>）
-   dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- plugins --pr-dll "path\to\ThirdParty.ACR.dll"
-
-   # 对任意已支持的 21 战斗职业运行仿真、套件或扣分诊断
-   dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- run --pr-dll "path\to\ThirdParty.ACR.dll" --adapter prbin-thirdparty-acr --job RDM --encounter raid --duration 600
-   dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- diagnose --pr-dll "path\to\ThirdParty.ACR.dll" --adapter prbin-thirdparty-acr --job MCH --scenario raid_3gcd_600
-   ```
-3. **职业支持范围**：`PromeSim.Jobs` 已内置全部 **21 个 FFXIV 7.x 战斗职业**的规则表、默认套件与状态机，二进制 DLL 中包含的任意职业均可直接解锁仿真。
-
 ---
 
 ## 3. 如何进行离线模拟
@@ -231,7 +211,7 @@ dotnet run --project src\PromeSim.Web\PromeSim.Web.csproj
 ```
 
 启动后访问 `http://127.0.0.1:5188`（可用 `PROMESIM_URL` 环境变量覆盖监听地址）：
-- **适配器切换与无锁热重载**：顶栏下拉框（`#adapterSelect`）可在内置 `sample`、`plugins/` 下的源码适配器插件以及 `plugins/pr-binary/` 下的第三方二进制 PR-ACR 之间实时切换；重新编译或替换 DLL 后，无需重启 Web 进程，直接点击 **「⟳ 热重载」**（`POST /api/adapters/reload`），后端通过可卸载 `AssemblyLoadContext(isCollectible: true)` + `MemoryStream` 内存读入完成无锁重载（不会出现 Windows 文件占用报错）。
+- **适配器切换与无锁热重载**：顶栏下拉框（`#adapterSelect`）可在内置 `sample` 与 `plugins/` 下的外部源码适配器插件之间实时切换；重新编译或替换 DLL 后，无需重启 Web 进程，直接点击 **「⟳ 热重载」**（`POST /api/adapters/reload`），后端通过可卸载 `AssemblyLoadContext(isCollectible: true)` + `MemoryStream` 内存读入完成无锁重载（不会出现 Windows 文件占用报错）。
 - 可视化调整配装副属性、团辅时间轴、上天停手区间与 ACR 策略；
 - 支持手工拖拽排轴、**跨插件 / 跨版本 A/B 双时间轴逐 GCD 对比**，以及在线审阅实验账本。
 
@@ -318,7 +298,7 @@ dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- exp reject <expId> 
 `PromeSim` 已内置全部 21 个 FFXIV 7.x 战斗职业。当未来版本推出全新职业或大版本技改时：
 1. 运行 `extract` 获取新客户端技能/状态 ID 与数值，用 `diff` 定位变更技能，更新或新增 `data/jobs/<job>.json` 与 `data/suites/<job>_default.json`。
 2. 在 `src/PromeSim.Jobs/` 更新或新增对应的 `IJobModule`（处理量谱、连击、技能变形、减 CD、必暴直条件与候选动作），并在 [JobRegistry.cs](../src/PromeSim.Jobs/JobRegistry.cs) 注册。
-3. 如使用自研源码插件，在私有插件项目中实现对应职业的 `IRotationDriver` 并加入 `IAcrAdapterPlugin.SupportedJobs`；如使用二进制 PR-ACR，将新 DLL 放入 `plugins/pr-binary/` 后在 Web 点击热重载即可。
+3. 在私有插件项目中实现对应职业的 `IRotationDriver` 并加入 `IAcrAdapterPlugin.SupportedJobs`，编译后输出至 `plugins/` 并在 Web 点击热重载即可。
 
 ---
 
@@ -327,4 +307,4 @@ dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- exp reject <expId> 
 - **插件放入 `plugins/` 后未显示**：确认插件类为 `public`、实现 `IAcrAdapterPlugin`、有公共无参构造函数，且 `.csproj` 中对 `PromeSim.Core` / `PromeSim.HostShim` 设置了 `<Private>false</Private>` 与 `<ExcludeAssets>runtime</ExcludeAssets>`；执行 `plugins --json` 查看 `warnings` 字段。
 - **插件内读取 `SimHostScope.Current` 始终为 `null`**：通常是插件输出目录里误复制了第二份 `PromeSim.HostShim.dll`，导致主进程与插件加载了两份不同的 `AsyncLocal` 静态槽。删除插件目录下多余的 `PromeSim.*.dll` 并补齐 `Private=false` 即可。
 - **并行扫描（`sweep`）结果每次不一致**：检查外部 ACR 中是否使用了非线程安全的 `static` 缓存字段，将其改为实例字段或存入 `SimWorld`。
-- **二进制 PR-ACR 加载后某职业覆盖率异常偏低**：先用 `plugins --pr-dll <dll> --json` 确认加载无 `MissingMethodException` / `MissingFieldException` 警告；若第三方 ACR 调用了尚未在 `PromeSim.HostShim` 中声明的扩展 API 或依赖特定自定义 QT 开关，可在 `PromeSim.HostShim` 补充对应最小签名或通过 CLI/Web 覆盖对应 QT 状态。
+- **定位说明**：`PromeSim` 仅支持通过独立私有适配器项目实现 `IAcrAdapterPlugin` 并只读链接自身战斗决策源码接入（参考 §2.1），不承接闭源/混淆整包 DLL 的 UI、渲染或 Hook 运行时替身。

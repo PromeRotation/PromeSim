@@ -218,8 +218,7 @@ public sealed class AcrPluginRegistry
         {
             var dirName = Path.GetFileName(subDir);
             if (dirName.Equals("ref", StringComparison.OrdinalIgnoreCase)
-                || dirName.Equals("runtimes", StringComparison.OrdinalIgnoreCase)
-                || dirName.Equals("pr-binary", StringComparison.OrdinalIgnoreCase))
+                || dirName.Equals("runtimes", StringComparison.OrdinalIgnoreCase))
                 continue;
             candidates.AddRange(Directory.GetFiles(subDir, "*.dll", SearchOption.TopDirectoryOnly));
         }

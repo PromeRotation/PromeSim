@@ -66,8 +66,7 @@ public static class SimHostScope
 }
 
 /// <summary>
-/// 与 DES 仿真时间严格同步的确定性虚拟时钟：供 Mono.Cecil 重定向二进制 ACR 内的 Environment.TickCount64 / TickCount 调用，
-/// 避免离线仿真高速推进时实时墙钟不前进导致内部冷却/防抖计时器卡死。
+/// 与 DES 仿真时间严格同步的确定性虚拟时钟：避免离线仿真高速推进时实时墙钟不前进导致内部冷却/防抖计时器卡死。
 /// </summary>
 public static class SimClock
 {

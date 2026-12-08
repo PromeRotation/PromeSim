@@ -2,13 +2,28 @@ using System.Numerics;
 using Dalamud.Game.ClientState.JobGauge.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Interface.Textures.TextureWraps;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
+using ECommons.DalamudServices;
 using PromeRotation.Data;
 using PromeSim.Core.Engine;
 using PromeSim.HostShim;
 
 namespace PromeRotation
 {
-    public static class Plugin { }
+    public sealed class Plugin
+    {
+        public static Plugin Instance { get; set; } = new();
+
+        public IDalamudPluginInterface PluginInterface { get; set; } = Svc.PluginInterface;
+        public IClientState ClientState { get; set; } = Svc.ClientState;
+        public IDataManager DataManager { get; set; } = Svc.Data;
+        public IPluginLog Log { get; set; } = Svc.Log;
+        public LogSystem.LogSystemService LogSystem { get; set; } = new();
+
+        public void SavePluginSettings() { }
+        public void Dispose() { }
+    }
 }
 
 namespace PromeRotation.Rotation
@@ -122,10 +137,52 @@ namespace PromeRotation.Helpers
             var me = Core.Core.Me;
             return me != null ? [me] : [];
         }
+
+        public static IReadOnlyList<IBattleChara> GetSortedParty() => GetParty();
+        public static List<IBattleChara> GetUIParty() => GetParty();
+        public static IBattleChara? GetPartyMember(int index) => index == 0 ? Core.Core.Me : null;
+
+        public static ActionTargetType GetTargetTypeByIndex(int index) => index switch
+        {
+            0 => ActionTargetType.Self,
+            1 => ActionTargetType.PartyMember2,
+            2 => ActionTargetType.PartyMember3,
+            3 => ActionTargetType.PartyMember4,
+            4 => ActionTargetType.PartyMember5,
+            5 => ActionTargetType.PartyMember6,
+            6 => ActionTargetType.PartyMember7,
+            7 => ActionTargetType.PartyMember8,
+            _ => ActionTargetType.Self,
+        };
+
+        public static float GetHpPercent(IBattleChara? chara)
+            => chara is { MaxHp: > 0 } ? (float)chara.CurrentHp * 100f / chara.MaxHp : 0f;
+
+        public static float GetMpPercent(IBattleChara? chara)
+            => chara is { MaxMp: > 0 } ? (float)chara.CurrentMp * 100f / chara.MaxMp : 0f;
+
+        public static float GetPartyMemberHpPercent(int index) => GetHpPercent(GetPartyMember(index));
+        public static float GetPartyMemberMpPercent(int index) => GetMpPercent(GetPartyMember(index));
+
+        public static ActionTargetType? FindPartyMemberWithStatus(uint statusId, bool includeSelf = true)
+            => includeSelf && StatusHelper.HasStatus(Core.Core.Me, statusId) ? ActionTargetType.Self : null;
+
+        public static IBattleChara? FindPartyMemberCharWithStatus(uint statusId, bool includeSelf = true)
+            => includeSelf && StatusHelper.HasStatus(Core.Core.Me, statusId) ? Core.Core.Me : null;
+
+        public static ActionTargetType GetLowestHpPartyMember() => ActionTargetType.Self;
     }
 
     public static class StatusHelper
     {
+        public static bool HasStatus(IBattleChara? chara, uint statusId)
+        {
+            if (chara == null) return false;
+            foreach (var st in chara.StatusList)
+                if (st.StatusId == statusId) return true;
+            return false;
+        }
+
         public static float GetStatusLeftTime(IBattleChara? chara, uint statusId)
         {
             if (chara == null) return 0f;
@@ -141,6 +198,22 @@ namespace PromeRotation.Helpers
                 if (st.StatusId == statusId) return st.Param;
             return 0;
         }
+
+        public static uint GetStatusSourceEntityId(IBattleChara? chara, uint statusId)
+        {
+            if (chara == null) return 0u;
+            foreach (var st in chara.StatusList)
+                if (st.StatusId == statusId) return st.SourceId;
+            return 0u;
+        }
+
+        public static bool HasStatusWithSource(IBattleChara? chara, uint statusId, uint sourceEntityId)
+        {
+            if (chara == null) return false;
+            foreach (var st in chara.StatusList)
+                if (st.StatusId == statusId && st.SourceId == sourceEntityId) return true;
+            return false;
+        }
     }
 
     public static class TargetHelper
@@ -148,11 +221,22 @@ namespace PromeRotation.Helpers
         public static uint EnemyIn5m() => (uint)(SimHostScope.Current?.World.CurrentTargetCount ?? 0);
         public static uint EnemyInRange(float range) => (uint)(SimHostScope.Current?.World.CurrentTargetCount ?? 0);
         public static uint EnemyInRangeTarget(IBattleChara? target, float range) => (uint)(SimHostScope.Current?.World.CurrentTargetCount ?? 0);
+        public static IBattleChara? GetMostCanTargetObjects(uint actionId, int count, float angle = 0f)
+            => (SimHostScope.Current?.World.CurrentTargetCount ?? 0) >= count ? Core.Core.Target : null;
+        public static int GetEnemyCountInsideCircle(IBattleChara? target, float radius)
+            => SimHostScope.Current?.World.CurrentTargetCount ?? 0;
+        public static int GetEnemyCountInsideRect(IBattleChara? me, IBattleChara? target, float length, float width)
+            => SimHostScope.Current?.World.CurrentTargetCount ?? 0;
         public static int GetEnemyCountInsideSector(IBattleChara? origin, IBattleChara? target, float range, float angle)
             => SimHostScope.Current?.World.CurrentTargetCount ?? 0;
         public static Positional GetTargetPositional() => Positional.Rear;
         public static Vector3 GetStancePoint(IBattleChara? target, Positional pos) => Vector3.Zero;
         public static bool HasPositionalRequirement(IBattleChara? target) => true;
+        public static bool TargetHasInvincibilityStatus(IBattleChara? target)
+            => target == null || !(SimHostScope.Current?.World.IsBossTargetable ?? true);
+        public static IBattleChara? FindNpcByBaseId(uint baseId) => null;
+        public static IBattleChara? FindTargetableNpc(uint dataId, string? name = null, bool nearest = true) => null;
+        public static List<IBattleChara> FindNpcsByBaseId(uint baseId) => [];
         public static bool IsAllBossUntargetable() => !(SimHostScope.Current?.World.IsBossTargetable ?? true);
     }
 
@@ -421,6 +505,47 @@ namespace PromeRotation.LogSystem
         public float Duration { get; set; }
         public ulong SourceId { get; set; }
         public ulong TargetId { get; set; }
+    }
+
+    public interface ILogSystemEventSource
+    {
+        IDisposable Subscribe(Action<LogSystemEvent> handler);
+        IDisposable Subscribe<TEvent>(Action<TEvent> handler) where TEvent : LogSystemEvent;
+    }
+
+    public sealed class LogSystemService : IDisposable
+    {
+        public ILogSystemEventSource Events { get; } = new SimLogSystemEventSource();
+        public void Dispose() { }
+    }
+
+    internal sealed class SimLogSystemEventSource : ILogSystemEventSource
+    {
+        private sealed class EmptyDisposable : IDisposable
+        {
+            public static readonly EmptyDisposable Instance = new();
+            public void Dispose() { }
+        }
+
+        public IDisposable Subscribe(Action<LogSystemEvent> handler) => EmptyDisposable.Instance;
+
+        public IDisposable Subscribe<TEvent>(Action<TEvent> handler) where TEvent : LogSystemEvent
+        {
+            if (handler == null) return EmptyDisposable.Instance;
+            if (typeof(TEvent) == typeof(LogSystemActionEffectEvent))
+                return Hosting.PromeEventBus.OnActionEffect(this, ev => handler((TEvent)(object)ev));
+            if (typeof(TEvent) == typeof(LogSystemCastStartEvent))
+                return Hosting.PromeEventBus.OnStartCast(this, ev => handler((TEvent)(object)ev));
+            if (typeof(TEvent) == typeof(LogSystemCancelCastEvent))
+                return Hosting.PromeEventBus.OnCancelCast(this, ev => handler((TEvent)(object)ev));
+            if (typeof(TEvent) == typeof(LogSystemInterruptCastEvent))
+                return Hosting.PromeEventBus.OnInterruptCast(this, ev => handler((TEvent)(object)ev));
+            if (typeof(TEvent) == typeof(LogSystemStatusAddEvent))
+                return Hosting.PromeEventBus.OnStatusAdd(this, ev => handler((TEvent)(object)ev));
+            if (typeof(TEvent) == typeof(LogSystemStatusRemoveEvent))
+                return Hosting.PromeEventBus.OnStatusRemove(this, ev => handler((TEvent)(object)ev));
+            return EmptyDisposable.Instance;
+        }
     }
 }
 

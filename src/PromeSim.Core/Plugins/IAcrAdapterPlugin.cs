@@ -91,4 +91,7 @@ public interface IAcrAdapterPlugin
 
     AcrSourceRepoInfo InspectSourceRepo()
         => new("unknown", Array.Empty<string>());
+
+    IReadOnlyDictionary<string, string>? GetDiagnosticSourceHints(string jobKey)
+        => null;
 }

@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/PromeSim.Adapters.PromeBinary/PromeSim.Adapters.PromeBinary.csproj" />
     <Project Path="src/PromeSim.Adapters.Sample/PromeSim.Adapters.Sample.csproj" />
     <Project Path="src/PromeSim.Cli/PromeSim.Cli.csproj" />
     <Project Path="src/PromeSim.Core/PromeSim.Core.csproj" />

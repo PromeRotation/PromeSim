@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using System.Text;
 using Dalamud.Bindings.ImGui;
 using PromeSim.Core.Engine;
 using PromeSim.HostShim;
@@ -123,8 +124,75 @@ namespace Dalamud.Game.ClientState.JobGauge.Enums
     }
 }
 
+namespace Dalamud.Game.Text.SeStringHandling
+{
+    public abstract class Payload { }
+
+    public sealed class SeString
+    {
+        public List<Payload> Payloads { get; }
+        public string TextValue { get; }
+
+        public SeString() : this(string.Empty) { }
+
+        public SeString(string text)
+        {
+            Payloads = new List<Payload>();
+            TextValue = text ?? string.Empty;
+        }
+
+        public SeString(List<Payload> payloads)
+        {
+            Payloads = payloads ?? new List<Payload>();
+            TextValue = string.Empty;
+        }
+
+        public SeString(params Payload[] payloads)
+        {
+            Payloads = payloads?.ToList() ?? new List<Payload>();
+            TextValue = string.Empty;
+        }
+
+        public static implicit operator SeString(string? text) => new(text ?? string.Empty);
+
+        public byte[] Encode() => Encoding.UTF8.GetBytes(TextValue);
+
+        public byte[] EncodeWithNullTerminator()
+        {
+            var bytes = Encoding.UTF8.GetBytes(TextValue);
+            var result = new byte[bytes.Length + 1];
+            Buffer.BlockCopy(bytes, 0, result, 0, bytes.Length);
+            return result;
+        }
+
+        public override string ToString() => TextValue;
+    }
+}
+
 namespace Dalamud.Game.ClientState.Objects.Enums
 {
+    public enum ObjectKind : byte
+    {
+        None = 0,
+        Pc = 1,
+        BattleNpc = 2,
+        EventNpc = 3,
+        Treasure = 4,
+        Aetheryte = 5,
+        GatheringPoint = 6,
+        EventObj = 7,
+        Mount = 8,
+        Companion = 9,
+        Retainer = 10,
+        AreaObject = 11,
+        HousingEventObject = 12,
+        Cutscene = 13,
+        ReactionEventObject = 14,
+        Ornament = 15,
+        CardStand = 16,
+        FollowMount = 17,
+    }
+
     [Flags]
     public enum StatusFlags : byte
     {
@@ -188,13 +256,18 @@ namespace Dalamud.Game.ClientState.Objects.Types
         bool IsDead { get; }
         bool IsTargetable { get; }
         Vector3 Position { get; }
+        float Rotation { get; }
         float HitboxRadius { get; }
+        Text.SeStringHandling.SeString Name { get; }
+        Enums.ObjectKind ObjectKind { get; }
+        ulong TargetObjectId { get; }
         IGameObject? TargetObject { get; }
     }
 
     public interface ICharacter : IGameObject
     {
         byte Level { get; }
+        uint NameId { get; }
         uint CurrentHp { get; }
         uint MaxHp { get; }
         uint CurrentMp { get; }
@@ -206,12 +279,20 @@ namespace Dalamud.Game.ClientState.Objects.Types
     public interface IBattleChara : ICharacter
     {
         bool IsCasting { get; }
+        bool IsCastInterruptible { get; }
+        byte CastActionType { get; }
         uint CastActionId { get; }
+        ulong CastTargetObjectId { get; }
+        float CurrentCastTime { get; }
+        float BaseCastTime { get; }
+        float TotalCastTime { get; }
         Statuses.StatusList StatusList { get; }
     }
 
     internal sealed class SimActorChara : SubKinds.IPlayerCharacter
     {
+        private static readonly Text.SeStringHandling.SeString PlayerSeName = new("Player");
+        private static readonly Text.SeStringHandling.SeString TargetSeName = new("Boss");
         private readonly bool _isPlayer;
 
         public SimActorChara(bool isPlayer) => _isPlayer = isPlayer;
@@ -222,6 +303,7 @@ namespace Dalamud.Game.ClientState.Objects.Types
         public ulong GameObjectId => _isPlayer ? 1ul : 2ul;
         public uint BaseId => _isPlayer ? 0u : 1000u;
         public byte Level => (byte)W.Stats.Level;
+        public uint NameId => _isPlayer ? 0u : 1000u;
         public uint CurrentHp => 100_000;
         public uint MaxHp => 100_000;
         public uint CurrentMp => (uint)W.Mp;
@@ -229,9 +311,19 @@ namespace Dalamud.Game.ClientState.Objects.Types
         public bool IsDead => false;
         public bool IsTargetable => _isPlayer || W.IsBossTargetable;
         public bool IsCasting => _isPlayer && W.IsCasting;
+        public bool IsCastInterruptible => false;
+        public byte CastActionType => (byte)(IsCasting ? 1 : 0);
         public uint CastActionId => _isPlayer && W.IsCasting ? W.CastingActionId : 0u;
+        public ulong CastTargetObjectId => IsCasting ? 2ul : 0ul;
+        public float TotalCastTime => _isPlayer && W.IsCasting ? System.Math.Max(0, W.CastEndMs - W.CastStartMs) / 1000f : 0f;
+        public float BaseCastTime => TotalCastTime;
+        public float CurrentCastTime => _isPlayer && W.IsCasting ? System.Math.Max(0, W.NowMs - W.CastStartMs) / 1000f : 0f;
         public Vector3 Position => _isPlayer ? Vector3.Zero : new Vector3(W.Encounter.TargetDistanceMeters, 0f, 0f);
+        public float Rotation => 0f;
         public float HitboxRadius => _isPlayer ? 0.5f : 2.0f;
+        public Text.SeStringHandling.SeString Name => _isPlayer ? PlayerSeName : TargetSeName;
+        public Enums.ObjectKind ObjectKind => _isPlayer ? Enums.ObjectKind.Pc : Enums.ObjectKind.BattleNpc;
+        public ulong TargetObjectId => _isPlayer ? 2ul : 1ul;
         public IGameObject? TargetObject => _isPlayer ? PromeRotation.Core.Core.Target : PromeRotation.Core.Core.Me;
 
         public Enums.StatusFlags StatusFlags
@@ -316,13 +408,19 @@ namespace Dalamud.Plugin.Services
 {
     public interface IChatGui
     {
+        void Print(string message, string? messageTag = null, ushort? tagColor = null);
+        void Print(Game.Text.SeStringHandling.SeString message);
         void PrintError(string message, string? messageTag = null, ushort? tagColor = null);
     }
 
     public interface IClientState
     {
         uint TerritoryType { get; }
+        uint MapId { get; }
+        bool IsLoggedIn { get; }
         bool IsPvP { get; }
+        event Action<uint>? TerritoryChanged;
+        event Action<uint>? MapIdChanged;
     }
 
     public interface ICondition
@@ -337,7 +435,30 @@ namespace Dalamud.Plugin.Services
 
     public interface IPluginLog
     {
+        void Fatal(string messageTemplate, params object[] values);
+        void Fatal(Exception? exception, string messageTemplate, params object[] values);
+        void Error(string messageTemplate, params object[] values);
+        void Error(Exception? exception, string messageTemplate, params object[] values);
+        void Warning(string messageTemplate, params object[] values);
+        void Warning(Exception? exception, string messageTemplate, params object[] values);
+        void Information(string messageTemplate, params object[] values);
+        void Information(Exception? exception, string messageTemplate, params object[] values);
         void Info(string messageTemplate, params object[] values);
+        void Info(Exception? exception, string messageTemplate, params object[] values);
+        void Debug(string messageTemplate, params object[] values);
+        void Debug(Exception? exception, string messageTemplate, params object[] values);
+        void Verbose(string messageTemplate, params object[] values);
+        void Verbose(Exception? exception, string messageTemplate, params object[] values);
+    }
+
+    public interface IObjectTable : IEnumerable<Game.ClientState.Objects.Types.IGameObject>
+    {
+        nint Address { get; }
+        int Length { get; }
+        Game.ClientState.Objects.SubKinds.IPlayerCharacter? LocalPlayer { get; }
+        Game.ClientState.Objects.Types.IGameObject? this[int index] { get; }
+        Game.ClientState.Objects.Types.IGameObject? SearchById(ulong gameObjectId);
+        Game.ClientState.Objects.Types.IGameObject? SearchByEntityId(uint entityId);
     }
 }
 
@@ -345,10 +466,49 @@ namespace ECommons.ExcelServices
 {
     public enum Job : uint
     {
+        ADV = 0,
+        GLA = 1,
+        PGL = 2,
+        MRD = 3,
+        LNC = 4,
+        ARC = 5,
+        CNJ = 6,
+        THM = 7,
+        CRP = 8,
+        BSM = 9,
+        ARM = 10,
+        GSM = 11,
+        LTW = 12,
+        WVR = 13,
+        ALC = 14,
+        CUL = 15,
+        MIN = 16,
+        BTN = 17,
+        FSH = 18,
         PLD = 19,
+        MNK = 20,
         WAR = 21,
+        DRG = 22,
+        BRD = 23,
+        WHM = 24,
+        BLM = 25,
+        ACN = 26,
+        SMN = 27,
+        SCH = 28,
+        ROG = 29,
+        NIN = 30,
+        MCH = 31,
         DRK = 32,
+        AST = 33,
+        SAM = 34,
+        RDM = 35,
+        BLU = 36,
         GNB = 37,
+        DNC = 38,
+        RPR = 39,
+        SGE = 40,
+        VPR = 41,
+        PCT = 42,
     }
 
     public static class ExcelActionHelper
@@ -356,12 +516,60 @@ namespace ECommons.ExcelServices
         public static string GetActionName(Lumina.Excel.Sheets.Action? action, bool includeId = false)
         {
             if (action == null) return string.Empty;
-            var id = action.Value.RowId;
+            return GetActionName(action.Value.RowId, includeId);
+        }
+
+        public static string GetActionName(uint id, bool includeId = false)
+        {
             var name = SimHostScope.Current?.World.Rules.GetAction(id)?.Name
                 ?? SimHostScope.Current?.World.Snapshot?.Actions.GetValueOrDefault(id)?.Name
                 ?? $"Action#{id}";
             return includeId ? $"{name} ({id})" : name;
         }
+
+        public static float GetActionCooldown(uint id)
+            => PromeRotation.Helpers.ActionHelper.GetActionRecastTime(id);
+    }
+
+    public static class ExcelJobHelper
+    {
+        private static readonly Dictionary<uint, string> JobNamesById = new()
+        {
+            [0] = "ADV", [1] = "GLA", [2] = "PGL", [3] = "MRD", [4] = "LNC", [5] = "ARC",
+            [6] = "CNJ", [7] = "THM", [8] = "CRP", [9] = "BSM", [10] = "ARM", [11] = "GSM",
+            [12] = "LTW", [13] = "WVR", [14] = "ALC", [15] = "CUL", [16] = "MIN", [17] = "BTN",
+            [18] = "FSH", [19] = "PLD", [20] = "MNK", [21] = "WAR", [22] = "DRG", [23] = "BRD",
+            [24] = "WHM", [25] = "BLM", [26] = "ACN", [27] = "SMN", [28] = "SCH", [29] = "ROG",
+            [30] = "NIN", [31] = "MCH", [32] = "DRK", [33] = "AST", [34] = "SAM", [35] = "RDM",
+            [36] = "BLU", [37] = "GNB", [38] = "DNC", [39] = "RPR", [40] = "SGE", [41] = "VPR",
+            [42] = "PCT",
+        };
+
+        public static string GetJobNameById(uint id)
+            => JobNamesById.TryGetValue(id, out var abbr) ? abbr : id.ToString();
+
+        public static Lumina.Excel.Sheets.ClassJob? GetJobById(uint id)
+            => JobNamesById.ContainsKey(id) ? new Lumina.Excel.Sheets.ClassJob { RowId = id } : null;
+
+        public static bool TryGetJobById(uint id, out Lumina.Excel.Sheets.ClassJob job)
+        {
+            if (JobNamesById.ContainsKey(id))
+            {
+                job = new Lumina.Excel.Sheets.ClassJob { RowId = id };
+                return true;
+            }
+            job = default;
+            return false;
+        }
+
+        public static bool IsTank(Job job) => job is Job.GLA or Job.MRD or Job.PLD or Job.WAR or Job.DRK or Job.GNB;
+        public static bool IsHealer(Job job) => job is Job.CNJ or Job.WHM or Job.SCH or Job.AST or Job.SGE;
+        public static bool IsMeleeDps(Job job) => job is Job.PGL or Job.LNC or Job.ROG or Job.MNK or Job.DRG or Job.NIN or Job.SAM or Job.RPR or Job.VPR;
+        public static bool IsPhysicalRangedDps(Job job) => job is Job.ARC or Job.BRD or Job.MCH or Job.DNC;
+        public static bool IsMagicalRangedDps(Job job) => job is Job.THM or Job.ACN or Job.BLM or Job.SMN or Job.RDM or Job.BLU or Job.PCT;
+        public static bool IsRangedDps(Job job) => IsPhysicalRangedDps(job) || IsMagicalRangedDps(job);
+        public static bool IsDps(Job job) => IsMeleeDps(job) || IsRangedDps(job);
+        public static bool IsCombat(Job job) => IsTank(job) || IsHealer(job) || IsDps(job);
     }
 }
 
@@ -372,6 +580,16 @@ namespace ECommons.Logging
         public static void Information(string message) { }
         public static void Warning(string message) { }
         public static void Error(string message) { }
+        public static void Fatal(string message) { }
+        public static void Debug(string message) { }
+        public static void Verbose(string message) { }
+        public static void LogInformation(string message) { }
+        public static void LogWarning(string message) { }
+        public static void LogError(string message) { }
+        public static void LogFatal(string message) { }
+        public static void LogDebug(string message) { }
+        public static void LogVerbose(string message) { }
+        public static void Log(string message) { }
     }
 }
 
@@ -395,6 +613,19 @@ namespace Lumina.Excel
         public ExcelSheet(Func<uint, T?> getter) => _getter = getter;
 
         public T? GetRowOrDefault(uint rowId) => _getter(rowId);
+        public T GetRow(uint rowId) => _getter(rowId) ?? default;
+        public bool TryGetRow(uint rowId, out T row)
+        {
+            var found = _getter(rowId);
+            if (found.HasValue)
+            {
+                row = found.Value;
+                return true;
+            }
+            row = default;
+            return false;
+        }
+        public bool HasRow(uint rowId) => _getter(rowId).HasValue;
 
         public IEnumerator<T> GetEnumerator() { yield break; }
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
@@ -454,12 +685,13 @@ namespace ECommons.DalamudServices
     public static class Svc
     {
         public static SimPlayerState PlayerState { get; } = new();
-        public static Dalamud.Plugin.Services.ICondition Condition { get; } = new SimCondition();
-        public static Dalamud.Plugin.Services.IClientState ClientState { get; } = new SimClientState();
-        public static Dalamud.Plugin.Services.IDataManager Data { get; } = new SimDataManager();
-        public static Dalamud.Plugin.Services.IChatGui Chat { get; } = new SimChatGui();
-        public static Dalamud.Plugin.Services.IPluginLog Log { get; } = new SimPluginLog();
-        public static Dalamud.Plugin.IDalamudPluginInterface PluginInterface { get; } = new Dalamud.Plugin.SimPluginInterface();
+        public static Dalamud.Plugin.Services.ICondition Condition { get; set; } = new SimCondition();
+        public static Dalamud.Plugin.Services.IClientState ClientState { get; set; } = new SimClientState();
+        public static Dalamud.Plugin.Services.IDataManager Data { get; set; } = new SimDataManager();
+        public static Dalamud.Plugin.Services.IChatGui Chat { get; set; } = new SimChatGui();
+        public static Dalamud.Plugin.Services.IPluginLog Log { get; set; } = new SimPluginLog();
+        public static Dalamud.Plugin.IDalamudPluginInterface PluginInterface { get; set; } = new Dalamud.Plugin.SimPluginInterface();
+        public static Dalamud.Plugin.Services.IObjectTable Objects { get; set; } = new SimObjectTable();
     }
 
     public sealed class SimPlayerState
@@ -481,17 +713,73 @@ namespace ECommons.DalamudServices
     public sealed class SimClientState : Dalamud.Plugin.Services.IClientState
     {
         public uint TerritoryType => 1000;
+        public uint MapId => 0;
+        public bool IsLoggedIn => true;
         public bool IsPvP => false;
+        public event Action<uint>? TerritoryChanged { add { } remove { } }
+        public event Action<uint>? MapIdChanged { add { } remove { } }
     }
 
     public sealed class SimChatGui : Dalamud.Plugin.Services.IChatGui
     {
+        public void Print(string message, string? messageTag = null, ushort? tagColor = null) { }
+        public void Print(Dalamud.Game.Text.SeStringHandling.SeString message) { }
         public void PrintError(string message, string? messageTag = null, ushort? tagColor = null) { }
     }
 
     public sealed class SimPluginLog : Dalamud.Plugin.Services.IPluginLog
     {
+        public void Fatal(string messageTemplate, params object[] values) { }
+        public void Fatal(Exception? exception, string messageTemplate, params object[] values) { }
+        public void Error(string messageTemplate, params object[] values) { }
+        public void Error(Exception? exception, string messageTemplate, params object[] values) { }
+        public void Warning(string messageTemplate, params object[] values) { }
+        public void Warning(Exception? exception, string messageTemplate, params object[] values) { }
+        public void Information(string messageTemplate, params object[] values) { }
+        public void Information(Exception? exception, string messageTemplate, params object[] values) { }
         public void Info(string messageTemplate, params object[] values) { }
+        public void Info(Exception? exception, string messageTemplate, params object[] values) { }
+        public void Debug(string messageTemplate, params object[] values) { }
+        public void Debug(Exception? exception, string messageTemplate, params object[] values) { }
+        public void Verbose(string messageTemplate, params object[] values) { }
+        public void Verbose(Exception? exception, string messageTemplate, params object[] values) { }
+    }
+
+    public sealed class SimObjectTable : Dalamud.Plugin.Services.IObjectTable
+    {
+        public nint Address => nint.Zero;
+        public int Length => PromeRotation.Core.Core.Target != null ? 2 : (PromeRotation.Core.Core.Me != null ? 1 : 0);
+        public Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter? LocalPlayer
+            => PromeRotation.Core.Core.Me as Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter;
+
+        public Dalamud.Game.ClientState.Objects.Types.IGameObject? this[int index] => index switch
+        {
+            0 => PromeRotation.Core.Core.Me,
+            1 => PromeRotation.Core.Core.Target,
+            _ => null,
+        };
+
+        public Dalamud.Game.ClientState.Objects.Types.IGameObject? SearchById(ulong gameObjectId) => gameObjectId switch
+        {
+            1ul => PromeRotation.Core.Core.Me,
+            2ul => PromeRotation.Core.Core.Target,
+            _ => null,
+        };
+
+        public Dalamud.Game.ClientState.Objects.Types.IGameObject? SearchByEntityId(uint entityId) => entityId switch
+        {
+            1u => PromeRotation.Core.Core.Me,
+            2u => PromeRotation.Core.Core.Target,
+            _ => null,
+        };
+
+        public IEnumerator<Dalamud.Game.ClientState.Objects.Types.IGameObject> GetEnumerator()
+        {
+            if (PromeRotation.Core.Core.Me is { } me) yield return me;
+            if (PromeRotation.Core.Core.Target is { } target) yield return target;
+        }
+
+        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
 
     public sealed class SimDataManager : Dalamud.Plugin.Services.IDataManager
@@ -567,12 +855,24 @@ namespace FFXIVClientStructs.FFXIV.Client.Game
         public float Total;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    public struct ComboDetail
+    {
+        public float Timer;
+        public uint Action;
+    }
+
     public unsafe struct ActionManager
     {
         public struct CastTimeProc { }
 
-        private static readonly nint DummyPtr = Marshal.AllocHGlobal(16);
+        public ComboDetail Combo;
+        public uint QueuedComboRouteId;
+
         private const int MaxRecastGroups = 128;
+
+        [ThreadStatic]
+        private static nint _threadActionManagerPtr;
 
         [ThreadStatic]
         private static nint _threadRecastBuffer;
@@ -584,7 +884,26 @@ namespace FFXIVClientStructs.FFXIV.Client.Game
             return (RecastDetail*)_threadRecastBuffer;
         }
 
-        public static ActionManager* Instance() => (ActionManager*)DummyPtr;
+        public static ActionManager* Instance()
+        {
+            if (_threadActionManagerPtr == 0)
+                _threadActionManagerPtr = (nint)NativeMemory.AllocZeroed(1, (nuint)sizeof(ActionManager));
+
+            var ptr = (ActionManager*)_threadActionManagerPtr;
+            var ctx = SimHostScope.Current;
+            if (ctx != null && ctx.World.LastComboActionId != 0 && ctx.World.NowMs < ctx.World.ComboExpiresAtMs)
+            {
+                ptr->Combo.Action = ctx.World.LastComboActionId;
+                ptr->Combo.Timer = (ctx.World.ComboExpiresAtMs - ctx.World.NowMs) / 1000f;
+            }
+            else
+            {
+                ptr->Combo.Action = 0;
+                ptr->Combo.Timer = 0f;
+            }
+
+            return ptr;
+        }
 
         public uint GetActionStatus(
             ActionType actionType,

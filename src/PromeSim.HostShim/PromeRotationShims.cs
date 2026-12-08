@@ -67,8 +67,28 @@ namespace PromeRotation.Data
     {
         public static PromeSettings Instance { get; } = new();
 
+        private readonly Dictionary<string, bool> _fallbackQuickToggles = new(StringComparer.Ordinal);
+
         public HackSettings Hacks { get; } = new();
-        public AcrState EnableAcr => AcrState.On;
+        public AcrState EnableAcr { get; set; } = AcrState.On;
+        public bool AutoPull { get; set; }
+
+        public Dictionary<string, bool> QuickToggles
+        {
+            get => SimHostScope.Current?.World.QtStates ?? _fallbackQuickToggles;
+            set
+            {
+                var ctx = SimHostScope.Current;
+                if (ctx == null) return;
+                ctx.World.QtStates.Clear();
+                if (value != null)
+                {
+                    foreach (var kv in value)
+                        ctx.World.QtStates[kv.Key] = kv.Value;
+                }
+            }
+        }
+
         public HashSet<string> HiddenQts { get; } = new(StringComparer.OrdinalIgnoreCase);
 
         public bool OpenerHasBeenExecuted
@@ -100,6 +120,35 @@ namespace PromeRotation.Data
             if (ctx != null)
                 ctx.World.QtStates.TryAdd(key, defaultValue);
         }
+
+        public void ClearQts()
+        {
+            QuickToggles.Clear();
+            HiddenQts.Clear();
+        }
+
+        public static bool HasAttackableTarget()
+            => Core.Core.Target is { IsTargetable: true, IsDead: false };
+
+        public bool ShouldExecuteAcr() => EnableAcr == AcrState.On;
+    }
+
+    public static class PromeBattleData
+    {
+        private static readonly IReadOnlySet<uint> EmptyUintSet = new HashSet<uint>();
+        private static readonly IReadOnlyDictionary<uint, IReadOnlySet<uint>> EmptyForcedDict = new Dictionary<uint, IReadOnlySet<uint>>();
+
+        public static IReadOnlySet<uint> AoeActions => EmptyUintSet;
+        public static IReadOnlySet<uint> TankDeathActions => EmptyUintSet;
+        public static IReadOnlySet<uint> InvincibilityStatuses => EmptyUintSet;
+        public static IReadOnlySet<uint> ImmobilizingStatuses => EmptyUintSet;
+        public static IReadOnlySet<uint> ActionProhibitedStatuses => EmptyUintSet;
+        public static IReadOnlySet<uint> StopCastingStatus => EmptyUintSet;
+        public static IReadOnlySet<uint> StopMoveStatus => EmptyUintSet;
+        public static IReadOnlySet<uint> MagicReflectStatuses => EmptyUintSet;
+        public static IReadOnlySet<uint> PhysicalReflectStatuses => EmptyUintSet;
+        public static IReadOnlyDictionary<uint, IReadOnlySet<uint>> ForcedTargetStatuses => EmptyForcedDict;
+        public static IReadOnlySet<uint> ForcedTargetStatusValues => EmptyUintSet;
     }
 
     public sealed class HackSettings
@@ -161,16 +210,28 @@ namespace PromeRotation.Core
     public static class GameData
     {
         public static bool IsInCombat() => SimHostScope.Current?.World.InCombat ?? false;
+        public static bool IsTargetInCombat() => IsInCombat();
+        public static bool IsInBossRoom() => true;
+        public static bool IsBoundByDuty => true;
+        public static uint TerritoryId => 1000u;
         public static float GetCountdown() => SimHostScope.Current is { World.NowMs: < 0 } ctx ? -ctx.World.NowMs / 1000f : 0f;
+        public static bool TryGetCountdown(out float countdown)
+        {
+            countdown = GetCountdown();
+            return countdown > 0f;
+        }
         public static bool IsPlayerOccupied() => false;
         public static bool IsInPvPArea() => false;
         public static uint GetBestPotionId() => SimHostScope.Current?.World.BestPotionItemId ?? 0;
         public static float GetCurrentAttackRange(float range) => range;
         public static float GetCurrentMeleeRange() => 3.0f;
         public static uint Weather => 0u;
-        public static bool WillMove => false;
+        public static bool WillMove { get; set; }
+        public static bool TpMove { get; set; }
         public static bool IsIn120() => SimHostScope.Current?.World.IsInRaidBuffWindow() ?? false;
         public static bool IsInPure120() => SimHostScope.Current?.World.IsInRaidBuffWindow() ?? false;
+        public static bool SetTarget(IBattleChara? target) => true;
+        public static bool HasEnemyCastingActionInRange(IReadOnlySet<uint> actionIds, float range = 30f, int minRemainMs = 0) => false;
     }
 }
 
@@ -209,6 +270,40 @@ namespace PromeRotation.Helpers
             var ctx = SimHostScope.Current;
             return ctx != null && ctx.JobModule.IsActionUnlocked(ctx.World, actionId);
         }
+
+        public static bool IsActionLevelEnough(uint actionId) => IsActionAvailableByLevelAndQuest(actionId);
+        public static bool IsActionQuestUnlocked(uint actionId) => IsActionAvailableByLevelAndQuest(actionId);
+        public static bool IsUnlocked(uint actionId) => IsActionAvailableByLevelAndQuest(actionId);
+
+        public static bool CanCast(uint actionId, IBattleChara? target)
+        {
+            var ctx = SimHostScope.Current;
+            return ctx != null && target is { IsTargetable: true, IsDead: false } && ctx.JobModule.CanExecute(ctx.World, actionId, out _);
+        }
+
+        public static bool TryGetActionCooldown(uint actionId, out float cooldown)
+        {
+            cooldown = GetActionCooldown(actionId);
+            return SimHostScope.Current != null;
+        }
+
+        public static bool IsActionRecharging(float cooldown, float availableCharges, int maxCharges)
+        {
+            if (!float.IsFinite(cooldown) || cooldown <= 0.05f)
+                return false;
+            maxCharges = System.Math.Max(1, maxCharges);
+            return maxCharges == 1 || availableCharges < maxCharges - 0.01f;
+        }
+
+        public static void UseActionLocation(uint actionId, ulong targetId, Vector3 position)
+        {
+            var ctx = SimHostScope.Current;
+            if (ctx != null)
+                ctx.World.LastUsedAtMs[actionId] = ctx.World.NowMs;
+        }
+
+        public static Vector3 GetCursorPosition() => Vector3.Zero;
+        public static void SetAnimetionLock() { }
 
         public static float GetActionCooldown(uint actionId)
         {
@@ -283,6 +378,20 @@ namespace PromeRotation.Helpers
             return ctx != null && ctx.World.RecentlyUsed(actionId, milliseconds);
         }
 
+        public static float GetCastTimeTotal()
+        {
+            var ctx = SimHostScope.Current;
+            if (ctx == null || !ctx.World.IsCasting) return 0f;
+            return System.Math.Max(0, ctx.World.CastEndMs - ctx.World.CastStartMs) / 1000f;
+        }
+
+        public static float GetCastTimeElapsed()
+        {
+            var ctx = SimHostScope.Current;
+            if (ctx == null || !ctx.World.IsCasting) return 0f;
+            return System.Math.Max(0, ctx.World.NowMs - ctx.World.CastStartMs) / 1000f;
+        }
+
         public static float GetCastTimeRemain()
         {
             var ctx = SimHostScope.Current;
@@ -296,6 +405,8 @@ namespace PromeRotation.Helpers
             if (ctx == null) return 0f;
             return System.Math.Max(0, ctx.World.PotionReadyAtMs - ctx.World.NowMs) / 1000f;
         }
+
+        public static bool IsItemOnCooldown(uint itemId) => GetItemCooldown(itemId) > 0f;
 
         public static float GetActionRecastTime(uint actionId)
         {
@@ -337,6 +448,25 @@ namespace PromeRotation.Helpers
                 return true;
             }
             actionType = Data.ActionType.Gcd;
+            return false;
+        }
+
+        public static bool TryResolveActionTargetType(uint actionId, out Data.ActionTargetType targetType)
+        {
+            targetType = Data.ActionTargetType.Target;
+            return true;
+        }
+
+        public static bool TryGetActionRange(uint actionId, out float range)
+        {
+            var ctx = SimHostScope.Current;
+            var rule = ctx?.World.Rules.GetAction(ctx.JobModule.ResolveAdjustedActionId(ctx.World, actionId));
+            if (rule != null)
+            {
+                range = rule.Range;
+                return true;
+            }
+            range = 3f;
             return false;
         }
     }
@@ -422,6 +552,7 @@ namespace PromeRotation.Extensions
         public static float GetActionCharges(this uint actionId) => Helpers.ActionHelper.GetActionCharges(actionId);
         public static float GetActionRecastTimeElapsed(this uint actionId) => Helpers.ActionHelper.GetActionRecastTimeElapsed(actionId);
         public static bool IsActionAvailableByLevelAndQuest(this uint actionId) => Helpers.ActionHelper.IsActionAvailableByLevelAndQuest(actionId);
+        public static bool IsUnlocked(this uint actionId) => Helpers.ActionHelper.IsUnlocked(actionId);
         public static bool IsActionHighlighted(this uint actionId) => Helpers.ActionHelper.IsActionHighlighted(actionId);
     }
 }

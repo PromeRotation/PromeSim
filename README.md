@@ -14,8 +14,7 @@
 - `src/PromeSim.Jobs` — 覆盖全部 21 个 FFXIV 7.x 战斗职业的可扩展规则模块注册中心（`IJobModule` + `JobRegistry`，含 `WAR/PLD/DRK/GNB`、`MNK/DRG/NIN/SAM/RPR/VPR`、`BRD/MCH/DNC`、`BLM/SMN/RDM/PCT`、`WHM/SCH/AST/SGE`）。
 - `src/PromeSim.HostShim` — 基于 `AsyncLocal<SimHostContext>` 的纯托管 PromeRotation / Dalamud / FFXIVClientStructs 伪宿主（含全 21 职业 `JobGaugeHelper`），供外部 ACR 插件共享引用并支持多核并行隔离。
 - `src/PromeSim.Adapters.Sample` — 公开内置参考 ACR 插件（支持全部 21 个战斗职业），既保证仓库开箱即用，也可作为编写外部私有 ACR 插件的模板。
-- `src/PromeSim.Adapters.PromeBinary` — 通用无源码二进制 PR-ACR 加载器（基于 `Mono.Cecil` 内存重绑定），可将第三方 `PromeRotation` 编译产物 `.dll` 直接放入 `plugins/pr-binary/` 或通过 `--pr-dll` 加载模拟。
-- `src/PromeSim.Cli` — 命令行入口（全部核心命令支持 `--json`、`--adapter <id>`、`--plugin <dll|dir>` 与 `--pr-dll <prAcr.dll>`）。
+- `src/PromeSim.Cli` — 命令行入口（全部核心命令支持 `--json`、`--adapter <id>` 与 `--plugin <dll|dir>`）。
 - `src/PromeSim.Mcp` — 标准 stdio MCP Server，供 AI 助手直接调用多场景套件、扣分诊断、理论寻优与人机共享实验账本。
 - `src/PromeSim.Web` — 本地 Web 交互式时间轴、手工排轴器、A/B 双轴对比、并行矩阵扫描与 Beam Search 界面（纯 `.NET 10` Minimal API，零 npm 依赖）。
 - `tests/PromeSim.Tests` — 公开核心引擎、职业状态机、插件加载器与并行一致性确定性测试。
@@ -54,10 +53,6 @@ dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- diagnose --job WAR 
 dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- sweep --job WAR --encounter raid --duration 390
 dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- optimize --job WAR --encounter raid --duration 180 --sks 420 --beam 48
 
-# 无源码直接加载第三方 PR 框架二进制 DLL 模拟任意职业（原 DLL 零修改、零文件锁）
-dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- plugins --pr-dll "path\to\ThirdParty.ACR.dll"
-dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- run --pr-dll "path\to\ThirdParty.ACR.dll" --adapter prbin-thirdparty-acr --job RDM --encounter raid --duration 600
-
 # 从本地客户端离线提取技能/状态快照并做跨版本 Diff
 dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- extract "<YourFFXIVPath>\sqpack"
 dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- diff data\snapshots\old.json data\snapshots\latest.json
@@ -65,7 +60,7 @@ dotnet run --project src\PromeSim.Cli\PromeSim.Cli.csproj -- diff data\snapshots
 
 ## 适用边界与说明
 
-- **支持生态**：`PromeSim.HostShim` 内置 `PromeRotation` / `Dalamud` / `FFXIVClientStructs` / `Lumina` 替身与全 21 职业 `JobGaugeHelper`，PR 框架 ACR 可通过源码插件或二进制 `.dll` 直接运行；非 PR 框架可通过实现 `IAcrAdapterPlugin` 自行桥接。
+- **支持生态**：`PromeSim.HostShim` 内置 `PromeRotation` / `Dalamud` / `FFXIVClientStructs` / `Lumina` 战斗决策面替身与全 21 职业 `JobGaugeHelper`。本项目面向拥有自身 ACR 源码的开发者，通过独立私有项目实现 `IAcrAdapterPlugin` 并只读链接战斗决策源码接入离线仿真与优化（非 PR 框架可通过实现 `IAcrAdapterPlugin` 自行桥接），不支持直接加载闭源或混淆的整包编译产物 DLL。
 - **数学与模型定位**：核心采用确定性单人离散事件期望威力模型（支持暴直期望与必暴直溢流、3s DoT 快照、2m 团辅与上天停手）。对于强暴击随机/吃队友输出的职业（如武僧斗气、舞者团队伶俐、诗人诗心），离线数值最适合同条件 A/B 寻优与手法诊断，建议结合 FFLogs 回放校验（`replay`）交叉核对。
 
 ## 许可协议

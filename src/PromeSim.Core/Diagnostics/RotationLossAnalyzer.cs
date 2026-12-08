@@ -20,6 +20,13 @@ public static class RotationLossAnalyzer
         SimReport report,
         EncounterProfile encounter,
         JobRulePack rules)
+        => Analyze(report, encounter, rules, sourceHints: null);
+
+    public static IReadOnlyList<RotationDiagnostic> Analyze(
+        SimReport report,
+        EncounterProfile encounter,
+        JobRulePack rules,
+        IReadOnlyDictionary<string, string>? sourceHints)
     {
         var list = new List<RotationDiagnostic>();
         var tl = report.Timeline;
@@ -44,18 +51,12 @@ public static class RotationLossAnalyzer
         }
         if (uncomboedTimes.Count > 0)
         {
-            var hint = rules.JobId switch
-            {
-                19 => "PLDLevelOpeners.cs / PLDBaseComboGcd.cs",
-                32 => "DRKLevelOpeners.cs / DRKBaseComboGcd.cs",
-                _ => "WARLevelOpeners.cs / WARBaseComboGcd.cs",
-            };
             list.Add(new RotationDiagnostic(
                 "UNCOMBOED_GCD",
                 "High",
                 System.Math.Round(uncomboedLoss, 1),
                 $"发现 {uncomboedTimes.Count} 次未连击裸打（{string.Join("/", uncomboedNames)}），损失裸威约 {uncomboedLoss:F0}",
-                hint,
+                ResolveHint("UNCOMBOED_GCD", "起手轴 / 基础连击 GCD 判定", sourceHints),
                 uncomboedTimes.Take(8).ToList()));
         }
 
@@ -101,7 +102,7 @@ public static class RotationLossAnalyzer
                     "High",
                     System.Math.Round(incompleteLoss, 1),
                     $"共 {incompleteTimes.Count} 次安魂/绝对统治窗口未打满宝剑连（悔罪/信念/真理/英勇/荣耀之剑），预估损失裸威 {incompleteLoss:F0}",
-                    "PLDLevelOpeners.cs / PLDConfiteorGcd.cs / PLDBladeOfHonorOffGcd.cs",
+                    ResolveHint("PLD_BLADE_COMBO_INCOMPLETE", "起手轴 / 安魂宝剑连 GCD 与荣耀之剑 oGCD", sourceHints),
                     incompleteTimes.Take(8).ToList()));
             }
         }
@@ -127,7 +128,7 @@ public static class RotationLossAnalyzer
                     "High",
                     System.Math.Round(darksideLoss, 1),
                     $"开场 10s 后有 {darksideDropped.Count} 次攻击未覆盖「暗黑 (+10%)」，预估损失裸威 {darksideLoss:F0}",
-                    "DRKHelper.cs (ShouldSpendMp) / DRKDarknessSpendOffGcd.cs",
+                    ResolveHint("DARKSIDE_DROPPED", "暗黑维持 / 蓝量倾泻 oGCD 判定", sourceHints),
                     darksideDropped.Take(8).ToList()));
             }
 
@@ -162,7 +163,7 @@ public static class RotationLossAnalyzer
                         "High",
                         System.Math.Round(delLoss, 1),
                         $"共 {delIncomplete.Count} 次血乱窗口未打满 3 段红血乱连击（血红乱/报应/戮山），预估损失裸威 {delLoss:F0}",
-                        "DRKLevelOpeners.cs / DRKBloodspillerGcd.cs",
+                        ResolveHint("DRK_DELIRIUM_INCOMPLETE", "起手轴 / 血乱连击 GCD 判定", sourceHints),
                         delIncomplete.Take(8).ToList()));
                 }
             }
@@ -230,7 +231,7 @@ public static class RotationLossAnalyzer
                     "High",
                     System.Math.Round(incompleteLoss, 1),
                     $"共 {incompleteTimes.Count} 次原初的解放窗口未打满 3 层或漏后续终结技（怒震/蛮荒/尽毁），预估损失裸威 {incompleteLoss:F0}",
-                    "WARLevelOpeners.cs / WARFellCleaveGcd.cs / WARPrimalWrathOffGcd.cs",
+                    ResolveHint("INNER_RELEASE_INCOMPLETE", "起手轴 / 解放爆发 GCD 与后续终结技判定", sourceHints),
                     incompleteTimes.Take(8).ToList()));
             }
         }
@@ -256,7 +257,7 @@ public static class RotationLossAnalyzer
                     "High",
                     System.Math.Round(droppedLoss, 1),
                     $"开场 10s 后有 {droppedTimes.Count} 次攻击未覆盖「战场风暴 (+10%)」，预估损失裸威 {droppedLoss:F0}",
-                    "WARHelper.cs (ShouldUseStormsPath / SurgingRefreshLeft)",
+                    ResolveHint("SURGING_TEMPEST_DROPPED", "常驻增伤续补判定", sourceHints),
                     droppedTimes.Take(8).ToList()));
             }
         }
@@ -299,18 +300,12 @@ public static class RotationLossAnalyzer
             }
             if (nearMissTimes.Count > 0)
             {
-                var raidHint = rules.JobId switch
-                {
-                    19 => "PLDFightOrFlightOffGcd.cs / PLDRequiescatOffGcd.cs / PLDLevelOpeners.cs",
-                    32 => "DRKLivingShadowOffGcd.cs / DRKBloodWeaponOffGcd.cs / DRKLevelOpeners.cs",
-                    _ => "WARInnerReleaseOffGcd.cs / WARInfuriateOffGcd.cs / WARPrimalRendGcd.cs",
-                };
                 list.Add(new RotationDiagnostic(
                     "RAID_BUFF_NEAR_MISS",
                     "Medium",
                     System.Math.Round(nearMissLoss, 1),
                     $"有 {nearMissTimes.Count} 发高威力技能（>=580 威）落在团辅边缘 ±2.5s 外错失团辅，预估潜在增益 {nearMissLoss:F0}",
-                    raidHint,
+                    ResolveHint("RAID_BUFF_NEAR_MISS", "起手轴 / 爆发对齐与高威力技能窗口判定", sourceHints),
                     nearMissTimes.Take(10).ToList()));
             }
         }
@@ -325,23 +320,44 @@ public static class RotationLossAnalyzer
                 report.TotalClipMs >= 500 ? "Medium" : "Low",
                 System.Math.Round(estLoss, 1),
                 $"累计发生卡 GCD {report.TotalClipMs} ms（共 {tl.Count(c => c.ClipMs > 0)} 次），折合损失约 {estLoss:F0} 威力",
-                "WAROnslaughtOffGcd.cs / WAROpenerOnslaught.cs / OffGCD 插入窗口",
+                ResolveHint("GCD_CLIP", "能力技（oGCD）插入窗口与双插时机判定", sourceHints),
                 clipTimes));
         }
 
-        // 6. 检测兽魂/量谱溢出
+        // 6. 检测量谱溢出
         if (report.GaugeOvercapTotal > 0)
         {
+            var gaugeLabel = rules.JobId == 21 ? "兽魂" : "量谱";
             var estLoss = (report.GaugeOvercapTotal / 50.0) * 580.0;
             list.Add(new RotationDiagnostic(
                 "GAUGE_OVERCAP",
                 "Medium",
                 System.Math.Round(estLoss, 1),
-                $"累计兽魂溢出 {report.GaugeOvercapTotal} 点，折合损失约 {estLoss:F0} 威力",
-                "WARFellCleaveGcd.cs / WARInfuriateOffGcd.cs",
+                $"累计{gaugeLabel}溢出 {report.GaugeOvercapTotal} 点，折合损失约 {estLoss:F0} 威力",
+                ResolveHint("GAUGE_OVERCAP", "量谱消耗 GCD / 产资源 oGCD 判定", sourceHints),
                 Array.Empty<double>()));
         }
 
         return list.OrderByDescending(d => d.EstimatedLossPotency).ToList();
+    }
+
+    private static string ResolveHint(
+        string code,
+        string genericFallback,
+        IReadOnlyDictionary<string, string>? sourceHints)
+    {
+        if (sourceHints != null)
+        {
+            if (sourceHints.TryGetValue(code, out var exact) && !string.IsNullOrWhiteSpace(exact))
+                return exact;
+
+            foreach (var kv in sourceHints)
+            {
+                if (string.Equals(kv.Key, code, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(kv.Value))
+                    return kv.Value;
+            }
+        }
+
+        return genericFallback;
     }
 }

@@ -152,7 +152,8 @@ public static class BenchmarkSuiteRunner
         string? baselineId = null,
         string? baselineName = null,
         IReadOnlyList<ScenarioScoreRecord>? baselineScenarios = null,
-        double? baselineComposite = null)
+        double? baselineComposite = null,
+        IReadOnlyDictionary<string, string>? diagnosticSourceHints = null)
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var engine = new SimulationEngine();
@@ -168,7 +169,7 @@ public static class BenchmarkSuiteRunner
             var driver = driverFactory(sc, module);
             var world = new SimWorld(stats, encounter, rules, snapshot);
             var report = engine.Run(world, module, driver, recordTimeline: true);
-            var diags = RotationLossAnalyzer.Analyze(report, encounter, rules);
+            var diags = RotationLossAnalyzer.Analyze(report, encounter, rules, diagnosticSourceHints);
 
             results.Add(new ScenarioScoreRecord(
                 sc.Id,
@@ -269,7 +270,7 @@ public static class BenchmarkSuiteRunner
             if (!policy.AllowOvercapIncrease && dOvercap > 0)
             {
                 scOk = false;
-                failures.Add($"场景 [{cand.ScenarioId}] 兽魂溢出增加 +{dOvercap}");
+                failures.Add($"场景 [{cand.ScenarioId}] 量谱溢出增加 +{dOvercap}");
             }
 
             deltas.Add(new ScenarioDeltaRecord(

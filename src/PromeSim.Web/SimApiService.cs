@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Globalization;
-using PromeSim.Adapters.PromeBinary;
 using PromeSim.Adapters.Sample;
 using PromeSim.Core.Benchmark;
 using PromeSim.Core.Data;
@@ -43,7 +42,6 @@ public sealed class SimApiService
         _experimentStore = new ExperimentStore(Path.Combine(_repoRoot, "data", "experiments"));
         _plugins.RegisterBuiltIn(new SampleAcrAdapterPlugin());
         _plugins.DiscoverDefaultLocations(_repoRoot);
-        PromeBinaryPluginLoader.DiscoverAndRegister(_plugins, _repoRoot);
         LoadAllJobRules();
         if (File.Exists(_snapshotPath))
         {
@@ -60,9 +58,7 @@ public sealed class SimApiService
         string activeId;
         lock (_staticSyncLock)
         {
-            reload = _plugins.ReloadExternalPlugins(
-                _repoRoot,
-                extraExternalLoader: reg => PromeBinaryPluginLoader.DiscoverAndRegister(reg, _repoRoot));
+            reload = _plugins.ReloadExternalPlugins(_repoRoot);
             activeId = ResolveActiveAdapterIdSafe(key, preferredAdapterId);
         }
 
@@ -255,6 +251,7 @@ public sealed class SimApiService
         var snap = _snapshot;
         var warnings = new List<string>();
 
+        IReadOnlyDictionary<string, string>? diagnosticSourceHints = null;
         SimReport report;
         if (string.Equals(req.Mode, "sequence", StringComparison.OrdinalIgnoreCase))
         {
@@ -274,13 +271,14 @@ public sealed class SimApiService
             {
                 var world = new SimWorld(stats, encounter, rules, snap);
                 var module = _registry.CreateModule(jobKey);
-                var (_, driver) = CreateAcrDriver(jobKey, module, req.Acr, req.Label, stats.SkillSpeed, req.AdapterId);
+                var (plugin, driver) = CreateAcrDriver(jobKey, module, req.Acr, req.Label, stats.SkillSpeed, req.AdapterId);
+                diagnosticSourceHints = plugin.GetDiagnosticSourceHints(jobKey);
                 report = new SimulationEngine().Run(world, module, driver, recordTimeline: true);
             }
         }
 
         sw.Stop();
-        return BuildSimResponse(report, encounter, rules, warnings, sw.Elapsed.TotalMilliseconds);
+        return BuildSimResponse(report, encounter, rules, warnings, sw.Elapsed.TotalMilliseconds, diagnosticSourceHints);
     }
 
     public SweepResponse Sweep(SweepRequest req)
@@ -408,6 +406,7 @@ public sealed class SimApiService
             maxSteps: cappedEncounterDto.DurationSec * 2);
 
         SimReport acrReport;
+        IReadOnlyDictionary<string, string>? acrSourceHints;
         var swAcr = Stopwatch.StartNew();
         lock (_staticSyncLock)
         {
@@ -420,6 +419,7 @@ public sealed class SimApiService
                 null,
                 stats2.SkillSpeed,
                 req.AdapterId);
+            acrSourceHints = plugin.GetDiagnosticSourceHints(jobKey);
             acrDriver = plugin.CreateDriver(jobKey, acrMod, new AcrDriverOptions
             {
                 Label = $"{plugin.DisplayName}-{jobKey} (无药同条件对比)",
@@ -431,7 +431,7 @@ public sealed class SimApiService
         swAcr.Stop();
 
         var optResp = BuildSimResponse(opt.BestReport, encounter, rules, Array.Empty<string>(), opt.Elapsed.TotalMilliseconds);
-        var acrResp = BuildSimResponse(acrReport, encounter, rules, Array.Empty<string>(), swAcr.Elapsed.TotalMilliseconds);
+        var acrResp = BuildSimResponse(acrReport, encounter, rules, Array.Empty<string>(), swAcr.Elapsed.TotalMilliseconds, acrSourceHints);
         var diffPct = (acrReport.EffectivePotencyPerSecond / System.Math.Max(0.01, opt.BestReport.EffectivePotencyPerSecond) - 1.0) * 100.0;
 
         return new OptimizeResponse(
@@ -472,7 +472,8 @@ public sealed class SimApiService
         EncounterProfile encounter,
         JobRulePack rules,
         IReadOnlyList<string> warnings,
-        double elapsedMs)
+        double elapsedMs,
+        IReadOnlyDictionary<string, string>? diagnosticSourceHints = null)
     {
         var raidWindows = new List<TimeWindowDto>();
         if (encounter.PartyBuffs.Count > 0)
@@ -497,7 +498,7 @@ public sealed class SimApiService
             })
             .ToList();
 
-        var diagnostics = RotationLossAnalyzer.Analyze(report, encounter, rules);
+        var diagnostics = RotationLossAnalyzer.Analyze(report, encounter, rules, diagnosticSourceHints);
 
         return new SimulateResponse(
             report,
@@ -546,7 +547,8 @@ public sealed class SimApiService
                 baseline?.Id,
                 baseline?.Name,
                 baseline?.Scenarios,
-                baseline?.CompositeEpPerSecond);
+                baseline?.CompositeEpPerSecond,
+                plugin.GetDiagnosticSourceHints(jobKey));
         }
 
         ExperimentRecord? saved = null;
