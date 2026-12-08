@@ -8,11 +8,11 @@ obj/
 .idea/
 .vscode/
 
-# Private external ACR plugins (runtime DLLs dropped here)
-plugins/
+# Private external ACR plugins (runtime DLLs dropped in repo-root plugins/ only)
+/plugins/
 
 # Local personal experiments, HTML reports, game snapshots, and FFLogs replay samples
-data/experiments/
-data/snapshots/
-data/fflogs/
-reports/
+/data/experiments/
+/data/snapshots/
+/data/fflogs/
+/reports/
