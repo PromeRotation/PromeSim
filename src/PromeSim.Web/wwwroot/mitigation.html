@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PromeSim — 自动减伤与排奶</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .mit-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .log-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .log-pill {
+      padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); cursor: pointer; font-size: 12px; font-family: var(--mono);
+    }
+    .log-pill:hover { color: var(--text); border-color: var(--accent); }
+    .log-pill.active { color: #fff; border-color: var(--good); background: rgba(34,197,94,0.14); }
+    .missing-chip {
+      padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(245,158,11,0.55);
+      background: rgba(245,158,11,0.14); color: #fde68a; font-size: 11.5px; cursor: pointer;
+    }
+    .missing-chip:hover { background: rgba(245,158,11,0.25); }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+    .kpi-value { font-size: 18px; font-weight: 700; font-family: var(--mono); line-height: 1.25; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .dmg-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); cursor: pointer; font-size: 12.5px; font-weight: 600;
+    }
+    .dmg-pill:hover { border-color: var(--accent); }
+    .dmg-pill.active { border-color: var(--accent); background: rgba(59,130,246,0.16); color: #fff; }
+    .lv-tag { font-family: var(--mono); font-size: 10.5px; padding: 1px 5px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #fde68a; }
+
+    .filter-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .f-pill {
+      padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); cursor: pointer; font-size: 12px;
+    }
+    .f-pill:hover { color: var(--text); border-color: var(--accent); }
+    .f-pill.active { color: #fff; border-color: var(--accent); background: rgba(59,130,246,0.16); }
+    .chk-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
+
+    .win-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .win-pill {
+      padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); cursor: pointer; font-size: 11.5px; font-family: var(--mono);
+    }
+    .win-pill:hover { color: var(--text); border-color: var(--accent); }
+    .win-pill.active { color: #fff; border-color: var(--good); background: rgba(34,197,94,0.14); }
+
+    .gantt-shell { position: relative; border: 1px solid var(--border); border-radius: 10px; background: #0d121d; overflow-x: auto; }
+    .gantt-inner { min-width: 900px; padding: 10px 12px; }
+    .gantt-axis { position: relative; height: 22px; border-bottom: 1px solid var(--border); margin-left: 96px; margin-bottom: 4px; }
+    .gantt-tick { position: absolute; top: 0; font-family: var(--mono); font-size: 10.5px; color: var(--muted); border-left: 1px dashed rgba(148,163,184,0.22); padding-left: 4px; height: 100%; }
+
+    .boss-row { display: flex; align-items: stretch; margin-bottom: 8px; }
+    .lane-label {
+      width: 96px; flex: 0 0 96px; font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+      display: flex; align-items: center; gap: 6px; padding-right: 8px; color: var(--text);
+    }
+    .role-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+    .role-Tank { background: #3b82f6; }
+    .role-Healer { background: #10b981; }
+    .role-Melee { background: #f43f5e; }
+    .role-Ranged { background: #f59e0b; }
+    .role-Caster { background: #a855f7; }
+
+    .boss-track {
+      position: relative; flex: 1; height: 52px; background: #111827; border-radius: 6px;
+      border: 1px solid rgba(148,163,184,0.15); overflow: hidden;
+    }
+    .dt-band {
+      position: absolute; top: 0; height: 100%; background: rgba(239,68,68,0.20);
+      border-left: 1px dashed rgba(239,68,68,0.65); border-right: 1px dashed rgba(239,68,68,0.65);
+      font-size: 10px; color: #fca5a5; padding: 2px 4px; pointer-events: none; overflow: hidden; white-space: nowrap;
+    }
+    .wave-bar {
+      position: absolute; bottom: 0; width: 4px; min-width: 3px; border-radius: 2px 2px 0 0;
+      cursor: pointer; transition: transform 0.1s;
+    }
+    .wave-bar:hover { transform: scaleX(1.8); z-index: 5; }
+    .wave-Safe { background: #22c55e; }
+    .wave-Warning { background: #f59e0b; }
+    .wave-Lethal { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.8); }
+    .wave-Scripted { background: #64748b; }
+
+    .swimlane-row { display: flex; align-items: center; margin-bottom: 5px; }
+    .swimlane-track {
+      position: relative; flex: 1; height: 28px; background: rgba(255,255,255,0.025);
+      border-radius: 5px; border: 1px solid rgba(148,163,184,0.10); cursor: crosshair;
+      transition: background 0.12s;
+    }
+    .swimlane-track:hover { background: rgba(59,130,246,0.07); }
+    .cast-pill {
+      position: absolute; top: 3px; height: 20px; border-radius: 4px; padding: 0 5px;
+      font-size: 11px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      cursor: grab; user-select: none; border: 1px solid rgba(255,255,255,0.18); color: #f8fafc;
+      display: inline-flex; align-items: center; gap: 3px; min-width: 18px;
+    }
+    .cast-pill:hover { filter: brightness(1.18); z-index: 10; }
+    .cast-pill.selected { outline: 2px solid #fff; z-index: 11; }
+    .cast-pill.locked { border-color: #facc15; box-shadow: 0 0 0 1px rgba(250,204,21,0.5); }
+    .cast-pill.dragging { cursor: grabbing; opacity: 0.85; outline: 2px solid #facc15; z-index: 25; }
+
+    .pinned-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px;
+      padding: 6px 8px; border-radius: 7px; background: rgba(250,204,21,0.07); border: 1px solid rgba(250,204,21,0.28);
+    }
+    .pinned-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+      background: rgba(15,23,42,0.85); border: 1px solid rgba(250,204,21,0.45); font-size: 11.5px; color: #fef08a;
+    }
+    .pinned-chip button {
+      border: 0; background: transparent; color: #fca5a5; cursor: pointer; font-size: 12px; padding: 0 2px; line-height: 1;
+    }
+    .quick-popover {
+      position: fixed; z-index: 9500; width: 410px; max-width: 94vw;
+      background: #0f172a; border: 1px solid var(--accent); border-radius: 10px;
+      padding: 10px 12px; box-shadow: 0 14px 36px rgba(0,0,0,0.68);
+    }
+    .qp-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .qp-member-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .qp-skill-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+      max-height: 260px; overflow-y: auto;
+    }
+    .qp-skill-btn {
+      text-align: left; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 12px;
+    }
+    .qp-skill-btn:hover { border-color: var(--accent); background: rgba(59,130,246,0.16); }
+    .qp-skill-btn.qp-conflict { border-color: rgba(239,68,68,0.55); opacity: 0.72; }
+    .drag-badge {
+      position: fixed; z-index: 9600; pointer-events: none; padding: 3px 8px; border-radius: 6px;
+      background: #0f172a; border: 1px solid #facc15; color: #fef08a; font-family: var(--mono); font-size: 11.5px;
+    }
+    .tb-strat-sel {
+      background: #0f172a; color: #93c5fd; border: 1px solid rgba(59,130,246,0.45);
+      border-radius: 5px; padding: 2px 5px; font-size: 11px; margin-left: 4px; cursor: pointer;
+    }
+    .cast-Tank { background: rgba(59,130,246,0.52); }
+    .cast-Healer { background: rgba(16,185,129,0.52); }
+    .cast-Melee { background: rgba(244,63,94,0.52); }
+    .cast-Ranged { background: rgba(245,158,11,0.52); }
+    .cast-Caster { background: rgba(168,85,247,0.52); }
+    .cast-gcd { background: rgba(20,184,166,0.42); border-style: dashed; }
+
+    .badge-mini { font-family: var(--mono); font-size: 9.5px; padding: 0 3px; border-radius: 3px; background: rgba(0,0,0,0.45); }
+
+    .inspector-bar {
+      margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .nudge-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .nudge-num { width: 76px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-family: var(--mono); font-size: 12px; }
+    .mini-btn { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+    .mini-btn:hover { border-color: var(--accent); }
+
+    .wave-tooltip {
+      position: fixed; z-index: 9999; pointer-events: none; max-width: 340px;
+      background: #0b1120; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 10px; font-size: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+    }
+
+    .status-pill { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 999px; font-weight: 600; }
+    .st-Safe { background: rgba(34,197,94,0.16); color: #86efac; }
+    .st-Warning { background: rgba(245,158,11,0.18); color: #fde68a; }
+    .st-Lethal { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .st-Scripted { background: rgba(100,116,139,0.22); color: #cbd5e1; }
+
+    .drawer-wide { width: min(620px, 96vw); }
+    .party-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .hp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .lock-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
+      font-size: 12px; margin-bottom: 5px;
+    }
+    .export-area {
+      width: 100%; min-height: 300px; background: #090d16; color: #e2e8f0;
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      font-family: var(--mono); font-size: 11.5px; resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">PromeSim · 减伤与排奶</span>
+    </div>
+
+    <nav class="tabs">
+      <a class="tab" href="/" style="text-decoration:none">← 主工作台</a>
+      <a class="tab" href="/ultimates.html" style="text-decoration:none">绝境战</a>
+      <span class="tab active">减伤与排奶</span>
+    </nav>
+
+    <div class="top-right">
+      <button id="btnOpenSkillsDrawer" class="btn btn-outline btn-sm">📖 技能库</button>
+      <button id="btnOpenPartyDrawer" class="btn btn-outline btn-sm">👥 阵容与血量</button>
+      <button id="btnOpenImportDrawer" class="btn btn-outline btn-sm">⬇ 导入 FFLogs</button>
+      <button id="btnOpenExportDrawer" class="btn btn-primary btn-sm">📋 导出减伤表</button>
+    </div>
+  </header>
+
+  <div class="context-strip">
+    <div id="contextLine" class="strip-text">加载中...</div>
+    <div class="strip-actions">
+      <button id="btnQuickLock" class="btn btn-outline btn-xs">📌 手动锁定技能</button>
+      <button id="btnResolve" class="btn btn-primary btn-xs">🔄 重新求解</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 1. 副本伤害轴与筛选栏 -->
+    <section class="card" style="padding:12px 14px">
+      <div id="dutyStrip" class="mit-strip"></div>
+      <div id="logStrip" class="log-strip"></div>
+      <div class="filter-bar">
+        <div class="filter-pills" id="lineFilterPills">
+          <button type="button" class="f-pill active" data-line="All">全部波次</button>
+          <button type="button" class="f-pill" data-line="Raid">全团 AOE</button>
+          <button type="button" class="f-pill" data-line="Tank">坦克死刑</button>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <label class="chk-inline"><input type="checkbox" id="chkHighRaw" /> 只看高压 (≥180k)</label>
+          <label class="chk-inline"><input type="checkbox" id="chkWarnOnly" /> 只看异常 (警告/致死)</label>
+          <input id="searchInput" class="nudge-num" style="width:150px" placeholder="搜索机制/技能..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 4 项核心 KPI -->
+    <section class="kpi-grid">
+      <div class="kpi-card" id="kpiSurvivalCard">
+        <div class="kpi-label">生存评估</div>
+        <div class="kpi-value" id="kpiSurvival">--</div>
+        <div class="kpi-sub" id="kpiSurvivalSub">全团 / 坦克死刑</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">治疗 GCD 税</div>
+        <div class="kpi-value" id="kpiGcdTax">--</div>
+        <div class="kpi-sub" id="kpiCastTotal">总排轴技能 --</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">智能排轴亮点</div>
+        <div class="kpi-value" id="kpiHighlights">--</div>
+        <div class="kpi-sub" id="kpiHighlightsSub">提前施放 · 一技多波</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">人机协同</div>
+        <div class="kpi-value" id="kpiCoop">--</div>
+        <div class="kpi-sub" id="kpiElapsed">求解耗时 -- ms</div>
+      </div>
+    </section>
+
+    <!-- 3. 主工作区：8人甘特图 & 逐波次血线表 -->
+    <section class="card">
+      <div class="card-head">
+        <div class="tabs" id="viewTabs" style="margin:0">
+          <button type="button" class="tab active" data-view="gantt">① 8人横向时间轴 (甘特图)</button>
+          <button type="button" class="tab" data-view="table">② 逐波次血线与伤害表</button>
+          <button type="button" class="tab" data-view="catalog">③ 跨日志全技能图鉴 (防遗漏)</button>
+        </div>
+        <div class="sub" id="viewHint">空白泳道点一下直接加技能 · 技能条可左右拖拽调时间 · 点击技能条微调/解锁</div>
+      </div>
+
+      <!-- View 1: 甘特图 -->
+      <div id="view-gantt">
+        <div id="pinnedStrip" class="pinned-strip hidden"></div>
+        <div id="windowBar" class="win-bar"></div>
+        <div class="gantt-shell">
+          <div class="gantt-inner" id="ganttInner">
+            <div class="gantt-axis" id="ganttAxis"></div>
+            <div class="boss-row">
+              <div class="lane-label"><span class="role-dot" style="background:#ef4444"></span>Boss 伤害</div>
+              <div class="boss-track" id="bossTrack"></div>
+            </div>
+            <div id="swimlanesContainer"></div>
+          </div>
+        </div>
+
+        <div id="castInspector" class="inspector-bar hidden">
+          <div>
+            <div style="font-weight:700;font-size:13.5px" id="inspTitle">--</div>
+            <div class="sub" id="inspMeta">--</div>
+            <div class="sub" style="color:#93c5fd;margin-top:2px" id="inspReason">--</div>
+          </div>
+          <div class="nudge-group">
+            <button type="button" class="mini-btn insp-nudge" data-delta="-5">-5s</button>
+            <button type="button" class="mini-btn insp-nudge" data-delta="-2">-2s</button>
+            <button type="button" class="mini-btn insp-nudge" data-delta="-1">-1s</button>
+            <input type="number" step="0.5" min="0" id="inspCastInput" class="nudge-num" />
+            <span class="sub">s</span>
+            <button type="button" class="mini-btn insp-nudge" data-delta="1">+1s</button>
+            <button type="button" class="mini-btn insp-nudge" data-delta="2">+2s</button>
+            <button type="button" class="mini-btn insp-nudge" data-delta="5">+5s</button>
+            <button type="button" id="btnInspLock" class="btn btn-primary btn-xs">📌 锁定此时间并重算</button>
+            <button type="button" id="btnInspUnlock" class="btn btn-outline btn-xs hidden">🔓 解除锁定</button>
+          </div>
+        </div>
+        <div id="tbClusterBar" class="inspector-bar hidden" style="border-color:#60a5fa">
+          <div>
+            <div style="font-weight:700;font-size:13.5px" id="tbBarTitle">--</div>
+            <div class="sub" id="tbBarMeta">--</div>
+          </div>
+          <div class="filter-pills" id="tbBarPills"></div>
+        </div>
+      </div>
+
+      <!-- View 2: 逐波次血线与伤害表 -->
+      <div id="view-table" class="hidden">
+        <div class="table-wrap" style="max-height:580px;overflow-y:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>线</th>
+                <th>机制</th>
+                <th>属性</th>
+                <th class="num">裸伤</th>
+                <th class="num">倍率</th>
+                <th class="num">护盾</th>
+                <th class="num">净伤</th>
+                <th class="num">血线前 → 后 (%)</th>
+                <th>状态</th>
+                <th>生效减伤</th>
+                <th>自动抬血</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="waveTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- View 3: 跨日志全技能图鉴 (防遗漏) -->
+      <div id="view-catalog" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div class="sub" id="catalogSummaryLine">正在汇总...</div>
+          <label class="chk-inline"><input type="checkbox" id="chkPartialOnly" /> 只看部分日志出现 (RNG / 慢杀机制)</label>
+        </div>
+        <div class="table-wrap" style="max-height:580px;overflow-y:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>首次出现</th>
+                <th>技能名 (ID)</th>
+                <th>属性</th>
+                <th>分类</th>
+                <th>日志覆盖</th>
+                <th class="num">非坦裸伤 (中位 / 最大)</th>
+                <th class="num">坦克裸伤 (中位 / 最大)</th>
+                <th class="num">实测倍率</th>
+                <th>出现于日志</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="waveTooltip" class="wave-tooltip hidden"></div>
+  <div id="dragBadge" class="drag-badge hidden"></div>
+  <div id="quickPopover" class="quick-popover hidden">
+    <div class="qp-head">
+      <div style="font-weight:700;font-size:13px" id="qpTitle">添加技能</div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button type="button" class="mini-btn qp-nudge" data-delta="-1">-1s</button>
+        <input type="number" step="0.5" min="0" id="qpTimeInput" class="nudge-num" style="width:66px" />
+        <span class="sub">s</span>
+        <button type="button" class="mini-btn qp-nudge" data-delta="1">+1s</button>
+        <button type="button" id="btnQpClose" class="btn btn-ghost btn-xs">✕</button>
+      </div>
+    </div>
+    <div id="qpMemberTabs" class="qp-member-tabs"></div>
+    <div id="qpSkillGrid" class="qp-skill-grid"></div>
+  </div>
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+
+  <!-- Drawer 1: 阵容、血量与手动锁定 -->
+  <aside id="partyDrawer" class="drawer drawer-wide hidden">
+    <div class="drawer-head">
+      <h3>👥 阵容、血量与手动锁定</h3>
+      <button type="button" class="btn btn-ghost btn-xs drawer-close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="sub">8 人小队配置（变更后点击底部应用）</span>
+        <button type="button" id="btnResetParty" class="mini-btn">恢复日志默认阵容</button>
+      </div>
+      <div class="party-grid" id="partySlotsGrid"></div>
+
+      <div class="hp-grid">
+        <label class="field"><span>非坦血量</span><input type="number" id="inpSquishyHp" step="1000" min="10000" /></label>
+        <label class="field"><span>坦克血量</span><input type="number" id="inpTankHp" step="1000" min="20000" /></label>
+        <label class="field"><span>安全冗余 (%)</span><input type="number" id="inpMarginPct" step="1" min="1" max="45" /></label>
+      </div>
+      <label class="chk-inline" style="margin-bottom:14px">
+        <input type="checkbox" id="chkEarlyLookahead" checked />
+        启用“提前施放以转好下一波 CD”前瞻优化
+      </label>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:12px 0" />
+      <h4 style="margin:0 0 8px">📌 添加手动锁定技能</h4>
+      <div style="display:grid;grid-template-columns:1fr 1.4fr 86px auto;gap:6px;align-items:end;margin-bottom:10px">
+        <label class="field"><span>成员</span><select id="lockMemberSelect"></select></label>
+        <label class="field"><span>技能</span><select id="lockSkillSelect"></select></label>
+        <label class="field"><span>施放秒</span><input type="number" id="lockTimeInput" step="0.5" min="0" value="38.0" /></label>
+        <button type="button" id="btnAddLock" class="btn btn-outline btn-sm">＋ 锁定</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span class="sub">当前已锁定技能 (<span id="lockCountText">0</span>)</span>
+        <button type="button" id="btnClearLocks" class="mini-btn">清空全部锁定</button>
+      </div>
+      <div id="lockedList"></div>
+    </div>
+    <div class="drawer-foot">
+      <button type="button" id="btnApplyPartySolve" class="btn btn-primary">应用并重新求解</button>
+    </div>
+  </aside>
+
+  <!-- Drawer 2: 导入 FFLogs 伤害轴 -->
+  <aside id="importDrawer" class="drawer hidden">
+    <div class="drawer-head">
+      <h3>⬇ 导入 FFLogs 伤害事件轴</h3>
+      <button type="button" class="btn btn-ghost btn-xs drawer-close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <p class="sub" style="margin-top:0">支持直接粘贴 FFLogs 报告链接（含 <code>#fight=</code>）或 Report Code，自动配对减伤快照时刻与原始伤害。</p>
+      <label class="field"><span>报告链接或 Code</span><input id="impUrl" placeholder="https://www.fflogs.com/reports/NL8jRH7WP2yrJTcb#fight=21" /></label>
+      <label class="field"><span>Fight ID（若链接已含 #fight= 可留空）</span><input id="impFightId" type="number" min="1" placeholder="21" /></label>
+      <label class="field"><span>FFLogs v1 API Key（若本机已设环境变量可留空）</span><input id="impApiKey" type="password" placeholder="可选" /></label>
+      <label class="field"><span>保存 ID（可选）</span><input id="impCustomId" placeholder="例如 fru_clear_1" /></label>
+      <div id="impStatus" class="sub" style="margin-top:8px"></div>
+    </div>
+    <div class="drawer-foot">
+      <button type="button" id="btnDoImport" class="btn btn-primary">抓取并自动排轴</button>
+    </div>
+  </aside>
+
+  <!-- Drawer 3: 导出减伤表 -->
+  <aside id="exportDrawer" class="drawer drawer-wide hidden">
+    <div class="drawer-head">
+      <h3>📋 导出减伤与排奶表</h3>
+      <button type="button" class="btn btn-ghost btn-xs drawer-close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="filter-pills" id="exportTabs" style="margin-bottom:10px">
+        <button type="button" class="f-pill active" data-fmt="markdown">Markdown 表格</button>
+        <button type="button" class="f-pill" data-fmt="text">按时间点文本 (群报点)</button>
+        <button type="button" class="f-pill" data-fmt="json">JSON 完整方案</button>
+      </div>
+      <textarea id="exportArea" class="export-area" readonly></textarea>
+    </div>
+    <div class="drawer-foot" style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" id="btnCopyExport" class="btn btn-outline">一键复制</button>
+      <button type="button" id="btnDownloadJson" class="btn btn-primary">下载 .json</button>
+    </div>
+  </aside>
+
+  <!-- Drawer 4: 全职业减伤与排奶技能库 -->
+  <aside id="skillsDrawer" class="drawer drawer-wide hidden" style="width:min(820px,96vw)">
+    <div class="drawer-head">
+      <h3>📖 减伤与排奶技能库 (<span id="skillsCountText">0</span> 条)</h3>
+      <button type="button" class="btn btn-ghost btn-xs drawer-close">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <div class="filter-pills" id="skillsFilterPills">
+          <button type="button" class="f-pill active" data-sk="Party">当前阵容可用</button>
+          <button type="button" class="f-pill" data-sk="All">全部职业</button>
+          <button type="button" class="f-pill" data-sk="Tank">坦克 (4T)</button>
+          <button type="button" class="f-pill" data-sk="Healer">治疗 (4H)</button>
+          <button type="button" class="f-pill" data-sk="Dps">DPS 团辅</button>
+        </div>
+        <span class="lv-tag" id="skillsLevelTag">Lv100</span>
+      </div>
+      <div class="table-wrap" style="max-height:62vh;overflow-y:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>职业</th>
+              <th>技能名 (ID)</th>
+              <th>等级</th>
+              <th>类型</th>
+              <th class="num">CD / 充能</th>
+              <th class="num">持续</th>
+              <th class="num">物/魔减</th>
+              <th class="num">盾 / 奶 (当前等级)</th>
+              <th>互斥组</th>
+            </tr>
+          </thead>
+          <tbody id="skillsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </aside>
+
+  <script src="mitigation.js"></script>
+</body>
+</html>

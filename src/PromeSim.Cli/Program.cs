@@ -8,6 +8,7 @@ using PromeSim.Core.Diagnostics;
 using PromeSim.Core.Engine;
 using PromeSim.Core.Experiments;
 using PromeSim.Core.Math;
+using PromeSim.Core.Mitigation;
 using PromeSim.Core.Optimization;
 using PromeSim.Core.Plugins;
 using PromeSim.Core.Replay;
@@ -28,6 +29,8 @@ internal static class Program
     private static readonly string SuitesDir = Path.Combine(RepoRoot, "data", "suites");
     private static readonly string FflogsDir = Path.Combine(RepoRoot, "data", "fflogs");
     private static readonly string EncountersDir = Path.Combine(RepoRoot, "data", "encounters");
+    private static readonly string DamageDir = Path.Combine(RepoRoot, "data", "damage");
+    private static readonly string MitigationSkillsPath = Path.Combine(RepoRoot, "data", "mitigation_skills.json");
     private static readonly string ExperimentsDir = Path.Combine(RepoRoot, "data", "experiments");
 
     private static readonly JsonSerializerOptions JsonOpts = new()
@@ -63,6 +66,7 @@ internal static class Program
                 "diagnose" => RunDiagnose(args.Skip(1).ToArray()),
                 "replay" => RunReplay(args.Skip(1).ToArray()),
                 "timeline" => await RunTimelineAsync(args.Skip(1).ToArray()),
+                "mitigate" => RunMitigate(args.Skip(1).ToArray()),
                 "exp" => RunExperiments(args.Skip(1).ToArray()),
                 "live-stats" => await RunLiveStatsAsync(args.Skip(1).ToArray()),
                 _ => UnknownCommand(args[0]),
@@ -810,6 +814,107 @@ internal static class Program
                 return SaveAndPrintImportedTimeline(doc, rest, asJson, $"{report}_f{fightId}".ToLowerInvariant());
             }
 
+            case "extract-damage":
+            {
+                var report = GetArg(rest, "--report", string.Empty);
+                var fightStr = GetArg(rest, "--fight", string.Empty);
+                if (string.IsNullOrWhiteSpace(report) || !int.TryParse(fightStr, out var fightId))
+                    throw new ArgumentException("用法: timeline extract-damage --report <code> --fight <id> [--id <id>] [--out <path>] [--api-key <key>] [--json]");
+
+                var apiKey = GetArg(rest, "--api-key", string.Empty);
+                using var client = new FflogsV1Client(string.IsNullOrWhiteSpace(apiKey) ? null : apiKey);
+                var dmgDoc = await FflogsDamageExtractor.ExtractFromFightAsync(client, report, fightId);
+
+                var idArg = GetArg(rest, "--id", string.Empty);
+                dmgDoc.Id = SanitizeTimelineId(!string.IsNullOrWhiteSpace(idArg) ? idArg : dmgDoc.Id);
+                var outArg = GetArg(rest, "--out", string.Empty);
+                var outPath = string.IsNullOrWhiteSpace(outArg)
+                    ? Path.Combine(DamageDir, $"{dmgDoc.Id}.damage.json")
+                    : (Path.IsPathRooted(outArg) ? outArg : Path.Combine(RepoRoot, outArg));
+
+                EncounterDamageTimeline.SaveJsonFile(dmgDoc, outPath);
+                if (asJson)
+                {
+                    Console.WriteLine(JsonSerializer.Serialize(new { savedPath = outPath, eventCount = dmgDoc.Events.Count, document = dmgDoc }, JsonOpts));
+                    return 0;
+                }
+
+                Console.WriteLine($"[Damage Timeline Saved] {outPath}");
+                Console.WriteLine($"  ID={dmgDoc.Id} | Lv{dmgDoc.Level} | {dmgDoc.Name} | 机制波次={dmgDoc.Events.Count} | 平A={dmgDoc.AutoAttacks.TotalHits}次 (T中位原伤={dmgDoc.AutoAttacks.MedianTankRawDamage:N0})");
+                return 0;
+            }
+
+            case "inspect-damage":
+            {
+                var target = rest.FirstOrDefault(a => !a.StartsWith("--"))
+                    ?? throw new ArgumentException("用法: timeline inspect-damage <path-or-id> [--min-raw <n>] [--top <n>] [--json]");
+                var dmgPath = ResolveDamageTimelinePath(target);
+                var dmgDoc = EncounterDamageTimeline.LoadJsonFile(dmgPath);
+                var minRaw = int.Parse(GetArg(rest, "--min-raw", "0"));
+                var topN = int.Parse(GetArg(rest, "--top", "40"));
+
+                var filtered = dmgDoc.Events
+                    .Where(e => System.Math.Max(e.NonTankRawDamage, e.TankRawDamage) >= minRaw)
+                    .Take(topN)
+                    .ToList();
+
+                if (asJson)
+                {
+                    Console.WriteLine(JsonSerializer.Serialize(new { dmgDoc.Id, dmgDoc.Name, dmgDoc.Level, dmgDoc.AutoAttacks, events = filtered }, JsonOpts));
+                    return 0;
+                }
+
+                Console.WriteLine($"=== Boss 伤害轴: {dmgDoc.Name} (Lv{dmgDoc.Level}, {dmgDoc.DurationSec:F1}s) ===");
+                Console.WriteLine($"阵容: {string.Join(", ", dmgDoc.PartyJobs)}");
+                Console.WriteLine($"平A: {dmgDoc.AutoAttacks.TotalHits} 次 | 间隔 ~{dmgDoc.AutoAttacks.AverageIntervalSec:F2}s | T中位原伤 {dmgDoc.AutoAttacks.MedianTankRawDamage:N0} (峰值 {dmgDoc.AutoAttacks.MaxTankRawDamage:N0})");
+                Console.WriteLine($"总机制波次: {dmgDoc.Events.Count} (筛选 >= {minRaw:N0} 显示 {filtered.Count} 条):");
+                foreach (var ev in filtered)
+                {
+                    Console.WriteLine($"  {ev.SnapshotSec,6:F1}s->{ev.HitSec,6:F1}s | {ev.Category,-13} | {ev.DamageType,-8} | 非T原伤={ev.NonTankRawDamage,7:N0} | T原伤={ev.TankRawDamage,9:N0} | 实伤倍率={ev.ObservedMultiplier:F2} | {ev.AbilityName} ({ev.AbilityId})");
+                }
+                return 0;
+            }
+
+            case "aggregate-damage":
+            {
+                if (!Directory.Exists(DamageDir))
+                    throw new DirectoryNotFoundException($"未找到伤害轴目录：{DamageDir}");
+
+                var timelines = Directory.GetFiles(DamageDir, "*.damage.json")
+                    .OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
+                    .Select(EncounterDamageTimeline.LoadJsonFile)
+                    .ToList();
+
+                var catalog = BossSkillCatalogAggregator.BuildFromTimelines(timelines);
+                var outArg = GetArg(rest, "--out", string.Empty);
+                var outPath = string.IsNullOrWhiteSpace(outArg)
+                    ? Path.Combine(DamageDir, "ultimate_boss_skills.json")
+                    : (Path.IsPathRooted(outArg) ? outArg : Path.Combine(RepoRoot, outArg));
+
+                UltimateBossSkillCatalog.SaveJsonFile(catalog, outPath);
+                if (asJson)
+                {
+                    Console.WriteLine(UltimateBossSkillCatalog.SerializeJson(catalog));
+                    return 0;
+                }
+
+                Console.WriteLine($"[Cross-Log Boss Skill Catalog Saved] {outPath}");
+                Console.WriteLine("  Duty | Name                 | Lv  | Logs | Unique | Guaranteed | Partial/RNG | Recommended Log");
+                foreach (var d in catalog.Duties)
+                {
+                    Console.WriteLine($"  {d.DutyKey,-4} | {d.DutyName,-20} | {d.Level,3} | {d.LogCount,4} | {d.TotalUniqueSkills,6} | {d.GuaranteedSkillsCount,10} | {d.PartialOrRngSkillsCount,11} | {d.RecommendedLogId}");
+                }
+                foreach (var d in catalog.Duties.Where(x => x.PartialOrRngSkillsCount > 0))
+                {
+                    var samples = d.Skills.Where(s => s.IsPartialCoverage)
+                        .OrderByDescending(s => System.Math.Max(s.NonTankRawMax, s.TankRawMax))
+                        .Take(6)
+                        .Select(s => $"{s.AbilityName}({s.SeenInLogsCount}/{s.TotalLogsCount}, 非T={s.NonTankRawMax:N0}/T={s.TankRawMax:N0})");
+                    Console.WriteLine($"  [{d.DutyKey.ToUpperInvariant()} 部分/RNG 技能] {string.Join("; ", samples)}");
+                }
+                return 0;
+            }
+
             default:
                 throw new ArgumentException($"未知 timeline 子命令: {sub}");
         }
@@ -838,6 +943,106 @@ internal static class Program
         return 0;
     }
 
+    private static int RunMitigate(string[] args)
+    {
+        var asJson = args.Contains("--json");
+        var damageArg = GetArg(args, "--damage", string.Empty);
+        if (string.IsNullOrWhiteSpace(damageArg))
+            throw new ArgumentException("请提供 --damage <id-or-path> 参数。");
+
+        var damagePath = ResolveDamageTimelinePath(damageArg);
+        var damageTimeline = EncounterDamageTimeline.LoadJsonFile(damagePath);
+
+        EncounterProfile? encounter = null;
+        var timelineArg = GetArg(args, "--timeline", string.Empty);
+        if (!string.IsNullOrWhiteSpace(timelineArg))
+        {
+            encounter = EncounterTimelineCodec.ToEncounter(LoadTimelineDocument(timelineArg));
+        }
+        else if (!string.IsNullOrWhiteSpace(damageTimeline.Id))
+        {
+            var autoPath = Path.Combine(EncountersDir, $"{damageTimeline.Id}.json");
+            if (File.Exists(autoPath))
+                encounter = EncounterTimelineCodec.ToEncounter(EncounterTimelineCodec.LoadJsonFile(autoPath));
+        }
+
+        if (!File.Exists(MitigationSkillsPath))
+            throw new FileNotFoundException($"未找到减伤技能表：{MitigationSkillsPath}");
+        var catalog = MitigationCatalog.LoadFromFile(MitigationSkillsPath);
+
+        var options = new MitigationSolveOptions();
+        var partyArg = GetArg(args, "--party", string.Empty);
+        if (!string.IsNullOrWhiteSpace(partyArg))
+            options.PartyJobs = partyArg.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+
+        if (HasArg(args, "--squishy-hp"))
+            options.SquishyMaxHp = int.Parse(GetArg(args, "--squishy-hp", "210000"));
+        if (HasArg(args, "--tank-hp"))
+            options.TankMaxHp = int.Parse(GetArg(args, "--tank-hp", "340000"));
+        if (HasArg(args, "--margin"))
+            options.SafetyMarginPct = double.Parse(GetArg(args, "--margin", "0.15"));
+
+        var result = MitigationSolver.Solve(damageTimeline, catalog, encounter, options);
+
+        var outArg = GetArg(args, "--out", string.Empty);
+        if (!string.IsNullOrWhiteSpace(outArg))
+        {
+            var outPath = Path.IsPathRooted(outArg) ? outArg : Path.Combine(RepoRoot, outArg);
+            MitigationPlanResult.SaveJsonFile(result, outPath);
+        }
+
+        if (asJson)
+        {
+            Console.WriteLine(MitigationPlanResult.SerializeJson(result));
+            return 0;
+        }
+
+        var top = int.Parse(GetArg(args, "--top", "25"));
+        var s = result.Summary;
+        Console.WriteLine($"=== 自动减伤与排奶方案: {s.TimelineName} (Lv{s.Level}, {s.DurationSec:F1}s) ===");
+        Console.WriteLine($"阵容: {string.Join(" / ", s.PartySlots)}");
+        Console.WriteLine($"血量基准: 非坦 {s.SquishyMaxHp:N0} | 坦克 {s.TankMaxHp:N0} | 安全冗余 {s.SafetyMarginPct * 100:F0}%");
+        Console.WriteLine($"全团波次 ({s.TotalRaidCheckpoints}): 安全={s.RaidSafeCount}, 警告={s.RaidWarningCount}, 致死={s.RaidLethalCount} | 机制特殊判定={s.ScriptedMechanicCount}");
+        Console.WriteLine($"坦克死刑 ({s.TotalTankCheckpoints}): 安全={s.TankSafeCount}, 警告={s.TankWarningCount}, 致死={s.TankLethalCount}");
+        Console.WriteLine($"排轴统计: 总技能={s.TotalScheduledCasts} | 治疗 GCD 税={s.HealerGcdTaxCount:F1} | 提前施放={s.EarlyCastCount} | 一技多波={s.MultiWaveDoubleDipCount} | 耗时={s.ElapsedMs:F1}ms");
+
+        Console.WriteLine($"\n--- 高压全团波次 (Top {top} by Raw) ---");
+        Console.WriteLine("  Time     | Mechanic                     | Type     | Raw        | Mult  | Shield   | Net        | HP Before->After (%)       | Status  | Active Mits");
+        foreach (var cp in result.Checkpoints
+                     .Where(c => c.Line == "Raid" && !c.IsScriptedMechanic)
+                     .OrderByDescending(c => c.RawDamage)
+                     .Take(top)
+                     .OrderBy(c => c.SnapshotSec))
+        {
+            var mits = cp.ActiveMitigations.Count > 0 ? string.Join(", ", cp.ActiveMitigations) : "-";
+            var name = cp.Label.Length > 28 ? cp.Label[..28] : cp.Label;
+            Console.WriteLine(
+                $"  {cp.SnapshotSec,6:F1}s  | {name,-28} | {cp.DamageType,-8} | {cp.RawDamage,10:N0} | {cp.CombinedMultiplier,5:F2} | {cp.ShieldAbsorbed,8:N0} | {cp.NetDamage,10:N0} | {cp.HpBefore,7:N0}->{cp.HpAfter,7:N0} ({cp.HpAfterPct,4:F0}%) | {cp.Status,-7} | {mits}");
+        }
+
+        Console.WriteLine($"\n--- 坦克死刑波次 ({result.Checkpoints.Count(c => c.Line == "Tank")}) ---");
+        foreach (var tb in result.Checkpoints.Where(c => c.Line == "Tank").Take(top))
+        {
+            var mits = tb.ActiveMitigations.Count > 0 ? string.Join(", ", tb.ActiveMitigations) : "-";
+            Console.WriteLine(
+                $"  {tb.SnapshotSec,6:F1}s  | {tb.Label,-24} | {tb.DamageType,-8} | Raw={tb.RawDamage,9:N0} -> Net={tb.NetDamage,8:N0} | {tb.Status,-7} | {mits}");
+        }
+
+        Console.WriteLine($"\n--- 代表性减伤/排奶施放 (前 {top} 条，含提前施放与一技多波) ---");
+        foreach (var cast in result.Casts
+                     .Where(c => c.IsEarlyCast || c.CoveredCheckpointCount >= 2 || c.GcdTax > 0)
+                     .Concat(result.Casts.Where(c => !c.IsEarlyCast && c.CoveredCheckpointCount < 2 && c.GcdTax == 0))
+                     .DistinctBy(c => c.CastId)
+                     .Take(top)
+                     .OrderBy(c => c.CastSec))
+        {
+            var tag = cast.IsEarlyCast ? "[提前]" : (cast.CoveredCheckpointCount >= 2 ? $"[x{cast.CoveredCheckpointCount}]" : (cast.GcdTax > 0 ? "[GCD]" : "      "));
+            Console.WriteLine($"  {cast.CastSec,6:F1}s {tag,-6} {cast.MemberLabel,-8} {cast.SkillName,-14} | {cast.Reason}");
+        }
+
+        return 0;
+    }
+
     private static EncounterProfile ResolveEncounter(string[] args, string defaultKind, int defaultDurationSec)
     {
         var timelineArg = GetArg(args, "--timeline", string.Empty);
@@ -849,6 +1054,26 @@ internal static class Program
         if (HasArg(args, "--duration"))
             profile = profile.WithDurationMs(defaultDurationSec * 1000L);
         return profile;
+    }
+
+    private static string ResolveDamageTimelinePath(string pathOrId)
+    {
+        var direct = Path.IsPathRooted(pathOrId) ? pathOrId : Path.Combine(RepoRoot, pathOrId);
+        if (File.Exists(direct))
+            return direct;
+
+        var clean = pathOrId.EndsWith(".damage.json", StringComparison.OrdinalIgnoreCase)
+            ? pathOrId
+            : $"{pathOrId}.damage.json";
+        var inDamage = Path.Combine(DamageDir, clean);
+        if (File.Exists(inDamage))
+            return inDamage;
+
+        var inEncounters = Path.Combine(EncountersDir, clean);
+        if (File.Exists(inEncounters))
+            return inEncounters;
+
+        throw new FileNotFoundException($"未找到 Boss 伤害时间轴文件或 ID：{pathOrId}");
     }
 
     private static EncounterTimelineDocument LoadTimelineDocument(string pathOrId)
@@ -960,7 +1185,8 @@ internal static class Program
         Console.WriteLine("  suite      [--job <21职业缩写>] [--suite <job>_default] [--adapter <id>] [--opener <name>] [--sks 420] [--live] [--save-exp <name>] [--note <text>] [--json]");
         Console.WriteLine("  diagnose   [--job <21职业缩写>] [--scenario dummy_600|raid_2gcd_600|raid_3gcd_600] [--adapter <id>] [--json]");
         Console.WriteLine("  replay     [--file <fflogs.json>] [--all] [--job <职业>] [--tolerance 120] [--json]");
-        Console.WriteLine("  timeline   list | inspect <path-or-id> | import-cactbot <txt> | import-replay <json> | import-fflogs --report <code> --fight <id> [--json]");
+        Console.WriteLine("  timeline   list | inspect <path-or-id> | import-cactbot <txt> | import-replay <json> | import-fflogs ... | extract-damage ... | inspect-damage <id> | aggregate-damage");
+        Console.WriteLine("  mitigate   --damage <id-or-path> [--timeline <id-or-path>] [--party WAR,DRK,...] [--squishy-hp N] [--tank-hp N] [--out <json>] [--json]");
         Console.WriteLine("  exp        list | feedback | brief [id] | promote <id> [note] | reject <id> <reason> [--json]");
         Console.WriteLine("  live-stats [--endpoint http://127.0.0.1:18777/mcp] [--json]  从卫月 MCP 读取实时面板");
         Console.WriteLine("  extract    <sqpackPath> [outJson]");

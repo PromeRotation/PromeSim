@@ -188,6 +188,36 @@ app.MapPost("/api/experiments/{id}/reject", (string id, ReviewDecisionRequest? r
     }
 });
 
+app.MapGet("/api/mitigation/timelines", (SimApiService svc) => Results.Ok(svc.ListDamageTimelines()));
+
+app.MapGet("/api/mitigation/skills", (SimApiService svc) => Results.Ok(svc.GetMitigationSkills()));
+
+app.MapGet("/api/mitigation/catalog", (SimApiService svc) => Results.Ok(svc.GetUltimateBossSkillCatalog()));
+
+app.MapPost("/api/mitigation/solve", (MitigationSolveRequest req, SimApiService svc) =>
+{
+    try
+    {
+        return Results.Ok(svc.SolveMitigation(req));
+    }
+    catch (Exception ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
+app.MapPost("/api/mitigation/extract-fflogs", async (FflogsDamageExtractRequest req, SimApiService svc, CancellationToken ct) =>
+{
+    try
+    {
+        return Results.Ok(await svc.ExtractFflogsDamageAsync(req, ct));
+    }
+    catch (Exception ex)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
 var listenUrl = Environment.GetEnvironmentVariable("PROMESIM_URL") ?? "http://127.0.0.1:5188";
 if (args.Length == 0 && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")))
 {

@@ -2,6 +2,7 @@ using PromeSim.Core.Benchmark;
 using PromeSim.Core.Diagnostics;
 using PromeSim.Core.Engine;
 using PromeSim.Core.Experiments;
+using PromeSim.Core.Mitigation;
 using PromeSim.Core.Plugins;
 
 namespace PromeSim.Web;
@@ -287,3 +288,46 @@ public sealed record OptimizeResponse(
     int EvaluatedStates,
     double SearchElapsedMs,
     double AcrVsOptimalPct);
+
+public sealed record DamageTimelineSummaryDto(
+    string Id,
+    string Name,
+    int Level,
+    string DutyKey,
+    string DutyName,
+    double DurationSec,
+    int EventCount,
+    IReadOnlyList<string> PartyJobs,
+    string Source);
+
+public sealed record LockedCastDto(string SkillKey, string MemberLabel, double CastSec);
+
+public sealed record TankbusterOverrideDto(int ClusterId, string Strategy);
+
+public sealed record MitigationSolveRequest(
+    string DamageTimelineId,
+    string? EncounterTimelineId = null,
+    List<string>? PartyJobs = null,
+    int? SquishyMaxHp = null,
+    int? TankMaxHp = null,
+    double SafetyMarginPct = 0.15,
+    bool IncludeRaidwides = true,
+    bool IncludeTankbusters = true,
+    bool EnableEarlyCastLookahead = true,
+    List<LockedCastDto>? LockedCasts = null,
+    List<TankbusterOverrideDto>? TankbusterOverrides = null);
+
+public sealed record MitigationDowntimeDto(double StartSec, double EndSec, string Label, string Kind);
+
+public sealed record MitigationPhaseDto(double StartSec, double EndSec, string Name);
+
+public sealed record MitigationSolveResponse(
+    MitigationPlanResult Plan,
+    IReadOnlyList<MitigationDowntimeDto> Downtimes,
+    IReadOnlyList<MitigationPhaseDto> Phases);
+
+public sealed record FflogsDamageExtractRequest(
+    string UrlOrCode,
+    int? FightId = null,
+    string? ApiKey = null,
+    string? CustomId = null);

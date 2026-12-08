@@ -8,6 +8,7 @@ using PromeSim.Core.Drivers;
 using PromeSim.Core.Engine;
 using PromeSim.Core.Experiments;
 using PromeSim.Core.Math;
+using PromeSim.Core.Mitigation;
 using PromeSim.Core.Optimization;
 using PromeSim.Core.Plugins;
 using PromeSim.Core.Replay;
@@ -24,6 +25,8 @@ public sealed class SimApiService
     private readonly string _jobsDataDir;
     private readonly string _suitesDir;
     private readonly string _encountersDir;
+    private readonly string _damageDir;
+    private readonly string _mitigationSkillsPath;
     private readonly string _snapshotPath;
     private readonly string _defaultSqpackPath;
     private readonly ExperimentStore _experimentStore;
@@ -40,6 +43,8 @@ public sealed class SimApiService
         _jobsDataDir = Path.Combine(_repoRoot, "data", "jobs");
         _suitesDir = Path.Combine(_repoRoot, "data", "suites");
         _encountersDir = Path.Combine(_repoRoot, "data", "encounters");
+        _damageDir = Path.Combine(_repoRoot, "data", "damage");
+        _mitigationSkillsPath = Path.Combine(_repoRoot, "data", "mitigation_skills.json");
         _snapshotPath = Path.Combine(_repoRoot, "data", "snapshots", "latest.json");
         _defaultSqpackPath = Environment.GetEnvironmentVariable("PROMESIM_SQPACK_PATH") ?? string.Empty;
         _experimentStore = new ExperimentStore(Path.Combine(_repoRoot, "data", "experiments"));
@@ -944,6 +949,160 @@ public sealed class SimApiService
             Category: "item"));
 
         return list;
+    }
+
+    public IReadOnlyList<DamageTimelineSummaryDto> ListDamageTimelines()
+    {
+        if (!Directory.Exists(_damageDir))
+            return Array.Empty<DamageTimelineSummaryDto>();
+
+        var list = new List<DamageTimelineSummaryDto>();
+        foreach (var file in Directory.GetFiles(_damageDir, "*.damage.json").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var doc = EncounterDamageTimeline.LoadJsonFile(file);
+                var id = string.IsNullOrWhiteSpace(doc.Id)
+                    ? Path.GetFileName(file).Replace(".damage.json", string.Empty, StringComparison.OrdinalIgnoreCase)
+                    : doc.Id;
+                list.Add(new DamageTimelineSummaryDto(
+                    id,
+                    doc.Name,
+                    doc.Level,
+                    doc.DutyKey,
+                    doc.DutyName,
+                    doc.DurationSec,
+                    doc.Events.Count,
+                    doc.PartyJobs.Select(MitigationCatalog.NormalizeJobCode).ToList(),
+                    doc.Source));
+            }
+            catch
+            {
+                // 跳过损坏文件
+            }
+        }
+        return list;
+    }
+
+    public IReadOnlyList<MitigationSkillSpec> GetMitigationSkills()
+    {
+        if (!File.Exists(_mitigationSkillsPath))
+            throw new FileNotFoundException($"未找到减伤技能表：{_mitigationSkillsPath}");
+        return MitigationCatalog.LoadFromFile(_mitigationSkillsPath).Skills;
+    }
+
+    public UltimateBossSkillCatalog GetUltimateBossSkillCatalog()
+    {
+        var catalogPath = Path.Combine(_damageDir, "ultimate_boss_skills.json");
+        if (File.Exists(catalogPath))
+            return UltimateBossSkillCatalog.LoadJsonFile(catalogPath);
+
+        if (!Directory.Exists(_damageDir))
+            return new UltimateBossSkillCatalog();
+
+        var timelines = Directory.GetFiles(_damageDir, "*.damage.json")
+            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
+            .Select(EncounterDamageTimeline.LoadJsonFile)
+            .ToList();
+        return BossSkillCatalogAggregator.BuildFromTimelines(timelines);
+    }
+
+    public MitigationSolveResponse SolveMitigation(MitigationSolveRequest req)
+    {
+        if (string.IsNullOrWhiteSpace(req.DamageTimelineId))
+            throw new ArgumentException("请提供 DamageTimelineId。");
+
+        var safeDamageId = SanitizeTimelineId(req.DamageTimelineId.Replace(".damage.json", string.Empty, StringComparison.OrdinalIgnoreCase));
+        var damagePath = Path.Combine(_damageDir, $"{safeDamageId}.damage.json");
+        if (!File.Exists(damagePath))
+            throw new FileNotFoundException($"未找到 Boss 伤害时间轴：{safeDamageId}");
+
+        var damageTimeline = EncounterDamageTimeline.LoadJsonFile(damagePath);
+
+        EncounterProfile? encounter = null;
+        var encId = !string.IsNullOrWhiteSpace(req.EncounterTimelineId) ? req.EncounterTimelineId : damageTimeline.Id;
+        if (!string.IsNullOrWhiteSpace(encId))
+        {
+            var safeEncId = SanitizeTimelineId(encId);
+            var encPath = Path.Combine(_encountersDir, $"{safeEncId}.json");
+            if (File.Exists(encPath))
+                encounter = EncounterTimelineCodec.ToEncounter(EncounterTimelineCodec.LoadJsonFile(encPath));
+        }
+
+        var catalog = MitigationCatalog.LoadFromFile(_mitigationSkillsPath);
+        var options = new MitigationSolveOptions
+        {
+            PartyJobs = req.PartyJobs is { Count: > 0 } ? req.PartyJobs : null,
+            SquishyMaxHp = req.SquishyMaxHp,
+            TankMaxHp = req.TankMaxHp,
+            SafetyMarginPct = req.SafetyMarginPct,
+            IncludeRaidwides = req.IncludeRaidwides,
+            IncludeTankbusters = req.IncludeTankbusters,
+            EnableEarlyCastLookahead = req.EnableEarlyCastLookahead,
+            LockedCasts = req.LockedCasts?.Select(l => new LockedMitigationCast(l.SkillKey, l.MemberLabel, l.CastSec)).ToList()
+                ?? new List<LockedMitigationCast>(),
+            TankbusterOverrides = req.TankbusterOverrides?.Select(o => new TankbusterClusterOverride(o.ClusterId, o.Strategy)).ToList()
+                ?? new List<TankbusterClusterOverride>(),
+        };
+
+        var plan = MitigationSolver.Solve(damageTimeline, catalog, encounter, options);
+        var downtimes = encounter?.Downtimes
+            .Select(d => new MitigationDowntimeDto(d.StartMs / 1000.0, d.EndMs / 1000.0, d.Label, d.Kind.ToString()))
+            .ToList() ?? new List<MitigationDowntimeDto>();
+        var phases = encounter?.Phases
+            .Select(p => new MitigationPhaseDto(p.StartMs / 1000.0, p.EndMs / 1000.0, p.Name))
+            .ToList() ?? new List<MitigationPhaseDto>();
+
+        return new MitigationSolveResponse(plan, downtimes, phases);
+    }
+
+    public async Task<DamageTimelineSummaryDto> ExtractFflogsDamageAsync(FflogsDamageExtractRequest req, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(req.UrlOrCode))
+            throw new ArgumentException("请输入 FFLogs 报告链接或 Report Code。");
+
+        var (code, parsedFightId) = ParseFflogsUrlOrCode(req.UrlOrCode);
+        var fightId = req.FightId ?? parsedFightId
+            ?? throw new ArgumentException("请提供 Fight ID（或在链接中附带 #fight=数字）。");
+
+        using var client = new FflogsV1Client(string.IsNullOrWhiteSpace(req.ApiKey) ? null : req.ApiKey.Trim());
+        var timeline = await FflogsDamageExtractor.ExtractFromFightAsync(client, code, fightId, ct);
+
+        var defaultId = string.IsNullOrWhiteSpace(timeline.DutyKey)
+            ? $"{code}_{fightId}"
+            : $"{timeline.DutyKey}_{code[..System.Math.Min(4, code.Length)]}_f{fightId}";
+        var id = SanitizeTimelineId(string.IsNullOrWhiteSpace(req.CustomId) ? defaultId : req.CustomId);
+        timeline.Id = id;
+
+        var outPath = Path.Combine(_damageDir, $"{id}.damage.json");
+        EncounterDamageTimeline.SaveJsonFile(timeline, outPath);
+
+        return new DamageTimelineSummaryDto(
+            id,
+            timeline.Name,
+            timeline.Level,
+            timeline.DutyKey,
+            timeline.DutyName,
+            timeline.DurationSec,
+            timeline.Events.Count,
+            timeline.PartyJobs.Select(MitigationCatalog.NormalizeJobCode).ToList(),
+            timeline.Source);
+    }
+
+    private static (string Code, int? FightId) ParseFflogsUrlOrCode(string raw)
+    {
+        var s = raw.Trim();
+        int? fightId = null;
+        var fightMatch = System.Text.RegularExpressions.Regex.Match(s, @"(?:fight=|#)(\d+)");
+        if (fightMatch.Success && int.TryParse(fightMatch.Groups[1].Value, out var f))
+            fightId = f;
+
+        var urlMatch = System.Text.RegularExpressions.Regex.Match(s, @"reports/([A-Za-z0-9]+)");
+        if (urlMatch.Success)
+            return (urlMatch.Groups[1].Value, fightId);
+
+        var codeOnly = s.Split('#', '?')[0].Trim('/');
+        return (codeOnly, fightId);
     }
 
     private static string ResolveRepoRoot()

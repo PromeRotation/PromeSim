@@ -16,6 +16,7 @@ using PromeSim.Core.Drivers;
 using PromeSim.Core.Engine;
 using PromeSim.Core.Experiments;
 using PromeSim.Core.Math;
+using PromeSim.Core.Mitigation;
 using PromeSim.Core.Optimization;
 using PromeSim.Core.Plugins;
 using PromeSim.Core.Replay;
@@ -997,6 +998,370 @@ internal static class Program
             AssertEqual(0.0, zeroPhaseEp, "HP-Lock phase must yield 0 EP");
             var postLockBurst = optLock.BestReport.Timeline.Any(c => c.TimeMs >= 35_000 && c.ActionId is WarJobModule.PrimalRend or WarJobModule.PrimalRuination);
             AssertTrue(postLockBurst, "High-potency finishers should land in active damage phases");
+        });
+
+        Run("FflogsDamageExtractor: Pairs calculateddamage snapshot, separates auto-attacks & classifies Raidwide/Tankbuster", () =>
+        {
+            const long baseTs = 1_000_000;
+            var party = new Dictionary<int, (string Job, bool IsTank)>
+            {
+                [1] = ("Warrior", true),
+                [2] = ("DarkKnight", true),
+                [3] = ("Scholar", false),
+                [4] = ("Astrologian", false),
+                [5] = ("Pictomancer", false),
+                [6] = ("Samurai", false),
+            };
+
+            var rawEvents = new List<System.Text.Json.JsonElement>();
+            // 1. Magic Raidwide hitting 6 targets (snapshot 10.0s, hit 10.8s)
+            foreach (var tid in party.Keys)
+            {
+                rawEvents.Add(System.Text.Json.JsonDocument.Parse(
+                    $$$"""{"type":"calculateddamage","timestamp":{{{baseTs + 10_000}}},"targetID":{{{tid}}},"packetID":500,"ability":{"guid":47783,"name":"Test Raidwide","type":1024}}""").RootElement);
+                rawEvents.Add(System.Text.Json.JsonDocument.Parse(
+                    $$$"""{"type":"damage","timestamp":{{{baseTs + 10_800}}},"targetID":{{{tid}}},"packetID":500,"amount":95000,"absorbed":15000,"unmitigatedAmount":165000,"multiplier":0.67,"ability":{"guid":47783,"name":"Test Raidwide","type":1024}}""").RootElement);
+            }
+
+            // 2. Magic Tankbuster on Tank 1 (snapshot 19.6s, hit 20.4s)
+            rawEvents.Add(System.Text.Json.JsonDocument.Parse(
+                $$$"""{"type":"calculateddamage","timestamp":{{{baseTs + 19_600}}},"targetID":1,"packetID":600,"ability":{"guid":50401,"name":"Test Tankbuster","type":1024}}""").RootElement);
+            rawEvents.Add(System.Text.Json.JsonDocument.Parse(
+                $$$"""{"type":"damage","timestamp":{{{baseTs + 20_400}}},"targetID":1,"packetID":600,"amount":120000,"absorbed":80000,"unmitigatedAmount":980000,"multiplier":0.20,"ability":{"guid":50401,"name":"Test Tankbuster","type":1024}}""").RootElement);
+
+            // 3. 12 Physical Auto-Attacks on Tank 1 (separated into AutoAttacks profile)
+            for (var i = 0; i < 12; i++)
+            {
+                rawEvents.Add(System.Text.Json.JsonDocument.Parse(
+                    $$$"""{"type":"damage","timestamp":{{{baseTs + 3_000 + i * 3_000}}},"targetID":1,"amount":52000,"unmitigatedAmount":85000,"multiplier":0.61,"ability":{"guid":49746,"name":"攻击","type":128}}""").RootElement);
+            }
+
+            var dmgDoc = FflogsDamageExtractor.ExtractFromRawEvents("Dancing Mad", "TEST", 21, 1085, baseTs, baseTs + 120_000, party, rawEvents);
+            AssertEqual(100, dmgDoc.Level, "DMU level");
+            AssertEqual(12, dmgDoc.AutoAttacks.TotalHits, "Auto-attack hits separated");
+            AssertEqual(2, dmgDoc.Events.Count, "Expected 2 mechanic events (Raidwide + Tankbuster)");
+            AssertEqual("Raidwide", dmgDoc.Events[0].Category, "1st event is Raidwide");
+            AssertEqual(10.0, dmgDoc.Events[0].SnapshotSec, "1st event exact snapshot timestamp");
+            AssertEqual(165_000, dmgDoc.Events[0].NonTankRawDamage, "Raidwide NonTankRawDamage");
+            AssertEqual("Tankbuster", dmgDoc.Events[1].Category, "2nd event is Tankbuster");
+            AssertEqual(19.6, dmgDoc.Events[1].SnapshotSec, "Tankbuster exact snapshot timestamp");
+            AssertEqual(980_000, dmgDoc.Events[1].TankRawDamage, "Tankbuster TankRawDamage");
+        });
+
+        Run("MitigationCatalog: Load data/mitigation_skills.json, 21-job normalization & level sync", () =>
+        {
+            var skillsPath = Path.Combine(root, "data", "mitigation_skills.json");
+            var catalog = MitigationCatalog.LoadFromFile(skillsPath);
+            AssertTrue(catalog.Skills.Count >= 80, $"Expected >= 80 skills, got {catalog.Skills.Count}");
+            AssertEqual("AST", MitigationCatalog.NormalizeJobCode("Astrologian"), "Astrologian -> AST");
+            AssertEqual("DRK", MitigationCatalog.NormalizeJobCode("DarkKnight"), "DarkKnight -> DRK");
+
+            AssertTrue(catalog.TryGetSkill("sge_pneuma", out var pneuma) && pneuma.ActionId == 24318u, "SGE Pneuma must use verified ActionId 24318");
+
+            var warSlot = new PartyMemberSlot(0, "WAR", "Tank", "MT(WAR)");
+            var lv70Skills = catalog.GetSkillsForMember(warSlot, 70);
+            AssertTrue(lv70Skills.Any(s => s.Key == "war_vengeance"), "Lv70 WAR should have Vengeance");
+            AssertTrue(lv70Skills.Any(s => s.Key == "war_raw_intuition"), "Lv70 WAR should have Raw Intuition");
+            AssertTrue(lv70Skills.Any(s => s.Key == "tank_reprisal_lv22" && s.DurationSec == 10.0), "Lv70 Tank should have 10s Reprisal");
+            AssertTrue(!lv70Skills.Any(s => s.Key == "war_damnation"), "Lv70 WAR must not have Lv92 Damnation");
+
+            var lv100Skills = catalog.GetSkillsForMember(warSlot, 100);
+            AssertTrue(lv100Skills.Any(s => s.Key == "war_damnation"), "Lv100 WAR should have Damnation");
+            AssertTrue(lv100Skills.Any(s => s.Key == "war_bloodwhetting"), "Lv100 WAR should have Bloodwhetting");
+            AssertTrue(lv100Skills.Any(s => s.Key == "tank_reprisal" && s.DurationSec == 15.0), "Lv100 Tank should have 15s Reprisal");
+            AssertTrue(!lv100Skills.Any(s => s.Key == "war_vengeance"), "Lv100 WAR must replace Vengeance with Damnation");
+        });
+
+        Run("MitigationSolver: Multi-wave Double-Dip & Early-Cast CD lookahead", () =>
+        {
+            var catalog = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var timeline = new EncounterDamageTimeline
+            {
+                Id = "syn_early_dip",
+                Name = "Synthetic Early-Cast & Double-Dip",
+                Level = 100,
+                DurationSec = 130.0,
+                PartyJobs = ["BRD", "WHM"],
+                Events =
+                [
+                    new BossDamageEvent
+                    {
+                        SnapshotSec = 20.0,
+                        HitSec = 20.8,
+                        AbilityId = 1,
+                        AbilityName = "Wave A",
+                        DamageType = nameof(DamageAttribute.Magic),
+                        Category = nameof(BossDamageCategory.Raidwide),
+                        HitCount = 1,
+                        UniqueTargets = 1,
+                        NonTankTargets = 1,
+                        NonTankRawDamage = 195_000,
+                    },
+                    new BossDamageEvent
+                    {
+                        SnapshotSec = 29.0,
+                        HitSec = 29.8,
+                        AbilityId = 2,
+                        AbilityName = "Wave B",
+                        DamageType = nameof(DamageAttribute.Magic),
+                        Category = nameof(BossDamageCategory.Raidwide),
+                        HitCount = 1,
+                        UniqueTargets = 1,
+                        NonTankTargets = 1,
+                        NonTankRawDamage = 195_000,
+                    },
+                    new BossDamageEvent
+                    {
+                        SnapshotSec = 106.0,
+                        HitSec = 106.8,
+                        AbilityId = 3,
+                        AbilityName = "Wave C",
+                        DamageType = nameof(DamageAttribute.Magic),
+                        Category = nameof(BossDamageCategory.Raidwide),
+                        HitCount = 1,
+                        UniqueTargets = 1,
+                        NonTankTargets = 1,
+                        NonTankRawDamage = 205_000,
+                    },
+                ],
+            };
+
+            var res = MitigationSolver.Solve(timeline, catalog, null, new MitigationSolveOptions
+            {
+                PartyJobs = ["BRD", "WHM"],
+                SquishyMaxHp = 210_000,
+                SafetyMarginPct = 0.15,
+            });
+
+            var firstTroub = res.Casts.FirstOrDefault(c => c.SkillKey == "brd_troubadour" && c.CastSec < 30.0);
+            AssertTrue(firstTroub != null, "Expected Troubadour cast before 30s");
+            AssertTrue(firstTroub!.CoveredCheckpointCount >= 2, $"Expected Troubadour to double-dip Wave A + B, covered={firstTroub.CoveredCheckpointCount}");
+            AssertTrue(firstTroub.CastSec <= 16.05, $"Expected early Troubadour <= 16.0s for 106s Wave C (90s CD), actual={firstTroub.CastSec:F2}s");
+            AssertTrue(res.Casts.Any(c => c.SkillKey == "brd_troubadour" && c.CastSec >= 100.0 && c.CastSec <= 106.0), "Expected 2nd Troubadour on 106s Wave C");
+            AssertEqual(0, res.Summary.RaidLethalCount, "All 3 waves must survive");
+        });
+
+        Run("MitigationSolver: StackGroup deduplication & Downtime target-debuff exclusion", () =>
+        {
+            var catalog = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var timeline = new EncounterDamageTimeline
+            {
+                Id = "syn_stack_dt",
+                Name = "Synthetic StackGroup + Downtime",
+                Level = 100,
+                DurationSec = 90.0,
+                PartyJobs = ["WAR", "DRK"],
+                Events =
+                [
+                    new BossDamageEvent
+                    {
+                        SnapshotSec = 25.0,
+                        HitSec = 25.8,
+                        AbilityId = 10,
+                        AbilityName = "Post-Downtime Hit",
+                        DamageType = nameof(DamageAttribute.Magic),
+                        Category = nameof(BossDamageCategory.Raidwide),
+                        HitCount = 6,
+                        UniqueTargets = 6,
+                        NonTankTargets = 6,
+                        NonTankRawDamage = 195_000,
+                    },
+                ],
+            };
+
+            var enc = new EncounterProfile
+            {
+                DurationMs = 90_000,
+                Downtimes = [new DowntimeWindow(10_000, 23_000, "Boss Jump", DowntimeKind.Untargetable)],
+            };
+
+            var res = MitigationSolver.Solve(timeline, catalog, enc, new MitigationSolveOptions
+            {
+                PartyJobs = ["WAR", "DRK"],
+                SquishyMaxHp = 210_000,
+                SafetyMarginPct = 0.15,
+            });
+
+            var reprisals = res.Casts.Where(c => c.SkillKey == "tank_reprisal").ToList();
+            AssertTrue(reprisals.Count <= 1, $"Two tanks must not stack Reprisal on the same wave, got {reprisals.Count}");
+            foreach (var rep in reprisals)
+            {
+                AssertTrue(rep.CastSec < 10.0 || rep.CastSec >= 23.0, $"Target debuff Reprisal must not be cast during downtime [10,23), got {rep.CastSec:F2}s");
+            }
+        });
+
+        Run("MitigationSolver: Real DMU (dmu_nl8j_f21) end-to-end survival & performance", () =>
+        {
+            var dmgPath = Path.Combine(root, "data", "damage", "dmu_nl8j_f21.damage.json");
+            var encPath = Path.Combine(root, "data", "encounters", "dmu_nl8j_f21.json");
+            var skillsPath = Path.Combine(root, "data", "mitigation_skills.json");
+
+            var dmg = EncounterDamageTimeline.LoadJsonFile(dmgPath);
+            var enc = EncounterTimelineCodec.ToEncounter(EncounterTimelineCodec.LoadJsonFile(encPath));
+            var catalog = MitigationCatalog.LoadFromFile(skillsPath);
+
+            var res = MitigationSolver.Solve(dmg, catalog, enc);
+            AssertTrue(res.Summary.ElapsedMs < 1500.0, $"Solver should be fast (<1500ms), got {res.Summary.ElapsedMs:F1}ms");
+            AssertEqual(0, res.Summary.RaidLethalCount, $"DMU raid must have 0 lethal waves, got {res.Summary.RaidLethalCount}");
+            AssertTrue(res.Summary.TankLethalCount <= 1, $"DMU tankbusters should have <= 1 lethal wave, got {res.Summary.TankLethalCount}");
+            AssertTrue(res.Summary.MultiWaveDoubleDipCount > 0, "Expected multi-wave double-dip casts in DMU");
+
+            var forsaken236 = res.Checkpoints.FirstOrDefault(c => c.Line == "Raid" && System.Math.Abs(c.SnapshotSec - 236.6) < 0.5);
+            AssertTrue(forsaken236 != null, "Expected 236.6s Forsaken checkpoint");
+            AssertEqual("Safe", forsaken236!.Status, $"236.6s Forsaken must be Safe, got {forsaken236.Status}");
+        });
+
+        Run("BossSkillCatalogAggregator: Cross-log union, partial/RNG detection & 7-Ultimate catalog integrity", () =>
+        {
+            var syn1 = new EncounterDamageTimeline
+            {
+                Id = "syn_a", DutyKey = "ucob", DutyName = "Test", Level = 70, DurationSec = 600,
+                Events =
+                [
+                    new BossDamageEvent { SnapshotSec = 10, HitSec = 10.8, AbilityId = 1, AbilityName = "Shared AOE", NonTankRawDamage = 12000 },
+                ],
+            };
+            var syn2 = new EncounterDamageTimeline
+            {
+                Id = "syn_b", DutyKey = "ucob", DutyName = "Test", Level = 70, DurationSec = 650,
+                Events =
+                [
+                    new BossDamageEvent { SnapshotSec = 10, HitSec = 10.8, AbilityId = 1, AbilityName = "Shared AOE", NonTankRawDamage = 12500 },
+                    new BossDamageEvent { SnapshotSec = 620, HitSec = 620.8, AbilityId = 2, AbilityName = "Slow Kill Enrage", NonTankRawDamage = 18000 },
+                ],
+            };
+            var synCat = BossSkillCatalogAggregator.BuildFromTimelines([syn1, syn2]);
+            AssertEqual(1, synCat.Duties.Count, "Single duty group");
+            AssertEqual(2, synCat.Duties[0].TotalUniqueSkills, "Union of 2 skills");
+            AssertEqual(1, synCat.Duties[0].PartialOrRngSkillsCount, "1 partial/slow-kill skill");
+            AssertEqual("syn_b", synCat.Duties[0].RecommendedLogId, "Most complete log recommended");
+            AssertTrue(synCat.Duties[0].MissingSkillsByLog["syn_a"].Contains("Slow Kill Enrage"), "Missing skill tracked per log");
+
+            var catPath = Path.Combine(root, "data", "damage", "ultimate_boss_skills.json");
+            AssertTrue(File.Exists(catPath), "ultimate_boss_skills.json must exist");
+            var realCat = UltimateBossSkillCatalog.LoadJsonFile(catPath);
+            AssertEqual(7, realCat.Duties.Count, "Expected all 7 Ultimates in catalog");
+            foreach (var d in realCat.Duties)
+            {
+                AssertEqual(4, d.LogCount, $"{d.DutyKey} should have 4 clear logs");
+                AssertTrue(d.TotalUniqueSkills >= 30, $"{d.DutyKey} should have >=30 unique skills, got {d.TotalUniqueSkills}");
+            }
+        });
+
+        Run("MitigationSolver: Tankbuster strategies (MtInvuln, SwapMtFirst, SwapStFirst, BothMit)", () =>
+        {
+            var catalog = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var timeline = new EncounterDamageTimeline
+            {
+                Id = "syn_tb_strat",
+                Name = "Synthetic 2-Hit Tankbuster",
+                Level = 100,
+                DurationSec = 60.0,
+                PartyJobs = ["DRK", "WAR", "AST"],
+                Events =
+                [
+                    new BossDamageEvent
+                    {
+                        SnapshotSec = 16.0,
+                        HitSec = 16.8,
+                        AbilityId = 101,
+                        AbilityName = "Dual Cleave",
+                        DamageType = nameof(DamageAttribute.Physical),
+                        Category = nameof(BossDamageCategory.Tankbuster),
+                        HitCount = 1,
+                        UniqueTargets = 1,
+                        TankTargets = 1,
+                        TankRawDamage = 550_000,
+                    },
+                    new BossDamageEvent
+                    {
+                        SnapshotSec = 19.2,
+                        HitSec = 20.0,
+                        AbilityId = 101,
+                        AbilityName = "Dual Cleave",
+                        DamageType = nameof(DamageAttribute.Physical),
+                        Category = nameof(BossDamageCategory.Tankbuster),
+                        HitCount = 1,
+                        UniqueTargets = 1,
+                        TankTargets = 1,
+                        TankRawDamage = 550_000,
+                    },
+                ],
+            };
+
+            // 1. MtInvuln: both hits assigned to MT(DRK), MT uses Living Dead, 0 ST personal mits
+            var invulnRes = MitigationSolver.Solve(timeline, catalog, null, new MitigationSolveOptions
+            {
+                PartyJobs = ["DRK", "WAR", "AST"],
+                TankbusterOverrides = [new TankbusterClusterOverride(1, nameof(TankbusterStrategy.MtInvuln))],
+            });
+            var invulnTbs = invulnRes.Checkpoints.Where(c => c.Line == "Tank").ToList();
+            AssertEqual(2, invulnTbs.Count, "MtInvuln has 2 tank hits");
+            AssertTrue(invulnTbs.All(t => t.TankAssignee == "MT(DRK)"), "MtInvuln assigns both hits to MT(DRK)");
+            AssertTrue(invulnRes.Casts.Any(c => c.SkillKey == "drk_living_dead"), "MtInvuln schedules Living Dead");
+            AssertEqual(0, invulnRes.Summary.TankLethalCount, "MtInvuln 0 lethal");
+
+            // 2. SwapMtFirst: hit 1 -> MT(DRK), hit 2 -> ST(WAR), no invulns
+            var swapMtRes = MitigationSolver.Solve(timeline, catalog, null, new MitigationSolveOptions
+            {
+                PartyJobs = ["DRK", "WAR", "AST"],
+                TankbusterOverrides = [new TankbusterClusterOverride(1, nameof(TankbusterStrategy.SwapMtFirst))],
+            });
+            var swapMtTbs = swapMtRes.Checkpoints.Where(c => c.Line == "Tank").OrderBy(c => c.SnapshotSec).ToList();
+            AssertEqual("MT(DRK)", swapMtTbs[0].TankAssignee, "SwapMtFirst hit 1 -> MT(DRK)");
+            AssertEqual("ST(WAR)", swapMtTbs[1].TankAssignee, "SwapMtFirst hit 2 -> ST(WAR)");
+            AssertTrue(!swapMtRes.Casts.Any(c => c.Category == "TankInvuln"), "SwapMtFirst must not use Invuln");
+            AssertEqual(0, swapMtRes.Summary.TankLethalCount, "SwapMtFirst 0 lethal");
+
+            // 3. SwapStFirst: hit 1 -> ST(WAR), hit 2 -> MT(DRK), no invulns
+            var swapStRes = MitigationSolver.Solve(timeline, catalog, null, new MitigationSolveOptions
+            {
+                PartyJobs = ["DRK", "WAR", "AST"],
+                TankbusterOverrides = [new TankbusterClusterOverride(1, nameof(TankbusterStrategy.SwapStFirst))],
+            });
+            var swapStTbs = swapStRes.Checkpoints.Where(c => c.Line == "Tank").OrderBy(c => c.SnapshotSec).ToList();
+            AssertEqual("ST(WAR)", swapStTbs[0].TankAssignee, "SwapStFirst hit 1 -> ST(WAR)");
+            AssertEqual("MT(DRK)", swapStTbs[1].TankAssignee, "SwapStFirst hit 2 -> MT(DRK)");
+            AssertTrue(!swapStRes.Casts.Any(c => c.Category == "TankInvuln"), "SwapStFirst must not use Invuln");
+            AssertEqual(0, swapStRes.Summary.TankLethalCount, "SwapStFirst 0 lethal");
+
+            // 4. BothMit: 4 tank checkpoints (MT+ST on each hit)
+            var bothRes = MitigationSolver.Solve(timeline, catalog, null, new MitigationSolveOptions
+            {
+                PartyJobs = ["DRK", "WAR", "AST"],
+                TankbusterOverrides = [new TankbusterClusterOverride(1, nameof(TankbusterStrategy.BothMit))],
+            });
+            AssertEqual(4, bothRes.Checkpoints.Count(c => c.Line == "Tank"), "BothMit emits MT+ST for both hits");
+            AssertTrue(!bothRes.Casts.Any(c => c.Category == "TankInvuln"), "BothMit must not use Invuln");
+            AssertEqual(0, bothRes.Summary.TankLethalCount, "BothMit 0 lethal");
+        });
+
+        Run("MitigationSolver: Auto Tank LB3, BothInvuln & FFLogs raw calibration (all 7 recommended Ultimate clears = 0 Lethal)", () =>
+        {
+            var skills = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var bossCat = UltimateBossSkillCatalog.LoadJsonFile(Path.Combine(root, "data", "damage", "ultimate_boss_skills.json"));
+
+            foreach (var duty in bossCat.Duties)
+            {
+                var dmgPath = Path.Combine(root, "data", "damage", $"{duty.RecommendedLogId}.damage.json");
+                var encPath = Path.Combine(root, "data", "encounters", $"{duty.RecommendedLogId}.json");
+                var dmg = EncounterDamageTimeline.LoadJsonFile(dmgPath);
+                var enc = File.Exists(encPath) ? EncounterTimelineCodec.ToEncounter(EncounterTimelineCodec.LoadJsonFile(encPath)) : null;
+
+                var res = MitigationSolver.Solve(dmg, skills, enc);
+                AssertEqual(0, res.Summary.RaidLethalCount, $"{duty.DutyKey} ({duty.RecommendedLogId}) Raid must have 0 lethal, got {res.Summary.RaidLethalCount}");
+                AssertEqual(0, res.Summary.TankLethalCount, $"{duty.DutyKey} ({duty.RecommendedLogId}) Tank must have 0 lethal, got {res.Summary.TankLethalCount}");
+
+                if (duty.DutyKey == "fru")
+                {
+                    AssertTrue(res.Casts.Any(c => c.SkillKey == "tank_lb3"), "FRU should auto-schedule Tank LB3 for Pandora's Box");
+                }
+                if (duty.DutyKey == "dmu")
+                {
+                    var forsaken = res.Checkpoints.FirstOrDefault(c => c.Line == "Raid" && c.Label.Contains("Forsaken") && c.RawDamage >= 400_000);
+                    AssertTrue(forsaken != null && forsaken.EffectiveRawDamage == forsaken.RawDamage, "Genuine heavy DMU Forsaken must NOT be watered down");
+                }
+            }
         });
 
         Console.WriteLine($"\n=== PUBLIC TEST SUMMARY: {_passed} passed, {_failed} failed, {_skipped} skipped ===");
