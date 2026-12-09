@@ -1364,6 +1364,213 @@ internal static class Program
             }
         });
 
+        Run("39. FflogsDamageExtractor pairs applydebuff + removedebuff on tankbusters and ignores Damage Down", () =>
+        {
+            var party = new Dictionary<int, (string Job, bool IsTank)>
+            {
+                [10] = ("Warrior", true),
+                [20] = ("DarkKnight", true),
+                [30] = ("Astrologian", false),
+            };
+            using var dmgDoc = System.Text.Json.JsonDocument.Parse("""
+            [
+              { "type": "calculateddamage", "timestamp": 10000, "targetID": 10, "packetID": 1, "ability": { "guid": 9001, "name": "Thunder III", "type": 1024 } },
+              { "type": "damage", "timestamp": 10800, "targetID": 10, "packetID": 1, "ability": { "guid": 9001, "name": "Thunder III", "type": 1024 }, "amount": 140000, "unmitigatedAmount": 540000, "multiplier": 0.5 }
+            ]
+            """);
+            using var debuffDoc = System.Text.Json.JsonDocument.Parse("""
+            [
+              { "type": "applydebuff", "timestamp": 10850, "targetID": 10, "ability": { "guid": 1002911, "name": "Damage Down" } },
+              { "type": "applydebuff", "timestamp": 10900, "targetID": 10, "ability": { "guid": 1002998, "name": "Lightning Resistance Down II" } },
+              { "type": "removedebuff", "timestamp": 14900, "targetID": 10, "ability": { "guid": 1002998, "name": "Lightning Resistance Down II" } },
+              { "type": "applydebuff", "timestamp": 10920, "targetID": 10, "ability": { "guid": 1000811, "name": "死而不僵" } }
+            ]
+            """);
+            var dmgEvents = dmgDoc.RootElement.EnumerateArray().Select(e => e.Clone()).ToList();
+            var debEvents = debuffDoc.RootElement.EnumerateArray().Select(e => e.Clone()).ToList();
+            var tl = FflogsDamageExtractor.ExtractFromRawEvents("Test", "TEST1", 1, 0, 0, 60_000, party, dmgEvents, debEvents);
+            AssertEqual(1, tl.Events.Count, "Expected 1 TB event");
+            var ev = tl.Events[0];
+            AssertTrue(ev.InflictsTankVuln, "Expected InflictsTankVuln = true");
+            AssertEqual("Magic", ev.TankVulnType, "Lightning Resistance Down II should map to Magic");
+            AssertEqual("Lightning Resistance Down II", ev.TankVulnName, "Exact debuff name");
+            AssertEqual(4.0, ev.TankVulnDurationSec, "Expected 4.0s duration");
+            AssertEqual(1, ev.PrimaryTankSlot, "Expected tank slot 1");
+        });
+
+        Run("40. MitigationSolver mandatory tank-swap on 2-hit vuln TB when invulns are on CD", () =>
+        {
+            var skills = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var tl = new EncounterDamageTimeline
+            {
+                Id = "vuln_swap_test",
+                Name = "Vuln Swap Test",
+                Level = 100,
+                DurationSec = 180,
+                PartyJobs = new List<string> { "WAR", "DRK", "AST", "SCH", "SAM", "RPR", "BRD", "PCT" },
+                Events = new List<BossDamageEvent>
+                {
+                    // Cluster 1 consumes WAR invuln (>1.85x HP), Cluster 2 consumes DRK invuln (>1.85x HP)
+                    new() { SnapshotSec = 20, HitSec = 20.8, AbilityName = "Heavy1", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 900_000 },
+                    new() { SnapshotSec = 23, HitSec = 23.8, AbilityName = "Heavy1", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 900_000 },
+                    new() { SnapshotSec = 60, HitSec = 60.8, AbilityName = "Heavy2", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 900_000 },
+                    new() { SnapshotSec = 63, HitSec = 63.8, AbilityName = "Heavy2", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 900_000 },
+                    // Cluster 3: both invulns on CD, InflictsTankVuln=true (4s Magic) -> MUST swap!
+                    new() { SnapshotSec = 100, HitSec = 100.8, AbilityName = "Thunder III", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 480_000, InflictsTankVuln = true, TankVulnType = "Magic", TankVulnName = "Lightning Resistance Down II", TankVulnDurationSec = 4.0 },
+                    new() { SnapshotSec = 103, HitSec = 103.8, AbilityName = "Thunder III", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 480_000, InflictsTankVuln = true, TankVulnType = "Magic", TankVulnName = "Lightning Resistance Down II", TankVulnDurationSec = 4.0 },
+                }
+            };
+            var res = MitigationSolver.Solve(tl, skills);
+            AssertEqual(0, res.Summary.TankLethalCount, "Mandatory swap should yield 0 tank lethal");
+            var cl3 = res.TankClusters.First(c => c.ClusterId == 3);
+            AssertTrue(cl3.RequiresSwapOrInvuln, "Cluster 3 must require swap or invuln");
+            AssertTrue(cl3.AppliedStrategy is "SwapMtFirst" or "SwapStFirst", $"Expected Swap strategy when invulns on CD, got {cl3.AppliedStrategy}");
+            var cl3Hits = res.Checkpoints.Where(c => c.Line == "Tank" && c.TankClusterId == 3).OrderBy(c => c.HitSec).ToList();
+            AssertEqual(2, cl3Hits.Count, "Cluster 3 should have 2 hits");
+            AssertTrue(cl3Hits[0].TankAssignee != cl3Hits[1].TankAssignee, "Hit 1 and Hit 2 must hit different tanks");
+            AssertTrue(cl3Hits.All(h => !h.IsVulnViolation), "Expected 0 vuln violations");
+        });
+
+        Run("41. MitigationSolver manual MtMit override on 2-hit vuln TB flags Lethal vuln violation", () =>
+        {
+            var skills = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var tl = new EncounterDamageTimeline
+            {
+                Id = "vuln_violation_test",
+                Name = "Vuln Violation Test",
+                Level = 100,
+                DurationSec = 60,
+                PartyJobs = new List<string> { "WAR", "DRK", "AST", "SCH", "SAM", "RPR", "BRD", "PCT" },
+                Events = new List<BossDamageEvent>
+                {
+                    new() { SnapshotSec = 20, HitSec = 20.8, AbilityName = "Thunder III", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 420_000, InflictsTankVuln = true, TankVulnType = "Magic", TankVulnName = "Lightning Resistance Down II", TankVulnDurationSec = 4.0 },
+                    new() { SnapshotSec = 23, HitSec = 23.8, AbilityName = "Thunder III", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 420_000, InflictsTankVuln = true, TankVulnType = "Magic", TankVulnName = "Lightning Resistance Down II", TankVulnDurationSec = 4.0 },
+                }
+            };
+            var opts = new MitigationSolveOptions
+            {
+                TankbusterOverrides = new List<TankbusterClusterOverride> { new(1, nameof(TankbusterStrategy.MtMit)) }
+            };
+            var res = MitigationSolver.Solve(tl, skills, options: opts);
+            var hits = res.Checkpoints.Where(c => c.Line == "Tank").OrderBy(c => c.HitSec).ToList();
+            AssertEqual(2, hits.Count, "2 hits");
+            AssertTrue(!hits[0].IsVulnViolation, "Hit 1 has no prior vuln");
+            AssertTrue(hits[1].IsVulnViolation && hits[1].Status == "Lethal", "Hit 2 under MtMit must be flagged Lethal vuln violation");
+        });
+
+        Run("42. MitigationSolver handles 15s vuln + 3 follow-ups and cross-cluster vuln routing", () =>
+        {
+            var skills = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var tl = new EncounterDamageTimeline
+            {
+                Id = "dsr_style_vuln_test",
+                Name = "DSR Style Vuln Test",
+                Level = 90,
+                DurationSec = 120,
+                PartyJobs = new List<string> { "WAR", "DRK", "AST", "SCH", "SAM", "RPR", "BRD", "PCT" },
+                Events = new List<BossDamageEvent>
+                {
+                    // Cluster 1: Heavenly Heel (15s Physical vuln) + 3x Ascalon's Might (Physical)
+                    new() { SnapshotSec = 20, HitSec = 20.8, AbilityName = "Heavenly Heel", DamageType = "Physical", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 185_000, InflictsTankVuln = true, TankVulnType = "Physical", TankVulnName = "Slashing Resistance Down", TankVulnDurationSec = 15.0 },
+                    new() { SnapshotSec = 23, HitSec = 23.8, AbilityName = "Ascalon's Might", DamageType = "Physical", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 165_000 },
+                    new() { SnapshotSec = 25, HitSec = 25.8, AbilityName = "Ascalon's Might", DamageType = "Physical", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 165_000 },
+                    new() { SnapshotSec = 27, HitSec = 27.8, AbilityName = "Ascalon's Might", DamageType = "Physical", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 165_000 },
+                    // Cluster 2: at 40s (MT vuln expired at 35.8s, clean) + cross-cluster test with 30s vuln at 50s -> 70s single hit
+                    new() { SnapshotSec = 50, HitSec = 50.8, AbilityName = "Long Vuln Buster", DamageType = "Physical", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 180_000, InflictsTankVuln = true, TankVulnType = "Physical", TankVulnName = "Physical Vulnerability Up", TankVulnDurationSec = 30.0 },
+                    new() { SnapshotSec = 70, HitSec = 70.8, AbilityName = "Followup Single Buster", DamageType = "Physical", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 180_000 },
+                }
+            };
+            var opts = new MitigationSolveOptions
+            {
+                TankbusterOverrides = new List<TankbusterClusterOverride> { new(1, nameof(TankbusterStrategy.SwapMtFirst)) }
+            };
+            var res = MitigationSolver.Solve(tl, skills, options: opts);
+            var cl1Hits = res.Checkpoints.Where(c => c.Line == "Tank" && c.TankClusterId == 1).OrderBy(c => c.HitSec).ToList();
+            AssertEqual(4, cl1Hits.Count, "Cluster 1 has 4 hits");
+            AssertTrue(cl1Hits[0].TankAssignee != cl1Hits[1].TankAssignee, "ST must take Ascalon #1");
+            AssertEqual(cl1Hits[1].TankAssignee, cl1Hits[2].TankAssignee, "ST must keep Ascalon #2 while MT still has 15s vuln");
+            AssertEqual(cl1Hits[1].TankAssignee, cl1Hits[3].TankAssignee, "ST must keep Ascalon #3 while MT still has 15s vuln");
+            AssertTrue(res.Checkpoints.Where(c => c.Line == "Tank").All(h => !h.IsVulnViolation), "Cross-cluster routing must avoid all vuln violations");
+        });
+
+        Run("43. Continuous Tank HP & consumable shield tracking on 3-hit Hyperdrive-style sequence", () =>
+        {
+            var skills = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            // 仅 WAR + GNB + SAM/RPR/BRD/PCT (无治疗单奶/单盾)，强制 GNB 硬吃 3 连击，验证血量连续掉血且单盾不重复吸收
+            var noHealTl = new EncounterDamageTimeline
+            {
+                Id = "continuous_tank_hp_test",
+                Name = "Continuous Tank HP Test",
+                Level = 100,
+                DurationSec = 60,
+                PartyJobs = new List<string> { "WAR", "GNB", "SAM", "RPR", "BRD", "PCT" },
+                Events = new List<BossDamageEvent>
+                {
+                    new() { SnapshotSec = 20.0, HitSec = 20.8, AbilityName = "Hyperdrive", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 320_000 },
+                    new() { SnapshotSec = 22.1, HitSec = 22.9, AbilityName = "Hyperdrive", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 320_000 },
+                    new() { SnapshotSec = 24.2, HitSec = 25.0, AbilityName = "Hyperdrive", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 320_000 },
+                }
+            };
+            var stMitRes = MitigationSolver.Solve(noHealTl, skills, options: new MitigationSolveOptions
+            {
+                TankbusterOverrides = new List<TankbusterClusterOverride> { new(1, nameof(TankbusterStrategy.StMit)) }
+            });
+            var hits = stMitRes.Checkpoints.Where(c => c.Line == "Tank").OrderBy(c => c.HitSec).ToList();
+            AssertEqual(3, hits.Count, "Expected 3 hits");
+            AssertTrue(hits[0].HpBefore == stMitRes.Summary.TankMaxHp, "Hit 1 starts at full HP");
+            AssertTrue(hits[1].HpBefore < stMitRes.Summary.TankMaxHp, $"Hit 2 must NOT reset to full HP (got {hits[1].HpBefore} vs max {stMitRes.Summary.TankMaxHp})");
+            AssertTrue(hits[2].HpBefore < stMitRes.Summary.TankMaxHp, $"Hit 3 must NOT reset to full HP (got {hits[2].HpBefore} vs max {stMitRes.Summary.TankMaxHp})");
+            // 大星云 16% 盾只应被 Hit 1 一次性消耗完，Hit 2 不应再次白嫖完整护盾
+            AssertTrue(hits[0].ShieldAbsorbed > 0 && hits[1].ShieldAbsorbed == 0, $"One-shot shield must be consumed on Hit 1 (h0={hits[0].ShieldAbsorbed}, h1={hits[1].ShieldAbsorbed})");
+
+            // 完整 8 人阵容下 Auto 应对高总量 3 连击自动安全通关（无敌或叠减伤+段间抬血）
+            var fullTl = new EncounterDamageTimeline
+            {
+                Id = "continuous_tank_hp_full_test",
+                Name = "Continuous Tank HP Full Party",
+                Level = 100,
+                DurationSec = 60,
+                PartyJobs = new List<string> { "WAR", "GNB", "WHM", "SCH", "SAM", "RPR", "BRD", "PCT" },
+                Events = new List<BossDamageEvent>
+                {
+                    new() { SnapshotSec = 20.0, HitSec = 20.8, AbilityName = "Hyperdrive", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 550_000 },
+                    new() { SnapshotSec = 22.1, HitSec = 22.9, AbilityName = "Hyperdrive", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 550_000 },
+                    new() { SnapshotSec = 24.2, HitSec = 25.0, AbilityName = "Hyperdrive", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 550_000 },
+                }
+            };
+            var fullRes = MitigationSolver.Solve(fullTl, skills);
+            AssertEqual(0, fullRes.Summary.TankLethalCount, "Full party Auto must survive 3-hit Hyperdrive");
+        });
+
+        Run("44. Multi-hit Invuln keeps Hit 2 HpBefore=1 and schedules post-Invuln heal after final hit", () =>
+        {
+            var skills = MitigationCatalog.LoadFromFile(Path.Combine(root, "data", "mitigation_skills.json"));
+            var tl = new EncounterDamageTimeline
+            {
+                Id = "multi_invuln_heal_timing",
+                Name = "Multi Invuln Heal Timing",
+                Level = 100,
+                DurationSec = 60,
+                PartyJobs = new List<string> { "DRK", "GNB", "WHM", "SCH", "SAM", "RPR", "BRD", "PCT" },
+                Events = new List<BossDamageEvent>
+                {
+                    new() { SnapshotSec = 16.1, HitSec = 16.9, AbilityName = "Revolting Ruin III", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 880_000 },
+                    new() { SnapshotSec = 19.3, HitSec = 20.1, AbilityName = "Revolting Ruin III", DamageType = "Magic", Category = "Tankbuster", HitCount = 1, UniqueTargets = 1, TankTargets = 1, TankRawDamage = 910_000 },
+                }
+            };
+            var res = MitigationSolver.Solve(tl, skills, options: new MitigationSolveOptions
+            {
+                TankbusterOverrides = new List<TankbusterClusterOverride> { new(1, nameof(TankbusterStrategy.MtInvuln)) }
+            });
+            var hits = res.Checkpoints.Where(c => c.Line == "Tank").OrderBy(c => c.HitSec).ToList();
+            AssertEqual(2, hits.Count, "Expected 2 hits");
+            AssertEqual(1, hits[0].HpAfter, "Hit 1 invuln leaves 1 HP");
+            AssertTrue(hits[1].HpBefore < res.Summary.TankMaxHp && hits[1].HpBefore < 25_000, $"Hit 2 must NOT reset to full HP (got {hits[1].HpBefore})");
+            var postInvulnHeals = res.Casts.Where(c => c.Reason.Contains("无敌后单保抬血")).ToList();
+            AssertEqual(1, postInvulnHeals.Count, "Should schedule post-invuln heal once after final hit");
+            AssertTrue(postInvulnHeals[0].CastSec >= hits[1].HitSec, $"Post-invuln heal must be after Hit 2 ({hits[1].HitSec}s), got {postInvulnHeals[0].CastSec}s");
+        });
+
         Console.WriteLine($"\n=== PUBLIC TEST SUMMARY: {_passed} passed, {_failed} failed, {_skipped} skipped ===");
         return _failed == 0 ? 0 : 1;
     }

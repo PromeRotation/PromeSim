@@ -39,7 +39,12 @@
       "tankRawDamage": 22644,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 7.04,
@@ -56,7 +61,12 @@
       "tankRawDamage": 41415,
       "observedActualDamage": 18771,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 15.2,
@@ -73,7 +83,12 @@
       "tankRawDamage": 80522,
       "observedActualDamage": 11258,
       "observedMultiplier": 0.52,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 16.89,
@@ -90,7 +105,12 @@
       "tankRawDamage": 77091,
       "observedActualDamage": 40463,
       "observedMultiplier": 0.52,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 18.54,
@@ -107,7 +127,12 @@
       "tankRawDamage": 79864,
       "observedActualDamage": 41919,
       "observedMultiplier": 0.52,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 42.42,
@@ -124,7 +149,12 @@
       "tankRawDamage": 28193,
       "observedActualDamage": 30828,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 58.37,
@@ -141,7 +171,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 34408,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 58.73,
@@ -158,7 +193,12 @@
       "tankRawDamage": 35734,
       "observedActualDamage": 31482,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 58.68,
@@ -175,7 +215,12 @@
       "tankRawDamage": 70469,
       "observedActualDamage": 3408,
       "observedMultiplier": 0.39,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 61.71,
@@ -192,7 +237,12 @@
       "tankRawDamage": 21569,
       "observedActualDamage": 7448,
       "observedMultiplier": 0.39,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 62.02,
@@ -209,7 +259,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3282,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 62.6,
@@ -226,7 +281,12 @@
       "tankRawDamage": 21938,
       "observedActualDamage": 8072,
       "observedMultiplier": 0.39,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 69.78,
@@ -243,7 +303,12 @@
       "tankRawDamage": 51861,
       "observedActualDamage": 23808,
       "observedMultiplier": 0.41,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 73.92,
@@ -260,7 +325,12 @@
       "tankRawDamage": 28533,
       "observedActualDamage": 16006,
       "observedMultiplier": 0.56,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 112.25,
@@ -277,7 +347,12 @@
       "tankRawDamage": 15190,
       "observedActualDamage": 754,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 114.03,
@@ -294,7 +369,12 @@
       "tankRawDamage": 25605,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 115.82,
@@ -311,7 +391,12 @@
       "tankRawDamage": 8318,
       "observedActualDamage": 35178,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 117.6,
@@ -328,7 +413,12 @@
       "tankRawDamage": 25605,
       "observedActualDamage": 42673,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 130.38,
@@ -345,7 +435,12 @@
       "tankRawDamage": 23872,
       "observedActualDamage": 20500,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 134.61,
@@ -362,7 +457,12 @@
       "tankRawDamage": 3286,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 136.04,
@@ -379,7 +479,12 @@
       "tankRawDamage": 1105,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 137.46,
@@ -396,7 +501,12 @@
       "tankRawDamage": 1072,
       "observedActualDamage": 403,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 138.88,
@@ -413,7 +523,12 @@
       "tankRawDamage": 1064,
       "observedActualDamage": 1579,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 140.31,
@@ -430,7 +545,12 @@
       "tankRawDamage": 1109,
       "observedActualDamage": 1659,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 141.74,
@@ -447,7 +567,12 @@
       "tankRawDamage": 4541,
       "observedActualDamage": 1634,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 143.17,
@@ -464,7 +589,12 @@
       "tankRawDamage": 1113,
       "observedActualDamage": 1338,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 144.59,
@@ -481,7 +611,12 @@
       "tankRawDamage": 1104,
       "observedActualDamage": 1324,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 144.99,
@@ -498,7 +633,12 @@
       "tankRawDamage": 3110,
       "observedActualDamage": 4648,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 147.93,
@@ -515,7 +655,12 @@
       "tankRawDamage": 3312,
       "observedActualDamage": 4902,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 165.94,
@@ -532,7 +677,12 @@
       "tankRawDamage": 60535,
       "observedActualDamage": 42164,
       "observedMultiplier": 0.56,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 184.42,
@@ -549,7 +699,12 @@
       "tankRawDamage": 63123,
       "observedActualDamage": 35602,
       "observedMultiplier": 0.69,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 212.45,
@@ -566,7 +721,12 @@
       "tankRawDamage": 13634,
       "observedActualDamage": 11043,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 212.45,
@@ -583,7 +743,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 212.45,
@@ -600,7 +765,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 212.58,
@@ -617,7 +787,12 @@
       "tankRawDamage": 41278,
       "observedActualDamage": 20791,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 219.04,
@@ -634,7 +809,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 12003,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 222.43,
@@ -651,7 +831,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 15342,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 222.43,
@@ -668,7 +853,12 @@
       "tankRawDamage": 12447,
       "observedActualDamage": 10082,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 229.03,
@@ -685,7 +875,12 @@
       "tankRawDamage": 9930,
       "observedActualDamage": 10217,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 233.44,
@@ -702,7 +897,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 11580,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 234.11,
@@ -719,7 +919,12 @@
       "tankRawDamage": 49083,
       "observedActualDamage": 36990,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 240.04,
@@ -736,7 +941,12 @@
       "tankRawDamage": 8784,
       "observedActualDamage": 1496,
       "observedMultiplier": 0.77,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 259.38,
@@ -753,7 +963,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 7707,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 259.38,
@@ -770,7 +985,12 @@
       "tankRawDamage": 9333,
       "observedActualDamage": 9642,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 259.38,
@@ -787,7 +1007,12 @@
       "tankRawDamage": 9045,
       "observedActualDamage": 11686,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 266.46,
@@ -804,7 +1029,12 @@
       "tankRawDamage": 250720,
       "observedActualDamage": 74657,
       "observedMultiplier": 0.65,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 316.93,
@@ -821,7 +1051,12 @@
       "tankRawDamage": 26886,
       "observedActualDamage": 0,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 319.84,
@@ -838,7 +1073,12 @@
       "tankRawDamage": 4517,
       "observedActualDamage": 3946,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 319.84,
@@ -855,7 +1095,12 @@
       "tankRawDamage": 6188,
       "observedActualDamage": 3946,
       "observedMultiplier": 0.73,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 322.82,
@@ -872,7 +1117,12 @@
       "tankRawDamage": 6524,
       "observedActualDamage": 6873,
       "observedMultiplier": 0.73,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 322.82,
@@ -889,7 +1139,12 @@
       "tankRawDamage": 4762,
       "observedActualDamage": 6873,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 332.88,
@@ -906,7 +1161,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 41073,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 338.9,
@@ -923,7 +1183,12 @@
       "tankRawDamage": 35641,
       "observedActualDamage": 40527,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 339.69,
@@ -940,7 +1205,12 @@
       "tankRawDamage": 19039,
       "observedActualDamage": 12337,
       "observedMultiplier": 0.65,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Fire Resistance Down II",
+      "tankVulnDurationSec": 12,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 352.17,
@@ -957,7 +1227,12 @@
       "tankRawDamage": 33508,
       "observedActualDamage": 27532,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 357.28,
@@ -974,7 +1249,12 @@
       "tankRawDamage": 32731,
       "observedActualDamage": 30514,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 362.4,
@@ -991,7 +1271,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 34926,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 367.52,
@@ -1008,7 +1293,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 39070,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 387.78,
@@ -1025,7 +1315,12 @@
       "tankRawDamage": 16641,
       "observedActualDamage": 11955,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 399.58,
@@ -1042,7 +1337,12 @@
       "tankRawDamage": 4115,
       "observedActualDamage": 0,
       "observedMultiplier": 0.2,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 400.65,
@@ -1059,7 +1359,12 @@
       "tankRawDamage": 7450,
       "observedActualDamage": 0,
       "observedMultiplier": 0.2,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 401.72,
@@ -1076,7 +1381,12 @@
       "tankRawDamage": 4115,
       "observedActualDamage": 0,
       "observedMultiplier": 0.2,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 402.78,
@@ -1093,7 +1403,12 @@
       "tankRawDamage": 4115,
       "observedActualDamage": 0,
       "observedMultiplier": 0.2,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 403.63,
@@ -1110,7 +1425,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.18,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 403.85,
@@ -1127,7 +1447,12 @@
       "tankRawDamage": 7450,
       "observedActualDamage": 0,
       "observedMultiplier": 0.2,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 404.92,
@@ -1144,7 +1469,12 @@
       "tankRawDamage": 4936,
       "observedActualDamage": 0,
       "observedMultiplier": 0.2,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 405.99,
@@ -1161,7 +1491,12 @@
       "tankRawDamage": 4113,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 407.06,
@@ -1178,7 +1513,12 @@
       "tankRawDamage": 4113,
       "observedActualDamage": 0,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 408.13,
@@ -1195,7 +1535,12 @@
       "tankRawDamage": 4113,
       "observedActualDamage": 0,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 408.66,
@@ -1212,7 +1557,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 22692,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 409.2,
@@ -1229,7 +1579,12 @@
       "tankRawDamage": 4113,
       "observedActualDamage": 2340,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 410.27,
@@ -1246,7 +1601,12 @@
       "tankRawDamage": 4113,
       "observedActualDamage": 4884,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 411.34,
@@ -1263,7 +1623,12 @@
       "tankRawDamage": 4114,
       "observedActualDamage": 4358,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 412.41,
@@ -1280,7 +1645,12 @@
       "tankRawDamage": 3740,
       "observedActualDamage": 4317,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 413.48,
@@ -1297,7 +1667,12 @@
       "tankRawDamage": 3989,
       "observedActualDamage": 4282,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 413.7,
@@ -1314,7 +1689,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 35879,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 414.55,
@@ -1331,7 +1711,12 @@
       "tankRawDamage": 6998,
       "observedActualDamage": 3917,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 415.61,
@@ -1348,7 +1733,12 @@
       "tankRawDamage": 4114,
       "observedActualDamage": 0,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 416.69,
@@ -1365,7 +1755,12 @@
       "tankRawDamage": 4114,
       "observedActualDamage": 0,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 417.75,
@@ -1382,7 +1777,12 @@
       "tankRawDamage": 4114,
       "observedActualDamage": 566,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 418.74,
@@ -1399,7 +1799,12 @@
       "tankRawDamage": 36759,
       "observedActualDamage": 10968,
       "observedMultiplier": 0.41,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 18,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 418.82,
@@ -1416,7 +1821,12 @@
       "tankRawDamage": 4036,
       "observedActualDamage": 3000,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 419.9,
@@ -1433,7 +1843,12 @@
       "tankRawDamage": 4211,
       "observedActualDamage": 3517,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 420.97,
@@ -1450,7 +1865,12 @@
       "tankRawDamage": 4302,
       "observedActualDamage": 3683,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 422.04,
@@ -1467,7 +1887,12 @@
       "tankRawDamage": 4227,
       "observedActualDamage": 3948,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 423.11,
@@ -1484,7 +1909,12 @@
       "tankRawDamage": 4271,
       "observedActualDamage": 4130,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 423.77,
@@ -1501,7 +1931,12 @@
       "tankRawDamage": 40202,
       "observedActualDamage": 27112,
       "observedMultiplier": 0.45,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 424.17,
@@ -1518,7 +1953,12 @@
       "tankRawDamage": 4087,
       "observedActualDamage": 4054,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 425.24,
@@ -1535,7 +1975,12 @@
       "tankRawDamage": 4171,
       "observedActualDamage": 4016,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 426.31,
@@ -1552,7 +1997,12 @@
       "tankRawDamage": 3947,
       "observedActualDamage": 3960,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 427.38,
@@ -1569,7 +2019,12 @@
       "tankRawDamage": 3922,
       "observedActualDamage": 4396,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 464.2,
@@ -1586,7 +2041,12 @@
       "tankRawDamage": 30475,
       "observedActualDamage": 0,
       "observedMultiplier": 0.51,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 467.32,
@@ -1603,7 +2063,12 @@
       "tankRawDamage": 32179,
       "observedActualDamage": 7048,
       "observedMultiplier": 0.51,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 491.17,
@@ -1620,7 +2085,12 @@
       "tankRawDamage": 40245,
       "observedActualDamage": 4604,
       "observedMultiplier": 0.95,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Magic Vulnerability Up",
+      "tankVulnDurationSec": 12,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 491.21,
@@ -1637,7 +2107,12 @@
       "tankRawDamage": 42187,
       "observedActualDamage": 13532,
       "observedMultiplier": 0.95,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 497.5,
@@ -1654,7 +2129,12 @@
       "tankRawDamage": 13052,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 498.7,
@@ -1671,7 +2151,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.95,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 499.86,
@@ -1688,7 +2173,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 5164,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 501.02,
@@ -1705,7 +2195,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3836,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 502.18,
@@ -1722,7 +2217,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 11889,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 511.59,
@@ -1739,7 +2239,12 @@
       "tankRawDamage": 57666,
       "observedActualDamage": 9732,
       "observedMultiplier": 0.43,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 515.96,
@@ -1756,7 +2261,12 @@
       "tankRawDamage": 30307,
       "observedActualDamage": 16151,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 556.69,
@@ -1773,7 +2283,12 @@
       "tankRawDamage": 31346,
       "observedActualDamage": 36540,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 569.74,
@@ -1790,7 +2305,12 @@
       "tankRawDamage": 3110,
       "observedActualDamage": 0,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 572.28,
@@ -1807,7 +2327,12 @@
       "tankRawDamage": 38918,
       "observedActualDamage": 42614,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 593.27,
@@ -1824,7 +2349,12 @@
       "tankRawDamage": 57550,
       "observedActualDamage": 15106,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 597.42,
@@ -1841,7 +2371,12 @@
       "tankRawDamage": 32937,
       "observedActualDamage": 19504,
       "observedMultiplier": 0.69,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 622.96,
@@ -1858,7 +2393,12 @@
       "tankRawDamage": 17610,
       "observedActualDamage": 8322,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 623,
@@ -1875,7 +2415,12 @@
       "tankRawDamage": 16240,
       "observedActualDamage": 4199,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 626.08,
@@ -1892,7 +2437,12 @@
       "tankRawDamage": 18958,
       "observedActualDamage": 11943,
       "observedMultiplier": 0.63,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 626.12,
@@ -1909,7 +2459,12 @@
       "tankRawDamage": 17039,
       "observedActualDamage": 6761,
       "observedMultiplier": 0.63,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 636.32,
@@ -1926,7 +2481,12 @@
       "tankRawDamage": 126702,
       "observedActualDamage": 27141,
       "observedMultiplier": 0.46,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 636.32,
@@ -1943,7 +2503,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 11794,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 636.33,
@@ -1960,7 +2525,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 25121,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 639.31,
@@ -1977,7 +2547,12 @@
       "tankRawDamage": 17787,
       "observedActualDamage": 6632,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 639.36,
@@ -1994,7 +2569,12 @@
       "tankRawDamage": 15948,
       "observedActualDamage": 6832,
       "observedMultiplier": 0.54,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 642.42,
@@ -2011,7 +2591,12 @@
       "tankRawDamage": 17112,
       "observedActualDamage": 3268,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 643.49,
@@ -2028,7 +2613,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 6760,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 644.26,
@@ -2045,7 +2635,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 2957,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 644.26,
@@ -2062,7 +2657,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 2957,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 647.25,
@@ -2079,7 +2679,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3094,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 647.25,
@@ -2096,7 +2701,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3094,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 650.24,
@@ -2113,7 +2723,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3220,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 650.24,
@@ -2130,7 +2745,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3220,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 653.26,
@@ -2147,7 +2767,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 653.26,
@@ -2164,7 +2789,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 654.86,
@@ -2181,7 +2811,12 @@
       "tankRawDamage": 40409,
       "observedActualDamage": 41102,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 654.86,
@@ -2198,7 +2833,12 @@
       "tankRawDamage": 46802,
       "observedActualDamage": 40590,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 656.25,
@@ -2215,7 +2855,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3181,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 656.25,
@@ -2232,7 +2877,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3181,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 659.24,
@@ -2249,7 +2899,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3087,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 659.24,
@@ -2266,7 +2921,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3087,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 662.22,
@@ -2283,7 +2943,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3224,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 662.22,
@@ -2300,7 +2965,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3224,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 665.25,
@@ -2317,7 +2987,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3196,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 665.25,
@@ -2334,7 +3009,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3196,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 668.23,
@@ -2351,7 +3031,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3196,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 668.23,
@@ -2368,7 +3053,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3196,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 669.11,
@@ -2385,7 +3075,12 @@
       "tankRawDamage": 124157,
       "observedActualDamage": 30696,
       "observedMultiplier": 0.505,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 671.26,
@@ -2402,7 +3097,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3202,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 671.26,
@@ -2419,7 +3119,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3202,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 674.25,
@@ -2436,7 +3141,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3018,
       "observedMultiplier": 0.9,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 674.25,
@@ -2453,7 +3163,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3018,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 674.28,
@@ -2470,7 +3185,12 @@
       "tankRawDamage": 18070,
       "observedActualDamage": 12288,
       "observedMultiplier": 0.8,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 674.32,
@@ -2487,7 +3207,12 @@
       "tankRawDamage": 16829,
       "observedActualDamage": 16829,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 677.58,
@@ -2504,7 +3229,12 @@
       "tankRawDamage": 8915,
       "observedActualDamage": 8915,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 677.4,
@@ -2521,7 +3251,12 @@
       "tankRawDamage": 18734,
       "observedActualDamage": 18734,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 677.44,
@@ -2538,7 +3273,12 @@
       "tankRawDamage": 16667,
       "observedActualDamage": 16667,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 679.86,
@@ -2555,7 +3295,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 679.86,
@@ -2572,7 +3317,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 680.52,
@@ -2589,7 +3339,12 @@
       "tankRawDamage": 15905,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 682.84,
@@ -2606,7 +3361,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 682.84,
@@ -2623,7 +3383,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 685.83,
@@ -2640,7 +3405,12 @@
       "tankRawDamage": 5036,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 685.83,
@@ -2657,7 +3427,12 @@
       "tankRawDamage": 5036,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 688.86,
@@ -2674,7 +3449,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 688.86,
@@ -2691,7 +3471,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 691.84,
@@ -2708,7 +3493,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 691.84,
@@ -2725,7 +3515,12 @@
       "tankRawDamage": 4871,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 693.84,
@@ -2742,7 +3537,12 @@
       "tankRawDamage": 38544,
       "observedActualDamage": 0,
       "observedMultiplier": 0.48,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 694.83,
@@ -2759,7 +3559,12 @@
       "tankRawDamage": 4761,
       "observedActualDamage": 4761,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 694.83,
@@ -2776,7 +3581,12 @@
       "tankRawDamage": 4761,
       "observedActualDamage": 4761,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 695.48,
@@ -2793,7 +3603,12 @@
       "tankRawDamage": 43502,
       "observedActualDamage": 11372,
       "observedMultiplier": 0.37,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 697.05,
@@ -2810,7 +3625,12 @@
       "tankRawDamage": 38323,
       "observedActualDamage": 8391,
       "observedMultiplier": 0.37,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 697.86,
@@ -2827,7 +3647,12 @@
       "tankRawDamage": 4921,
       "observedActualDamage": 4921,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 697.86,
@@ -2844,7 +3669,12 @@
       "tankRawDamage": 4921,
       "observedActualDamage": 4921,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 698.6,
@@ -2861,7 +3691,12 @@
       "tankRawDamage": 36195,
       "observedActualDamage": 24082,
       "observedMultiplier": 0.43,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 700.34,
@@ -2878,7 +3713,12 @@
       "tankRawDamage": 15783,
       "observedActualDamage": 9837,
       "observedMultiplier": 0.62,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 700.85,
@@ -2895,7 +3735,12 @@
       "tankRawDamage": 4779,
       "observedActualDamage": 4779,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 700.85,
@@ -2912,7 +3757,12 @@
       "tankRawDamage": 4779,
       "observedActualDamage": 4779,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 703.42,
@@ -2929,7 +3779,12 @@
       "tankRawDamage": 15852,
       "observedActualDamage": 7904,
       "observedMultiplier": 0.62,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 703.83,
@@ -2946,7 +3801,12 @@
       "tankRawDamage": 5047,
       "observedActualDamage": 5047,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 703.83,
@@ -2963,7 +3823,12 @@
       "tankRawDamage": 5047,
       "observedActualDamage": 5047,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 706.49,
@@ -2980,7 +3845,12 @@
       "tankRawDamage": 17206,
       "observedActualDamage": 11916,
       "observedMultiplier": 0.69,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Fire Resistance Down II",
+      "tankVulnDurationSec": 3,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 706.86,
@@ -2997,7 +3867,12 @@
       "tankRawDamage": 4820,
       "observedActualDamage": 4820,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 706.86,
@@ -3014,7 +3889,12 @@
       "tankRawDamage": 4820,
       "observedActualDamage": 4820,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 707.65,
@@ -3031,7 +3911,12 @@
       "tankRawDamage": 26824,
       "observedActualDamage": 33088,
       "observedMultiplier": 0.77,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 709.56,
@@ -3048,7 +3933,12 @@
       "tankRawDamage": 18860,
       "observedActualDamage": 12985,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 709.61,
@@ -3065,7 +3955,12 @@
       "tankRawDamage": 16902,
       "observedActualDamage": 15211,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 709.84,
@@ -3082,7 +3977,12 @@
       "tankRawDamage": 4896,
       "observedActualDamage": 4896,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 709.84,
@@ -3099,7 +3999,12 @@
       "tankRawDamage": 4896,
       "observedActualDamage": 4896,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 711.66,
@@ -3116,7 +4021,12 @@
       "tankRawDamage": 8388,
       "observedActualDamage": 5737,
       "observedMultiplier": 0.86,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 712.68,
@@ -3133,7 +4043,12 @@
       "tankRawDamage": 18976,
       "observedActualDamage": 18976,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 712.72,
@@ -3150,7 +4065,12 @@
       "tankRawDamage": 16136,
       "observedActualDamage": 16136,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 712.83,
@@ -3167,7 +4087,12 @@
       "tankRawDamage": 4827,
       "observedActualDamage": 4827,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 712.83,
@@ -3184,7 +4109,12 @@
       "tankRawDamage": 5613,
       "observedActualDamage": 4827,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 715.85,
@@ -3201,7 +4131,12 @@
       "tankRawDamage": 4897,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 715.85,
@@ -3218,7 +4153,12 @@
       "tankRawDamage": 5694,
       "observedActualDamage": 0,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 718.84,
@@ -3235,7 +4175,12 @@
       "tankRawDamage": 5353,
       "observedActualDamage": 2351,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 718.84,
@@ -3252,7 +4197,12 @@
       "tankRawDamage": 6226,
       "observedActualDamage": 2351,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 721.82,
@@ -3269,7 +4219,12 @@
       "tankRawDamage": 5155,
       "observedActualDamage": 5155,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 721.82,
@@ -3286,7 +4241,12 @@
       "tankRawDamage": 5995,
       "observedActualDamage": 5155,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 724.04,
@@ -3303,7 +4263,12 @@
       "tankRawDamage": 41140,
       "observedActualDamage": 51084,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 724.04,
@@ -3320,7 +4285,12 @@
       "tankRawDamage": 47400,
       "observedActualDamage": 45388,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 724.85,
@@ -3337,7 +4307,12 @@
       "tankRawDamage": 5852,
       "observedActualDamage": 5032,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 724.85,
@@ -3354,7 +4329,12 @@
       "tankRawDamage": 5032,
       "observedActualDamage": 5032,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 727.84,
@@ -3371,7 +4351,12 @@
       "tankRawDamage": 5611,
       "observedActualDamage": 4825,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 727.84,
@@ -3388,7 +4373,12 @@
       "tankRawDamage": 4825,
       "observedActualDamage": 4825,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 730.82,
@@ -3405,7 +4395,12 @@
       "tankRawDamage": 5694,
       "observedActualDamage": 0,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 730.82,
@@ -3422,7 +4417,12 @@
       "tankRawDamage": 4897,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 733.85,
@@ -3439,7 +4439,12 @@
       "tankRawDamage": 5694,
       "observedActualDamage": 0,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 733.85,
@@ -3456,7 +4461,12 @@
       "tankRawDamage": 4897,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 736.78,
@@ -3473,7 +4483,12 @@
       "tankRawDamage": 127770,
       "observedActualDamage": 45091,
       "observedMultiplier": 0.6,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 736.84,
@@ -3490,7 +4505,12 @@
       "tankRawDamage": 5591,
       "observedActualDamage": 4808,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 736.84,
@@ -3507,7 +4527,12 @@
       "tankRawDamage": 4808,
       "observedActualDamage": 4808,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 739.82,
@@ -3524,7 +4549,12 @@
       "tankRawDamage": 5547,
       "observedActualDamage": 4770,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 739.82,
@@ -3541,7 +4571,12 @@
       "tankRawDamage": 4770,
       "observedActualDamage": 4770,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 741.1,
@@ -3558,7 +4593,12 @@
       "tankRawDamage": 18531,
       "observedActualDamage": 15010,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 741.14,
@@ -3575,7 +4615,12 @@
       "tankRawDamage": 15976,
       "observedActualDamage": 10863,
       "observedMultiplier": 0.85,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 742.85,
@@ -3592,7 +4637,12 @@
       "tankRawDamage": 4855,
       "observedActualDamage": 4855,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 742.85,
@@ -3609,7 +4659,12 @@
       "tankRawDamage": 5646,
       "observedActualDamage": 4855,
       "observedMultiplier": 0.86,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 744.22,
@@ -3626,7 +4681,12 @@
       "tankRawDamage": 17414,
       "observedActualDamage": 17414,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 744.26,
@@ -3643,7 +4703,12 @@
       "tankRawDamage": 16074,
       "observedActualDamage": 16074,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 745.73,
@@ -3660,7 +4725,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 14565,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 746.01,
@@ -3677,7 +4747,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3375,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 746.01,
@@ -3694,7 +4769,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3375,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 747.34,
@@ -3711,7 +4791,12 @@
       "tankRawDamage": 18386,
       "observedActualDamage": 10902,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 747.38,
@@ -3728,7 +4813,12 @@
       "tankRawDamage": 16301,
       "observedActualDamage": 5865,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 749.04,
@@ -3745,7 +4835,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 749.04,
@@ -3762,7 +4857,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 752.02,
@@ -3779,7 +4879,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 752.02,
@@ -3796,7 +4901,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 755.01,
@@ -3813,7 +4923,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 755.01,
@@ -3830,7 +4945,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 756.6,
@@ -3847,7 +4967,12 @@
       "tankRawDamage": 121414,
       "observedActualDamage": 55336,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 756.6,
@@ -3864,7 +4989,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 15071,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 756.6,
@@ -3881,7 +5011,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 15252,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 758.04,
@@ -3898,7 +5033,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 758.04,
@@ -3915,7 +5055,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 759.58,
@@ -3932,7 +5077,12 @@
       "tankRawDamage": 18611,
       "observedActualDamage": 1287,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 759.62,
@@ -3949,7 +5099,12 @@
       "tankRawDamage": 8336,
       "observedActualDamage": 458,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 761.02,
@@ -3966,7 +5121,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 1383,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 761.02,
@@ -3983,7 +5143,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 1383,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 764.01,
@@ -4000,7 +5165,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 764.01,
@@ -4017,7 +5187,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 766.95,
@@ -4034,7 +5209,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.66,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 766.95,
@@ -4051,7 +5231,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 767.04,
@@ -4068,7 +5253,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 769.12,
@@ -4085,7 +5275,12 @@
       "tankRawDamage": 202918,
       "observedActualDamage": 30496,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 769.12,
@@ -4102,7 +5297,12 @@
       "tankRawDamage": 237649,
       "observedActualDamage": 25784,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 769.85,
@@ -4119,7 +5319,12 @@
       "tankRawDamage": 66975,
       "observedActualDamage": 18083,
       "observedMultiplier": 0.27,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 769.85,
@@ -4136,7 +5341,12 @@
       "tankRawDamage": 18083,
       "observedActualDamage": 17519,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 769.85,
@@ -4153,7 +5363,12 @@
       "tankRawDamage": 53088,
       "observedActualDamage": 17519,
       "observedMultiplier": 0.33,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 770.02,
@@ -4170,7 +5385,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3344,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 772.83,
@@ -4187,7 +5407,12 @@
       "tankRawDamage": 17813,
       "observedActualDamage": 16803,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 772.83,
@@ -4204,7 +5429,12 @@
       "tankRawDamage": 65975,
       "observedActualDamage": 17813,
       "observedMultiplier": 0.27,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 772.83,
@@ -4221,7 +5451,12 @@
       "tankRawDamage": 50919,
       "observedActualDamage": 16803,
       "observedMultiplier": 0.33,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 773.01,
@@ -4238,7 +5473,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3426,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 776.11,
@@ -4255,7 +5495,12 @@
       "tankRawDamage": 15357,
       "observedActualDamage": 5186,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 775.86,
@@ -4272,7 +5517,12 @@
       "tankRawDamage": 29046,
       "observedActualDamage": 17432,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 775.86,
@@ -4289,7 +5539,12 @@
       "tankRawDamage": 65678,
       "observedActualDamage": 17733,
       "observedMultiplier": 0.27,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 775.86,
@@ -4306,7 +5561,12 @@
       "tankRawDamage": 88020,
       "observedActualDamage": 17432,
       "observedMultiplier": 0.33,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 776.04,
@@ -4323,7 +5583,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3519,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 778.85,
@@ -4340,7 +5605,12 @@
       "tankRawDamage": 54237,
       "observedActualDamage": 17898,
       "observedMultiplier": 0.33,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 778.85,
@@ -4357,7 +5627,12 @@
       "tankRawDamage": 17898,
       "observedActualDamage": 17898,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 790.28,
@@ -4374,7 +5649,12 @@
       "tankRawDamage": 26885,
       "observedActualDamage": 31152,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 791.01,
@@ -4391,7 +5671,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 8859,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 791.01,
@@ -4408,7 +5693,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 8859,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 793.86,
@@ -4425,7 +5715,12 @@
       "tankRawDamage": 6356,
       "observedActualDamage": 1638,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 793.86,
@@ -4442,7 +5737,12 @@
       "tankRawDamage": 6356,
       "observedActualDamage": 1638,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 796.84,
@@ -4459,7 +5759,12 @@
       "tankRawDamage": 6047,
       "observedActualDamage": 6154,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 796.84,
@@ -4476,7 +5781,12 @@
       "tankRawDamage": 6047,
       "observedActualDamage": 6154,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 807.29,
@@ -4493,7 +5803,12 @@
       "tankRawDamage": 22610,
       "observedActualDamage": 26933,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 808.82,
@@ -4510,7 +5825,12 @@
       "tankRawDamage": 9468,
       "observedActualDamage": 6176,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 808.82,
@@ -4527,7 +5847,12 @@
       "tankRawDamage": 9468,
       "observedActualDamage": 6176,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 811.85,
@@ -4544,7 +5869,12 @@
       "tankRawDamage": 9046,
       "observedActualDamage": 13802,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 811.85,
@@ -4561,7 +5891,12 @@
       "tankRawDamage": 9046,
       "observedActualDamage": 13802,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 814.83,
@@ -4578,7 +5913,12 @@
       "tankRawDamage": 9468,
       "observedActualDamage": 4354,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 814.83,
@@ -4595,7 +5935,12 @@
       "tankRawDamage": 9468,
       "observedActualDamage": 4354,
       "observedMultiplier": 1,
-      "isDotTick": true
+      "isDotTick": true,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 823.02,
@@ -4612,7 +5957,12 @@
       "tankRawDamage": 77939,
       "observedActualDamage": 41528,
       "observedMultiplier": 0.62,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 851.54,
@@ -4629,7 +5979,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 32996,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 851.54,
@@ -4646,7 +6001,12 @@
       "tankRawDamage": 39785,
       "observedActualDamage": 0,
       "observedMultiplier": 0.8,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 41.4,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 851.54,
@@ -4663,7 +6023,12 @@
       "tankRawDamage": 34983,
       "observedActualDamage": 16201,
       "observedMultiplier": 0.8,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 4.4,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 855.59,
@@ -4680,7 +6045,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 31444,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 855.59,
@@ -4697,7 +6067,12 @@
       "tankRawDamage": 50943,
       "observedActualDamage": 34845,
       "observedMultiplier": 0.68,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 855.59,
@@ -4714,7 +6089,12 @@
       "tankRawDamage": 46246,
       "observedActualDamage": 22854,
       "observedMultiplier": 0.49,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 864.23,
@@ -4731,7 +6111,12 @@
       "tankRawDamage": 68388,
       "observedActualDamage": 3650,
       "observedMultiplier": 0.405,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 864.23,
@@ -4748,7 +6133,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 0,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 864.23,
@@ -4765,7 +6155,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 371,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 866.41,
@@ -4782,7 +6177,12 @@
       "tankRawDamage": 93226,
       "observedActualDamage": 8589,
       "observedMultiplier": 0.37,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 866.41,
@@ -4799,7 +6199,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 17832,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 867.48,
@@ -4816,7 +6221,12 @@
       "tankRawDamage": 61973,
       "observedActualDamage": 19634,
       "observedMultiplier": 0.37,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 867.48,
@@ -4833,7 +6243,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 18908,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 868.55,
@@ -4850,7 +6265,12 @@
       "tankRawDamage": 70272,
       "observedActualDamage": 10172,
       "observedMultiplier": 0.37,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 868.55,
@@ -4867,7 +6287,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 9622,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 869.62,
@@ -4884,7 +6309,12 @@
       "tankRawDamage": 68563,
       "observedActualDamage": 23132,
       "observedMultiplier": 0.42,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 869.62,
@@ -4901,7 +6331,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 18840,
       "observedMultiplier": 0.53,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 875.99,
@@ -4918,7 +6353,12 @@
       "tankRawDamage": 38312,
       "observedActualDamage": 38312,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 875.99,
@@ -4935,7 +6375,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 38601,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 875.99,
@@ -4952,7 +6397,12 @@
       "tankRawDamage": 35700,
       "observedActualDamage": 35700,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 880.05,
@@ -4969,7 +6419,12 @@
       "tankRawDamage": 50052,
       "observedActualDamage": 50052,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 880.05,
@@ -4986,7 +6441,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 41153,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 880.05,
@@ -5003,7 +6463,12 @@
       "tankRawDamage": 45281,
       "observedActualDamage": 32715,
       "observedMultiplier": 0.72,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 890.98,
@@ -5020,7 +6485,12 @@
       "tankRawDamage": 51669,
       "observedActualDamage": 23848,
       "observedMultiplier": 0.66,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 894.99,
@@ -5037,7 +6507,12 @@
       "tankRawDamage": 39004,
       "observedActualDamage": 16946,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 899,
@@ -5054,7 +6529,12 @@
       "tankRawDamage": 38763,
       "observedActualDamage": 23269,
       "observedMultiplier": 0.59,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 909.26,
@@ -5071,7 +6551,12 @@
       "tankRawDamage": 34898,
       "observedActualDamage": 28267,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 41.1,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 909.26,
@@ -5088,7 +6573,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 20850,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 909.26,
@@ -5105,7 +6595,12 @@
       "tankRawDamage": 39892,
       "observedActualDamage": 19183,
       "observedMultiplier": 0.81,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 41.1,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 913.31,
@@ -5122,7 +6617,12 @@
       "tankRawDamage": 51176,
       "observedActualDamage": 51176,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 913.31,
@@ -5139,7 +6639,12 @@
       "tankRawDamage": 43563,
       "observedActualDamage": 31474,
       "observedMultiplier": 0.72,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 913.31,
@@ -5156,7 +6661,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 43578,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 930.47,
@@ -5173,7 +6683,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 41838,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 930.47,
@@ -5190,7 +6705,12 @@
       "tankRawDamage": 36460,
       "observedActualDamage": 36460,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 930.47,
@@ -5207,7 +6727,12 @@
       "tankRawDamage": 37987,
       "observedActualDamage": 13323,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 934.53,
@@ -5224,7 +6749,12 @@
       "tankRawDamage": 49555,
       "observedActualDamage": 37909,
       "observedMultiplier": 0.77,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 934.53,
@@ -5241,7 +6771,12 @@
       "tankRawDamage": 45546,
       "observedActualDamage": 32793,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 934.53,
@@ -5258,7 +6793,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 36621,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 943.18,
@@ -5275,7 +6815,12 @@
       "tankRawDamage": 69622,
       "observedActualDamage": 19424,
       "observedMultiplier": 0.41,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 943.18,
@@ -5292,7 +6837,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 3462,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 945.37,
@@ -5309,7 +6859,12 @@
       "tankRawDamage": 67244,
       "observedActualDamage": 12209,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 946.44,
@@ -5326,7 +6881,12 @@
       "tankRawDamage": 67496,
       "observedActualDamage": 12929,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 947.5,
@@ -5343,7 +6903,12 @@
       "tankRawDamage": 73640,
       "observedActualDamage": 12756,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 948.57,
@@ -5360,7 +6925,12 @@
       "tankRawDamage": 69253,
       "observedActualDamage": 3894,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 949.65,
@@ -5377,7 +6947,12 @@
       "tankRawDamage": 72456,
       "observedActualDamage": 12594,
       "observedMultiplier": 0.73,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 956.02,
@@ -5394,7 +6969,12 @@
       "tankRawDamage": 39340,
       "observedActualDamage": 25177,
       "observedMultiplier": 0.64,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 41.1,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 956.02,
@@ -5411,7 +6991,12 @@
       "tankRawDamage": 34110,
       "observedActualDamage": 25173,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 956.02,
@@ -5428,7 +7013,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 39991,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 960.07,
@@ -5445,7 +7035,12 @@
       "tankRawDamage": 51804,
       "observedActualDamage": 16778,
       "observedMultiplier": 0.8,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 960.07,
@@ -5462,7 +7057,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 40518,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 960.07,
@@ -5479,7 +7079,12 @@
       "tankRawDamage": 46747,
       "observedActualDamage": 33774,
       "observedMultiplier": 0.72,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 37.2,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 971.03,
@@ -5496,7 +7101,12 @@
       "tankRawDamage": 51365,
       "observedActualDamage": 0,
       "observedMultiplier": 0.48,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 975,
@@ -5513,7 +7123,12 @@
       "tankRawDamage": 28906,
       "observedActualDamage": 17670,
       "observedMultiplier": 0.48,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 979,
@@ -5530,7 +7145,12 @@
       "tankRawDamage": 39682,
       "observedActualDamage": 24432,
       "observedMultiplier": 0.56,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 989.25,
@@ -5547,7 +7167,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 41082,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 989.25,
@@ -5564,7 +7189,12 @@
       "tankRawDamage": 40008,
       "observedActualDamage": 1589,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 989.25,
@@ -5581,7 +7211,12 @@
       "tankRawDamage": 36513,
       "observedActualDamage": 22758,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 41,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 993.27,
@@ -5598,7 +7233,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 43254,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 993.27,
@@ -5615,7 +7255,12 @@
       "tankRawDamage": 43648,
       "observedActualDamage": 43648,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 37,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 993.27,
@@ -5632,7 +7277,12 @@
       "tankRawDamage": 48963,
       "observedActualDamage": 48963,
       "observedMultiplier": 1,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 37.2,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1010.44,
@@ -5649,7 +7299,12 @@
       "tankRawDamage": 35586,
       "observedActualDamage": 32027,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 4,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1010.44,
@@ -5666,7 +7321,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 36727,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 1010.44,
@@ -5683,7 +7343,12 @@
       "tankRawDamage": 36957,
       "observedActualDamage": 33261,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 20.2,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1014.5,
@@ -5700,7 +7365,12 @@
       "tankRawDamage": 45800,
       "observedActualDamage": 31327,
       "observedMultiplier": 0.68,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Light Resistance Down",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1014.5,
@@ -5717,7 +7387,12 @@
       "tankRawDamage": 50982,
       "observedActualDamage": 18924,
       "observedMultiplier": 0.86,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": true,
+      "tankVulnType": "Magic",
+      "tankVulnName": "Dark Resistance Down",
+      "tankVulnDurationSec": 16.1,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1014.5,
@@ -5734,7 +7409,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 38619,
       "observedMultiplier": 0.9,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 1023.15,
@@ -5751,7 +7431,12 @@
       "tankRawDamage": 61944,
       "observedActualDamage": 11247,
       "observedMultiplier": 0.23,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1023.15,
@@ -5768,7 +7453,12 @@
       "tankRawDamage": 134810,
       "observedActualDamage": 60499,
       "observedMultiplier": 0.45,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1023.15,
@@ -5785,7 +7475,12 @@
       "tankRawDamage": 0,
       "observedActualDamage": 9848,
       "observedMultiplier": 0.56,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 0
     },
     {
       "snapshotSec": 1025.33,
@@ -5802,7 +7497,12 @@
       "tankRawDamage": 140729,
       "observedActualDamage": 48444,
       "observedMultiplier": 0.4,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1025.33,
@@ -5819,7 +7519,12 @@
       "tankRawDamage": 60761,
       "observedActualDamage": 3503,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1026.4,
@@ -5836,7 +7541,12 @@
       "tankRawDamage": 135543,
       "observedActualDamage": 33385,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1026.4,
@@ -5853,7 +7563,12 @@
       "tankRawDamage": 63451,
       "observedActualDamage": 8848,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1027.47,
@@ -5870,7 +7585,12 @@
       "tankRawDamage": 140339,
       "observedActualDamage": 4760,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1027.47,
@@ -5887,7 +7607,12 @@
       "tankRawDamage": 63117,
       "observedActualDamage": 9061,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1028.54,
@@ -5904,7 +7629,12 @@
       "tankRawDamage": 127172,
       "observedActualDamage": 58655,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1028.54,
@@ -5921,7 +7651,12 @@
       "tankRawDamage": 60722,
       "observedActualDamage": 3878,
       "observedMultiplier": 0.5,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     },
     {
       "snapshotSec": 1029.62,
@@ -5938,7 +7673,12 @@
       "tankRawDamage": 134227,
       "observedActualDamage": 3777,
       "observedMultiplier": 0.45,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 1
     },
     {
       "snapshotSec": 1029.62,
@@ -5955,7 +7695,12 @@
       "tankRawDamage": 60869,
       "observedActualDamage": 7934,
       "observedMultiplier": 0.45,
-      "isDotTick": false
+      "isDotTick": false,
+      "inflictsTankVuln": false,
+      "tankVulnType": "",
+      "tankVulnName": "",
+      "tankVulnDurationSec": 0,
+      "primaryTankSlot": 2
     }
   ]
 }

@@ -86,6 +86,12 @@ public sealed class MitigationCheckpointReport
     public int TankClusterId { get; set; }
     public string TankAssignee { get; set; } = string.Empty;
     public string TankStrategy { get; set; } = string.Empty;
+    public bool InflictsTankVuln { get; set; }
+    public string TankVulnType { get; set; } = string.Empty;
+    public string TankVulnName { get; set; } = string.Empty;
+    public double TankVulnDurationSec { get; set; }
+    public bool IsVulnViolation { get; set; }
+    public string VulnNote { get; set; } = string.Empty;
 }
 
 public sealed class TankbusterClusterSummary
@@ -100,6 +106,11 @@ public sealed class TankbusterClusterSummary
     public string RequestedStrategy { get; set; } = nameof(TankbusterStrategy.Auto);
     public string AppliedStrategy { get; set; } = nameof(TankbusterStrategy.Auto);
     public string WorstStatus { get; set; } = "Safe";
+    public bool InflictsTankVuln { get; set; }
+    public string TankVulnType { get; set; } = string.Empty;
+    public string TankVulnName { get; set; } = string.Empty;
+    public double TankVulnDurationSec { get; set; }
+    public bool RequiresSwapOrInvuln { get; set; }
 }
 
 public sealed class MitigationPlanSummary
@@ -181,6 +192,12 @@ public static class MitigationSolver
         public string TankStrategy { get; set; } = string.Empty;
         public bool AllowInvuln { get; set; } = true;
         public bool ForceInvuln { get; set; }
+        public bool InflictsTankVuln { get; set; }
+        public string TankVulnType { get; set; } = string.Empty;
+        public string TankVulnName { get; set; } = string.Empty;
+        public double TankVulnDurationSec { get; set; }
+        public bool IsVulnViolation { get; set; }
+        public string VulnWarningNote { get; set; } = string.Empty;
         public double DangerScore { get; set; }
         public List<string> HealingUsed { get; } = new();
     }
@@ -605,101 +622,122 @@ public static class MitigationSolver
             }
         }
 
-        // 1B. Stage 1B: 死刑减伤排轴 (无敌优先处理超重/连续死刑，其次 40%+20%+25s 短减伤/单盾)
+        // 1B. Stage 1B: 死刑减伤排轴（按时间先后逐组解析：易伤必换T或无敌、跨组避易伤、无敌优先、其次 40%+20%+短减伤）
         var maxAllowedTankHit = (int)System.Math.Floor(tankMaxHp * (1.0 - margin));
         var tankMembers = party.Where(p => p.Role == "Tank").ToList();
         if (tankMembers.Count > 0)
         {
-            var invulnTriedCluster = new HashSet<int>();
-            foreach (var tb in tankCheckpoints)
+            var mtSlot = tankMembers[0];
+            var stSlot = tankMembers.Count > 1 ? tankMembers[1] : mtSlot;
+            var activeVulns = new List<(int TankIndex, string VulnType, double ExpiresAtSec, string Name)>();
+            var lastSingleTankIdx = -1;
+
+            (int TankIndex, string VulnType, double ExpiresAtSec, string Name)? FindActiveVuln(int tankIdx, string damageType, double snapSec)
             {
-                if (tb.IsScripted)
-                    continue;
-                var owner = party.FirstOrDefault(p => p.Index == tb.OwnerTankIndex) ?? tankMembers[0];
-
-                // 先判断是否为连续重死刑或单发超重死刑 (>2.0x 坦克血量)，尝试无敌覆盖
-                var nearbyClusterCount = tankCheckpoints.Count(x =>
-                    !x.IsScripted && x.OwnerTankIndex == owner.Index
-                    && x.SnapshotSec >= tb.SnapshotSec - 0.5 && x.SnapshotSec <= tb.SnapshotSec + 8.0);
-                var currentTankNet = EstimateNetDamage(tb, tankMaxHp);
-
-                if (tb.AllowInvuln && !invulnTriedCluster.Contains(tb.Index))
+                for (var vi = activeVulns.Count - 1; vi >= 0; vi--)
                 {
-                    // 若当前负责坦克无敌在 CD 且硬吃会死（Auto 模式），自动检查另一位坦克是否无敌就绪可换 T 接
-                    var invulnCand = memberSkills.FirstOrDefault(ms =>
-                        ms.Member.Index == owner.Index && ms.Skill.IsInvuln);
-                    var canOwnInvuln = invulnCand != null && CanSchedule(owner, invulnCand.Skill, System.Math.Max(0.0, tb.SnapshotSec - invulnCand.Skill.LeadTimeSec));
+                    var v = activeVulns[vi];
+                    if (v.TankIndex == tankIdx && v.ExpiresAtSec - 0.05 > snapSec && DoesVulnApply(v.VulnType, damageType))
+                        return v;
+                }
+                return null;
+            }
 
-                    if (!canOwnInvuln && tb.TankStrategy == nameof(TankbusterStrategy.Auto) && currentTankNet >= tankMaxHp * 0.95)
+            void RecordVuln(InternalCheckpoint tb)
+            {
+                if (tb.InflictsTankVuln && tb.TankVulnDurationSec > 0.2 && tb.OwnerTankIndex >= 0)
+                    activeVulns.Add((tb.OwnerTankIndex, tb.TankVulnType, tb.HitSec + tb.TankVulnDurationSec, tb.TankVulnName));
+            }
+
+            bool TryScheduleInvulnForHits(PartyMemberSlot tank, List<InternalCheckpoint> hits, bool requireCoverAll, HashSet<int> coveredIds)
+            {
+                if (hits.Count == 0)
+                    return false;
+                var invulnCand = memberSkills.FirstOrDefault(ms => ms.Member.Index == tank.Index && ms.Skill.IsInvuln);
+                if (invulnCand == null)
+                    return false;
+
+                var firstSnap = hits[0].SnapshotSec;
+                var castSec = System.Math.Max(0.0, firstSnap - invulnCand.Skill.LeadTimeSec);
+                var effStart = castSec + invulnCand.Skill.LeadTimeSec;
+                var effEnd = castSec + invulnCand.Skill.DurationSec;
+
+                if (requireCoverAll && hits[^1].SnapshotSec > effEnd - 0.30)
+                    return false;
+                if (!CanSchedule(tank, invulnCand.Skill, castSec))
+                    return false;
+
+                var coveredCount = 0;
+                foreach (var h in hits)
+                {
+                    if (h.SnapshotSec >= effStart - 0.05 && h.SnapshotSec <= effEnd - 0.30)
                     {
-                        foreach (var altTank in tankMembers)
-                        {
-                            if (altTank.Index == owner.Index) continue;
-                            var altInv = memberSkills.FirstOrDefault(ms => ms.Member.Index == altTank.Index && ms.Skill.IsInvuln);
-                            if (altInv != null && CanSchedule(altTank, altInv.Skill, System.Math.Max(0.0, tb.SnapshotSec - altInv.Skill.LeadTimeSec)))
-                            {
-                                owner = altTank;
-                                tb.OwnerTankIndex = altTank.Index;
-                                tb.TankAssignee = altTank.DisplayLabel;
-                                invulnCand = altInv;
-                                canOwnInvuln = true;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (canOwnInvuln && invulnCand != null && (tb.ForceInvuln || currentTankNet >= tankMaxHp * 1.9 || nearbyClusterCount >= 2 || currentTankNet >= tankMaxHp * 0.95))
-                    {
-                        var castSec = System.Math.Max(0.0, tb.SnapshotSec - invulnCand.Skill.LeadTimeSec);
-                        if (CanSchedule(owner, invulnCand.Skill, castSec))
-                        {
-                            var coveredHits = tankCheckpoints
-                                .Where(x => x.OwnerTankIndex == owner.Index
-                                    && x.SnapshotSec >= castSec + invulnCand.Skill.LeadTimeSec - 0.05
-                                    && x.SnapshotSec <= castSec + invulnCand.Skill.DurationSec - 0.3)
-                                .ToList();
-                            foreach (var ch in coveredHits)
-                                invulnTriedCluster.Add(ch.Index);
-
-                            AddCast(new InternalCast
-                            {
-                                Member = owner,
-                                Skill = invulnCand.Skill,
-                                CastSec = castSec,
-                                EffectiveStartSec = castSec + invulnCand.Skill.LeadTimeSec,
-                                EffectiveEndSec = castSec + invulnCand.Skill.DurationSec,
-                                TargetTankIndex = owner.Index,
-                                Reason = coveredHits.Count > 1
-                                    ? $"死刑无敌→{owner.DisplayLabel} 覆盖 {coveredHits.Count} 连击 ({coveredHits[0].SnapshotSec:F1}s~{coveredHits[^1].SnapshotSec:F1}s)"
-                                    : $"死刑无敌→{owner.DisplayLabel} ({tb.Label})",
-                            });
-                            continue;
-                        }
+                        coveredIds.Add(h.Index);
+                        coveredCount++;
                     }
                 }
+                if (coveredCount == 0)
+                    return false;
 
-                void ApplyPersonalMits(PartyMemberSlot targetOwner)
+                AddCast(new InternalCast
                 {
-                    for (var iter = 0; iter < 8; iter++)
-                    {
-                        var curNet = EstimateNetDamage(tb, tankMaxHp);
-                        if (curNet <= maxAllowedTankHit)
-                            break;
+                    Member = tank,
+                    Skill = invulnCand.Skill,
+                    CastSec = castSec,
+                    EffectiveStartSec = effStart,
+                    EffectiveEndSec = effEnd,
+                    TargetTankIndex = tank.Index,
+                    Reason = coveredCount > 1
+                        ? $"死刑无敌→{tank.DisplayLabel} 覆盖 {coveredCount} 连击 ({hits[0].SnapshotSec:F1}s~{hits[^1].SnapshotSec:F1}s)"
+                        : $"死刑无敌→{tank.DisplayLabel} ({hits[0].Label})",
+                });
+                return true;
+            }
 
-                        var cov = EvaluateCoverage(tb, tankMaxHp);
-                        InternalCast? bestTankCast = null;
-                        var bestScore = double.MinValue;
+            void ApplyPersonalMits(InternalCheckpoint tb, PartyMemberSlot targetOwner)
+            {
+                var sameTankBurstHits = tankCheckpoints.Count(x =>
+                    !x.IsScripted
+                    && x.SnapshotSec >= tb.SnapshotSec - 4.5
+                    && x.SnapshotSec <= tb.SnapshotSec + 6.5
+                    && (x.OwnerTankIndex == targetOwner.Index || (x.TankClusterId == tb.TankClusterId && x.OwnerTankIndex < 0)));
+                var perHitTargetBudget = sameTankBurstHits >= 2
+                    ? System.Math.Min(maxAllowedTankHit, (int)System.Math.Round(tankMaxHp * (1.0 - margin) / System.Math.Min(sameTankBurstHits, 2.25)))
+                    : maxAllowedTankHit;
+
+                for (var iter = 0; iter < 8; iter++)
+                {
+                    var curNet = EstimateNetDamage(tb, tankMaxHp);
+                    if (curNet <= perHitTargetBudget)
+                        break;
+
+                    var cov = EvaluateCoverage(tb, tankMaxHp);
+                    InternalCast? bestTankCast = null;
+                    var bestScore = double.MinValue;
+
+                    // 第一轮优先使用 TankSelf / TankSingle (oGCD)；若全用完仍致死或连续多段死刑远超单段预算，才允许紧急借用 oGCD RaidMit
+                    for (var pass = 0; pass < 2 && bestTankCast == null; pass++)
+                    {
+                        var allowRaidEmergency = pass == 1 && (curNet >= tankMaxHp || (sameTankBurstHits >= 2 && curNet > perHitTargetBudget * 1.15));
+                        if (pass == 1 && !allowRaidEmergency)
+                            break;
 
                         foreach (var cand in memberSkills)
                         {
                             var sk = cand.Skill;
                             var isOwn = string.Equals(sk.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase) && cand.Member.Index == targetOwner.Index;
                             var isSingle = string.Equals(sk.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase);
-                            if (!isOwn && !isSingle)
+                            var isRaidEmergency = allowRaidEmergency
+                                && string.Equals(sk.Scope, "Raid", StringComparison.OrdinalIgnoreCase)
+                                && string.Equals(sk.Category, "RaidMit", StringComparison.OrdinalIgnoreCase)
+                                && sk.GcdTax <= 0;
+                            if (!isOwn && !isSingle && !isRaidEmergency)
                                 continue;
-                            if (sk.IsInvuln)
+                            if (sk.IsInvuln || sk.GcdTax > 0)
                                 continue;
                             if (cov.MemberSkillsActive.Contains((cand.Member.Index, sk.Key)))
+                                continue;
+                            if (isRaidEmergency && !string.IsNullOrWhiteSpace(sk.StackGroup) && cov.StackGroups.Contains(sk.StackGroup))
                                 continue;
 
                             var mitVal = sk.GetMitigationFor(tb.DamageType);
@@ -707,8 +745,22 @@ public static class MitigationSolver
                             if (mitVal <= 0 && shieldVal <= 0)
                                 continue;
 
+                            // 换 T 集群保护：若施法坦克自己 12s 内（或同集群后续命中）也要接死刑，不把单保提前交出去
+                            if (string.Equals(sk.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase)
+                                && cand.Member.Role == "Tank"
+                                && cand.Member.Index != targetOwner.Index)
+                            {
+                                var selfUpcomingTb = tankCheckpoints.Any(x =>
+                                    !x.IsScripted
+                                    && x.SnapshotSec > tb.SnapshotSec + 0.1
+                                    && x.SnapshotSec <= tb.SnapshotSec + System.Math.Min(12.0, sk.CooldownSec - 0.5)
+                                    && (x.OwnerTankIndex == cand.Member.Index || (x.TankClusterId == tb.TankClusterId && x.OwnerTankIndex < 0)));
+                                if (selfUpcomingTb)
+                                    continue;
+                            }
+
                             var castSec = System.Math.Max(0.0, tb.SnapshotSec - sk.LeadTimeSec);
-                            if (!CanSchedule(cand.Member, sk, castSec))
+                            if (!CanSchedule(cand.Member, sk, castSec, tb.SnapshotSec))
                                 continue;
 
                             var effStart = castSec + sk.LeadTimeSec;
@@ -733,52 +785,327 @@ public static class MitigationSolver
                                     CastSec = castSec,
                                     EffectiveStartSec = effStart,
                                     EffectiveEndSec = effEnd,
-                                    TargetTankIndex = targetOwner.Index,
-                                    Reason = multiHitCount > 1
-                                        ? $"坦克减伤→{targetOwner.DisplayLabel} 覆盖 {multiHitCount} 次 ({tb.Label})"
-                                        : $"坦克死刑减伤→{targetOwner.DisplayLabel} ({tb.Label})",
+                                    TargetTankIndex = isRaidEmergency ? -1 : targetOwner.Index,
+                                    Reason = isRaidEmergency
+                                        ? $"死刑紧急团队减伤→{targetOwner.DisplayLabel} ({tb.Label})"
+                                        : (multiHitCount > 1
+                                            ? $"坦克减伤→{targetOwner.DisplayLabel} 覆盖 {multiHitCount} 次 ({tb.Label})"
+                                            : $"坦克死刑减伤→{targetOwner.DisplayLabel} ({tb.Label})"),
                                 };
                             }
                         }
-
-                        if (bestTankCast == null)
-                            break;
-                        AddCast(bestTankCast);
                     }
-                }
 
-                ApplyPersonalMits(owner);
-
-                // 若当前坦克减伤全 CD 仍致死（Auto 模式），自动换给有 30%/40% 大减就绪的副/主坦接手
-                if (tb.TankStrategy == nameof(TankbusterStrategy.Auto)
-                    && tankMembers.Count >= 2
-                    && EstimateNetDamage(tb, tankMaxHp) >= tankMaxHp)
-                {
-                    foreach (var altTank in tankMembers)
-                    {
-                        if (altTank.Index == owner.Index)
-                            continue;
-                        var busyNow = tankCheckpoints.Any(x =>
-                            x.Index != tb.Index && x.OwnerTankIndex == altTank.Index
-                            && System.Math.Abs(x.SnapshotSec - tb.SnapshotSec) <= 0.5);
-                        if (busyNow)
-                            continue;
-
-                        var hasBigMit = memberSkills.Any(ms =>
-                            ms.Member.Index == altTank.Index
-                            && string.Equals(ms.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase)
-                            && !ms.Skill.IsInvuln
-                            && ms.Skill.GetMitigationFor(tb.DamageType) >= 0.30
-                            && CanSchedule(altTank, ms.Skill, System.Math.Max(0.0, tb.SnapshotSec - ms.Skill.LeadTimeSec)));
-                        if (!hasBigMit)
-                            continue;
-
-                        tb.OwnerTankIndex = altTank.Index;
-                        tb.TankAssignee = altTank.DisplayLabel;
-                        ApplyPersonalMits(altTank);
+                    if (bestTankCast == null)
                         break;
+                    AddCast(bestTankCast);
+                }
+            }
+
+            var invulnCoveredIds = new HashSet<int>();
+            var orderedClusters = tankClusters.OrderBy(c => c.StartSec).ThenBy(c => c.ClusterId).ToList();
+
+            foreach (var cl in orderedClusters)
+            {
+                var clHits = tankCheckpoints
+                    .Where(x => !x.IsScripted && x.TankClusterId == cl.ClusterId)
+                    .OrderBy(x => x.SnapshotSec)
+                    .ThenBy(x => x.Index)
+                    .ToList();
+                if (clHits.Count == 0)
+                    continue;
+
+                var isAuto = string.Equals(cl.RequestedStrategy, nameof(TankbusterStrategy.Auto), StringComparison.OrdinalIgnoreCase);
+
+                if (!isAuto)
+                {
+                    // 用户手动指定的打法：尊重用户指派，按各坦分组施加无敌/减伤，并记录真实易伤
+                    foreach (var tankGrp in clHits.GroupBy(h => h.OwnerTankIndex))
+                    {
+                        var owner = party.FirstOrDefault(p => p.Index == tankGrp.Key) ?? mtSlot;
+                        var hitsForTank = tankGrp.ToList();
+                        if (hitsForTank.Any(h => h.ForceInvuln))
+                        {
+                            for (var i = 0; i < hitsForTank.Count; i++)
+                            {
+                                if (invulnCoveredIds.Contains(hitsForTank[i].Index))
+                                    continue;
+                                TryScheduleInvulnForHits(owner, hitsForTank.Skip(i).ToList(), requireCoverAll: false, invulnCoveredIds);
+                            }
+                        }
+
+                        foreach (var h in hitsForTank)
+                        {
+                            if (!invulnCoveredIds.Contains(h.Index))
+                                ApplyPersonalMits(h, owner);
+                            RecordVuln(h);
+                        }
+                    }
+                    continue;
+                }
+
+                if (cl.IsDualTankHit && tankMembers.Count >= 2 && stSlot.Index != mtSlot.Index)
+                {
+                    // 双坦同吃：先检查同一时刻若为不同属性双点名（如 P5 暗光双翼），且某坦已有对应易伤，则交换双坦目标
+                    foreach (var simGrp in clHits.GroupBy(h => System.Math.Round(h.SnapshotSec, 1)))
+                    {
+                        var pair = simGrp.ToList();
+                        if (pair.Count == 2 && pair[0].OwnerTankIndex != pair[1].OwnerTankIndex
+                            && !string.Equals(pair[0].DamageType, pair[1].DamageType, StringComparison.OrdinalIgnoreCase))
+                        {
+                            var h0 = pair[0];
+                            var h1 = pair[1];
+                            var bad0 = FindActiveVuln(h0.OwnerTankIndex, h0.DamageType, h0.SnapshotSec) != null;
+                            var bad1 = FindActiveVuln(h1.OwnerTankIndex, h1.DamageType, h1.SnapshotSec) != null;
+                            var swapOk0 = FindActiveVuln(h1.OwnerTankIndex, h0.DamageType, h0.SnapshotSec) == null;
+                            var swapOk1 = FindActiveVuln(h0.OwnerTankIndex, h1.DamageType, h1.SnapshotSec) == null;
+                            if ((bad0 || bad1) && swapOk0 && swapOk1)
+                            {
+                                (h0.OwnerTankIndex, h1.OwnerTankIndex) = (h1.OwnerTankIndex, h0.OwnerTankIndex);
+                                (h0.TankAssignee, h1.TankAssignee) = (h1.TankAssignee, h0.TankAssignee);
+                            }
+                        }
+                    }
+
+                    var mtInvulned = false;
+                    var stInvulned = false;
+                    foreach (var tankGrp in clHits.GroupBy(h => h.OwnerTankIndex))
+                    {
+                        var owner = party.FirstOrDefault(p => p.Index == tankGrp.Key) ?? mtSlot;
+                        var hitsForTank = tankGrp.ToList();
+                        var needsInvuln = false;
+
+                        // 模拟本坦依次吃下自己的连击，判断是否会在易伤期间吃第二下或单发超致死
+                        var simVulnUntil = -1.0;
+                        var simVulnType = string.Empty;
+                        foreach (var h in hitsForTank)
+                        {
+                            if (FindActiveVuln(owner.Index, h.DamageType, h.SnapshotSec) != null
+                                || (simVulnUntil - 0.05 > h.SnapshotSec && DoesVulnApply(simVulnType, h.DamageType))
+                                || EstimateNetDamage(h, tankMaxHp) >= tankMaxHp * 2.4)
+                            {
+                                needsInvuln = true;
+                                break;
+                            }
+                            if (h.InflictsTankVuln && h.TankVulnDurationSec > 0.2)
+                            {
+                                simVulnUntil = h.HitSec + h.TankVulnDurationSec;
+                                simVulnType = h.TankVulnType;
+                            }
+                        }
+
+                        if (needsInvuln && TryScheduleInvulnForHits(owner, hitsForTank, requireCoverAll: true, invulnCoveredIds))
+                        {
+                            if (owner.Index == mtSlot.Index) mtInvulned = true;
+                            else stInvulned = true;
+                        }
+                        else if (needsInvuln && hitsForTank.Count > 1)
+                        {
+                            // 若单次无敌不能覆盖整组（如超过10s），至少对处于易伤中的命中尝试无敌
+                            for (var i = 0; i < hitsForTank.Count; i++)
+                            {
+                                if (invulnCoveredIds.Contains(hitsForTank[i].Index))
+                                    continue;
+                                var h = hitsForTank[i];
+                                if (FindActiveVuln(owner.Index, h.DamageType, h.SnapshotSec) != null || i > 0 && hitsForTank[0].InflictsTankVuln)
+                                {
+                                    if (TryScheduleInvulnForHits(owner, hitsForTank.Skip(i).ToList(), requireCoverAll: false, invulnCoveredIds))
+                                    {
+                                        if (owner.Index == mtSlot.Index) mtInvulned = true;
+                                        else stInvulned = true;
+                                    }
+                                }
+                            }
+                        }
+
+                        foreach (var h in hitsForTank)
+                        {
+                            if (!invulnCoveredIds.Contains(h.Index))
+                                ApplyPersonalMits(h, owner);
+                            RecordVuln(h);
+                        }
+
+                        if (hitsForTank.Count >= 2 && hitsForTank.Sum(h => invulnCoveredIds.Contains(h.Index) ? 0 : EstimateNetDamage(h, tankMaxHp)) >= tankMaxHp * 1.55)
+                        {
+                            if (TryScheduleInvulnForHits(owner, hitsForTank, requireCoverAll: true, invulnCoveredIds)
+                                || TryScheduleInvulnForHits(owner, hitsForTank, requireCoverAll: false, invulnCoveredIds))
+                            {
+                                if (owner.Index == mtSlot.Index) mtInvulned = true;
+                                else stInvulned = true;
+                            }
+                        }
+                    }
+
+                    var dualStrat = (mtInvulned && stInvulned) ? nameof(TankbusterStrategy.BothInvuln)
+                        : mtInvulned ? nameof(TankbusterStrategy.MtInvuln)
+                        : stInvulned ? nameof(TankbusterStrategy.StInvuln)
+                        : nameof(TankbusterStrategy.BothMit);
+                    cl.AppliedStrategy = dualStrat;
+                    foreach (var h in clHits)
+                        h.TankStrategy = dualStrat;
+                    continue;
+                }
+
+                // 单坦死刑（单段或多段连击）
+                var firstHit = clHits[0];
+                var mtVuln0 = FindActiveVuln(mtSlot.Index, firstHit.DamageType, firstHit.SnapshotSec);
+                var stVuln0 = stSlot.Index != mtSlot.Index ? FindActiveVuln(stSlot.Index, firstHit.DamageType, firstHit.SnapshotSec) : mtVuln0;
+                var mtClean = mtVuln0 == null;
+                var stClean = stSlot.Index != mtSlot.Index && stVuln0 == null;
+
+                PartyMemberSlot preferredTank;
+                if (mtClean && !stClean)
+                    preferredTank = mtSlot;
+                else if (!mtClean && stClean)
+                    preferredTank = stSlot;
+                else if (mtClean && stClean)
+                    preferredTank = (lastSingleTankIdx == mtSlot.Index && stSlot.Index != mtSlot.Index) ? stSlot : mtSlot;
+                else
+                    preferredTank = (stVuln0 != null && mtVuln0 != null && stVuln0.Value.ExpiresAtSec < mtVuln0.Value.ExpiresAtSec) ? stSlot : mtSlot;
+
+                var secondaryTank = preferredTank.Index == mtSlot.Index ? stSlot : mtSlot;
+                var clusterTotalRaw = clHits.Sum(h => h.EffectiveRawDamage);
+                var clusterNeedsSpecial = cl.RequiresSwapOrInvuln
+                    || firstHit.EffectiveRawDamage >= tankMaxHp * 1.85
+                    || (clHits.Count >= 2 && clusterTotalRaw >= tankMaxHp * 2.5)
+                    || (!mtClean && !stClean);
+
+                // 优先级 1：附带易伤连击 / 超重死刑 / 双坦均在易伤中 -> 优先由干净坦克用无敌全覆盖整组
+                if (clusterNeedsSpecial)
+                {
+                    PartyMemberSlot? invulnChosen = null;
+                    if (TryScheduleInvulnForHits(preferredTank, clHits, requireCoverAll: true, invulnCoveredIds))
+                        invulnChosen = preferredTank;
+                    else if (secondaryTank.Index != preferredTank.Index && TryScheduleInvulnForHits(secondaryTank, clHits, requireCoverAll: true, invulnCoveredIds))
+                        invulnChosen = secondaryTank;
+
+                    if (invulnChosen != null)
+                    {
+                        var invStrat = invulnChosen.Index == mtSlot.Index
+                            ? nameof(TankbusterStrategy.MtInvuln)
+                            : nameof(TankbusterStrategy.StInvuln);
+                        foreach (var h in clHits)
+                        {
+                            h.OwnerTankIndex = invulnChosen.Index;
+                            h.TankAssignee = invulnChosen.DisplayLabel;
+                            h.TankStrategy = invStrat;
+                            if (!invulnCoveredIds.Contains(h.Index))
+                                ApplyPersonalMits(h, invulnChosen);
+                            RecordVuln(h);
+                        }
+                        cl.AppliedStrategy = invStrat;
+                        lastSingleTankIdx = invulnChosen.Index;
+                        continue;
                     }
                 }
+
+                // 优先级 2：附带易伤的多段连击且无法全无敌 -> Auto 强制自动切换为换 T 各吃（MT→ST 或 ST→MT）
+                if (cl.RequiresSwapOrInvuln && stSlot.Index != mtSlot.Index)
+                {
+                    var swapStrat = preferredTank.Index == mtSlot.Index
+                        ? nameof(TankbusterStrategy.SwapMtFirst)
+                        : nameof(TankbusterStrategy.SwapStFirst);
+                    var prevTank = preferredTank;
+
+                    for (var hIdx = 0; hIdx < clHits.Count; hIdx++)
+                    {
+                        var h = clHits[hIdx];
+                        PartyMemberSlot chosen;
+                        if (hIdx == 0)
+                        {
+                            chosen = preferredTank;
+                        }
+                        else
+                        {
+                            var altOfPrev = prevTank.Index == mtSlot.Index ? stSlot : mtSlot;
+                            var prevCleanNow = FindActiveVuln(prevTank.Index, h.DamageType, h.SnapshotSec) == null;
+                            var altCleanNow = FindActiveVuln(altOfPrev.Index, h.DamageType, h.SnapshotSec) == null;
+
+                            if (!prevCleanNow && altCleanNow)
+                                chosen = altOfPrev;
+                            else if (prevCleanNow && !altCleanNow)
+                                chosen = prevTank;
+                            else
+                                chosen = altOfPrev;
+                        }
+
+                        h.OwnerTankIndex = chosen.Index;
+                        h.TankAssignee = chosen.DisplayLabel;
+                        h.TankStrategy = swapStrat;
+
+                        ApplyPersonalMits(h, chosen);
+                        if (EstimateNetDamage(h, tankMaxHp) >= tankMaxHp)
+                            TryScheduleInvulnForHits(chosen, new List<InternalCheckpoint> { h }, requireCoverAll: false, invulnCoveredIds);
+
+                        RecordVuln(h);
+                        prevTank = chosen;
+                    }
+
+                    cl.AppliedStrategy = swapStrat;
+                    lastSingleTankIdx = prevTank.Index;
+                    continue;
+                }
+
+                // 优先级 3：普通单下或无叠层易伤的连击 -> 分配给干净坦克，减伤覆盖，若仍致死则转交另一位干净坦克
+                var activeOwner = preferredTank;
+                foreach (var h in clHits)
+                {
+                    h.OwnerTankIndex = activeOwner.Index;
+                    h.TankAssignee = activeOwner.DisplayLabel;
+                    ApplyPersonalMits(h, activeOwner);
+                }
+
+                var totalClusterNet = clHits.Sum(h => invulnCoveredIds.Contains(h.Index) ? 0 : EstimateNetDamage(h, tankMaxHp));
+                var anyLethal = clHits.Any(h => !invulnCoveredIds.Contains(h.Index) && EstimateNetDamage(h, tankMaxHp) >= tankMaxHp)
+                    || (clHits.Count >= 2 && totalClusterNet >= tankMaxHp * 1.05);
+                if (anyLethal && secondaryTank.Index != activeOwner.Index)
+                {
+                    var altCleanAll = clHits.All(h => FindActiveVuln(secondaryTank.Index, h.DamageType, h.SnapshotSec) == null);
+                    var hasBigMit = memberSkills.Any(ms =>
+                        ms.Member.Index == secondaryTank.Index
+                        && string.Equals(ms.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase)
+                        && !ms.Skill.IsInvuln
+                        && ms.Skill.GetMitigationFor(firstHit.DamageType) >= 0.30
+                        && CanSchedule(secondaryTank, ms.Skill, System.Math.Max(0.0, firstHit.SnapshotSec - ms.Skill.LeadTimeSec)));
+                    if (altCleanAll && hasBigMit)
+                    {
+                        activeOwner = secondaryTank;
+                        foreach (var h in clHits)
+                        {
+                            h.OwnerTankIndex = activeOwner.Index;
+                            h.TankAssignee = activeOwner.DisplayLabel;
+                            ApplyPersonalMits(h, activeOwner);
+                        }
+                    }
+                    else
+                    {
+                        // 减伤全交完仍致命，尝试当前或另一位干净坦开无敌兜底
+                        if (!TryScheduleInvulnForHits(activeOwner, clHits, requireCoverAll: false, invulnCoveredIds) && altCleanAll)
+                        {
+                            if (TryScheduleInvulnForHits(secondaryTank, clHits, requireCoverAll: false, invulnCoveredIds))
+                            {
+                                activeOwner = secondaryTank;
+                                foreach (var h in clHits)
+                                {
+                                    h.OwnerTankIndex = activeOwner.Index;
+                                    h.TankAssignee = activeOwner.DisplayLabel;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                var usedInvuln = clHits.Any(h => invulnCoveredIds.Contains(h.Index));
+                var finalStrat = usedInvuln
+                    ? (activeOwner.Index == mtSlot.Index ? nameof(TankbusterStrategy.MtInvuln) : nameof(TankbusterStrategy.StInvuln))
+                    : (activeOwner.Index == mtSlot.Index ? nameof(TankbusterStrategy.MtMit) : nameof(TankbusterStrategy.StMit));
+                cl.AppliedStrategy = finalStrat;
+                foreach (var h in clHits)
+                {
+                    h.TankStrategy = finalStrat;
+                    RecordVuln(h);
+                }
+                lastSingleTankIdx = activeOwner.Index;
             }
         }
 
@@ -981,20 +1308,342 @@ public static class MitigationSolver
             prevHitSec = cp.HitSec;
         }
 
-        // 坦克线血量评估
+        // 坦克线连续血量仿真（按坦克分槽追踪真实掉血、可消耗盾池、段间自然与技能回血、单保插空抬血、真实易伤状态追踪）
         var tankSafe = 0;
         var tankWarn = 0;
         var tankLethal = 0;
         var minTankSafety = (int)System.Math.Ceiling(tankMaxHp * margin);
+        var activeEvalVulns = new List<(int TankIndex, string VulnType, double ExpiresAtSec, string Name)>();
+        var orderedTankCheckpoints = tankCheckpoints.OrderBy(x => x.HitSec).ThenBy(x => x.Index).ToList();
 
-        foreach (var tb in tankCheckpoints)
+        var tankHp = new Dictionary<int, int>();
+        var tankPrevHitSec = new Dictionary<int, double>();
+        var remainingShieldByCast = new Dictionary<(int CastIdx, int TankIdx), int>();
+        var consumedBuiltInHealCast = new HashSet<(int CastIdx, int TankIdx)>();
+
+        // 收集全团线已排入的 Raid 即时治疗/HoT，供后续坦克段间血线恢复参考
+        var raidHealEventsForTanks = new List<(double TimeSec, double EndSec, int InstantAmount, int HotTotalAmount, string Label)>();
+        foreach (var c in scheduled)
         {
+            if (!string.Equals(c.Skill.Scope, "Raid", StringComparison.OrdinalIgnoreCase))
+                continue;
+            var instant = MitigationCatalog.ComputeHealHp(c.Skill, level);
+            var hot = MitigationCatalog.ComputeHotTotalHp(c.Skill, level);
+            if (instant > 0 || hot > 0)
+            {
+                raidHealEventsForTanks.Add((
+                    c.CastSec + 0.8,
+                    System.Math.Min(timeline.DurationSec, c.CastSec + System.Math.Max(1.0, c.Skill.DurationSec)),
+                    instant,
+                    hot,
+                    $"{c.Member.JobCode}:{c.Skill.Name}"));
+            }
+        }
+
+        for (var tbIdx = 0; tbIdx < orderedTankCheckpoints.Count; tbIdx++)
+        {
+            var tb = orderedTankCheckpoints[tbIdx];
+            var tankKey = tb.OwnerTankIndex;
+            var prevSec = tankPrevHitSec.TryGetValue(tankKey, out var ps) ? ps : -100.0;
+            var dt = prevSec < -50.0 ? 999.0 : System.Math.Max(0.0, tb.HitSec - prevSec);
+
+            var tbHeals = new List<string>();
+            int tHp;
+            if (dt >= 12.0)
+            {
+                // 两次独立死刑间隔 >= 12s，默认自然回满至满血
+                tHp = tankMaxHp;
+            }
+            else
+            {
+                tHp = tankHp.TryGetValue(tankKey, out var curHp) ? curHp : tankMaxHp;
+
+                // 1) 段间基础自然/小仙女/贤炮/1-2-3 战续恢复 (~1.2% MaxHP/s)
+                var ambientHeal = (int)System.Math.Round(tankMaxHp * 0.012 * dt);
+                if (ambientHeal > 0 && tHp < tankMaxHp)
+                    tHp = System.Math.Min(tankMaxHp, tHp + ambientHeal);
+
+                // 2) 全团线刚好落在此间隙内的群奶 / HoT
+                foreach (var rh in raidHealEventsForTanks)
+                {
+                    if (rh.InstantAmount > 0 && rh.TimeSec > prevSec && rh.TimeSec <= tb.HitSec && tHp < tankMaxHp)
+                    {
+                        tHp = System.Math.Min(tankMaxHp, tHp + rh.InstantAmount);
+                        tbHeals.Add($"{rh.Label}(+{rh.InstantAmount / 1000.0:F0}k 团奶)");
+                    }
+                    if (rh.HotTotalAmount > 0 && rh.EndSec > prevSec && rh.TimeSec < tb.HitSec && tHp < tankMaxHp)
+                    {
+                        var overlap = System.Math.Min(tb.HitSec, rh.EndSec) - System.Math.Max(prevSec, rh.TimeSec);
+                        var dur = System.Math.Max(1.0, rh.EndSec - rh.TimeSec);
+                        if (overlap > 0.2)
+                        {
+                            var hotPart = (int)System.Math.Round(rh.HotTotalAmount * (overlap / dur));
+                            if (hotPart > 0)
+                                tHp = System.Math.Min(tankMaxHp, tHp + hotPart);
+                        }
+                    }
+                }
+
+                // 3) 覆盖当前窗口的坦克自回/单奶 HoT（极光/以太契约/泰然自若/圣盾阵/河流神之瓶/苏生之炎）
+                foreach (var c in scheduled)
+                {
+                    if (!string.Equals(c.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase)
+                        && !string.Equals(c.Skill.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (string.Equals(c.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase) && c.Member.Index != tankKey)
+                        continue;
+                    if (string.Equals(c.Skill.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase) && c.TargetTankIndex >= 0 && c.TargetTankIndex != tankKey)
+                        continue;
+
+                    var hotTotal = MitigationCatalog.ComputeHotTotalHp(c.Skill, level);
+                    if (hotTotal <= 0)
+                        continue;
+                    var hotStart = c.CastSec + 0.5;
+                    var hotEnd = c.CastSec + System.Math.Max(1.0, c.Skill.DurationSec);
+                    if (hotEnd > prevSec && hotStart < tb.HitSec && tHp < tankMaxHp)
+                    {
+                        var overlap = System.Math.Min(tb.HitSec, hotEnd) - System.Math.Max(prevSec, hotStart);
+                        var dur = System.Math.Max(1.0, hotEnd - hotStart);
+                        if (overlap > 0.2)
+                        {
+                            var hotPart = (int)System.Math.Round(hotTotal * (overlap / dur));
+                            if (hotPart > 0)
+                                tHp = System.Math.Min(tankMaxHp, tHp + hotPart);
+                        }
+                    }
+                }
+
+                // 4) TankPersonal 附带的一次性即时回血（如刚玉余韵 36k / 暗影卫 45k / 原初血气 35k / 生命回生法 25k / 白牛 32k / 擢升 28k）
+                for (var ci = 0; ci < scheduled.Count; ci++)
+                {
+                    if (tHp >= tankMaxHp)
+                        break;
+                    var c = scheduled[ci];
+                    if (c.Skill.Category == "TankHealOgcd")
+                        continue;
+                    if (string.Equals(c.Skill.Scope, "Raid", StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (string.Equals(c.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase) && c.Member.Index != tankKey)
+                        continue;
+                    if (string.Equals(c.Skill.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase) && c.TargetTankIndex >= 0 && c.TargetTankIndex != tankKey)
+                        continue;
+                    if (tb.SnapshotSec < c.EffectiveStartSec - 0.05 || tb.SnapshotSec > c.EffectiveEndSec - 0.15)
+                        continue;
+                    if (consumedBuiltInHealCast.Contains((ci, tankKey)))
+                        continue;
+
+                    var builtInHeal = MitigationCatalog.ComputeHealHp(c.Skill, level);
+                    if (builtInHeal > 0)
+                    {
+                        consumedBuiltInHealCast.Add((ci, tankKey));
+                        tHp = System.Math.Min(tankMaxHp, tHp + builtInHeal);
+                        tbHeals.Add($"{c.Member.JobCode}:{c.Skill.Name}(+{builtInHeal / 1000.0:F0}k)");
+                    }
+                }
+            }
+
             var cov = EvaluateCoverage(tb, tankMaxHp);
+            var invulnKeepsHp = cov.HasInvuln && scheduled.Any(c =>
+                c.Skill.IsInvuln
+                && c.Skill.Key == "pld_hallowed_ground"
+                && (c.Member.Index == tankKey || c.TargetTankIndex == tankKey)
+                && tb.SnapshotSec >= c.EffectiveStartSec - 0.05
+                && tb.SnapshotSec <= c.EffectiveEndSec - 0.15);
+
+            (int TankIndex, string VulnType, double ExpiresAtSec, string Name)? matchedVuln = null;
+            for (var vi = activeEvalVulns.Count - 1; vi >= 0; vi--)
+            {
+                var v = activeEvalVulns[vi];
+                if (v.TankIndex == tb.OwnerTankIndex && v.ExpiresAtSec - 0.05 > tb.SnapshotSec && DoesVulnApply(v.VulnType, tb.DamageType))
+                {
+                    matchedVuln = v;
+                    break;
+                }
+            }
+
+            // 可消耗单盾/团盾池：同一施法提供的护盾在多段连击中只能消耗一次，未耗尽的余量才会结转到下一段
+            int ConsumeCoveringShields(int rawMitigatedDamage)
+            {
+                if (tb.IsScripted || cov.HasInvuln || rawMitigatedDamage <= 0)
+                    return 0;
+
+                var absorbedTotal = 0;
+                var dmgLeft = rawMitigatedDamage;
+                for (var ci = 0; ci < scheduled.Count && dmgLeft > 0; ci++)
+                {
+                    var c = scheduled[ci];
+                    if (string.Equals(c.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase) && c.Member.Index != tankKey)
+                        continue;
+                    if (string.Equals(c.Skill.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase) && c.TargetTankIndex >= 0 && c.TargetTankIndex != tankKey)
+                        continue;
+                    if (tb.SnapshotSec < c.EffectiveStartSec - 0.05 || tb.SnapshotSec > c.EffectiveEndSec - 0.15)
+                        continue;
+
+                    var fullShield = MitigationCatalog.ComputeShieldHp(c.Skill, tankMaxHp, level);
+                    if (fullShield <= 0)
+                        continue;
+
+                    var poolKey = (ci, tankKey);
+                    if (!remainingShieldByCast.TryGetValue(poolKey, out var rem))
+                        rem = fullShield;
+
+                    if (rem <= 0)
+                        continue;
+
+                    var used = System.Math.Min(rem, dmgLeft);
+                    remainingShieldByCast[poolKey] = rem - used;
+                    absorbedTotal += used;
+                    dmgLeft -= used;
+                }
+                return absorbedTotal;
+            }
+
+            int mitigatedPreShield;
+            if (tb.IsScripted)
+            {
+                mitigatedPreShield = tb.EffectiveRawDamage;
+            }
+            else if (cov.HasInvuln)
+            {
+                mitigatedPreShield = 0;
+                if (matchedVuln != null)
+                    tb.VulnWarningNote = $"无敌免疫易伤 ({matchedVuln.Value.Name})";
+            }
+            else if (matchedVuln != null)
+            {
+                tb.IsVulnViolation = true;
+                tb.VulnWarningNote = $"易伤致死：{matchedVuln.Value.Name} 未消退期间重复吃死刑（需换T或无敌）";
+                var vulnRaw = tb.EffectiveRawDamage * 5;
+                mitigatedPreShield = System.Math.Max(tankMaxHp + 1, (int)System.Math.Round(vulnRaw * cov.Mult));
+            }
+            else
+            {
+                mitigatedPreShield = (int)System.Math.Round(tb.EffectiveRawDamage * cov.Mult);
+            }
+
+            var shieldUsed = ConsumeCoveringShields(mitigatedPreShield);
             var netDmg = tb.IsScripted
                 ? tb.EffectiveRawDamage
-                : (cov.HasInvuln ? 0 : System.Math.Max(0, (int)System.Math.Round(tb.EffectiveRawDamage * cov.Mult) - cov.Shield));
-            var hpBefore = tankMaxHp;
-            var hpAfter = cov.HasInvuln ? 1 : hpBefore - netDmg;
+                : (cov.HasInvuln ? 0 : System.Math.Max(0, mitigatedPreShield - shieldUsed));
+
+            // 5) 段间/战前主动插空单保抬血与预盾（Pass 0 仅在残血时用 oGCD 抬血；Pass 1 在仍致死/危险时允许 GCD 单奶或战前单盾）
+            if (!tb.IsScripted && !cov.HasInvuln && !tb.IsVulnViolation && tHp - netDmg < minTankSafety)
+            {
+                var maxOgcdWeaves = dt < 12.0 ? System.Math.Max(1, (int)System.Math.Floor(dt / 0.8)) : 0;
+                var maxGcdWeaves = dt < 12.0 ? System.Math.Max(1, (int)System.Math.Floor(dt / 2.4)) : 1;
+                var gapWeaveCount = new Dictionary<(int MemberIdx, bool IsGcd), int>();
+
+                for (var healPass = 0; healPass < 2; healPass++)
+                {
+                    var allowGcdSingle = healPass == 1;
+                    if (!allowGcdSingle && (dt >= 12.0 || tHp >= tankMaxHp))
+                        continue;
+                    if (allowGcdSingle && dt < 1.8)
+                        continue;
+
+                    for (var gIter = 0; gIter < 4; gIter++)
+                    {
+                        if (tHp - netDmg >= minTankSafety)
+                            break;
+
+                        MemberSkillCandidate? bestGapHeal = null;
+                        var bestGapScore = double.MinValue;
+                        var bestGapCastSec = 0.0;
+                        var bestGapAmt = 0;
+
+                        foreach (var cand in memberSkills)
+                        {
+                            var sk = cand.Skill;
+                            if (!allowGcdSingle && sk.Category != "TankHealOgcd")
+                                continue;
+                            if (allowGcdSingle && sk.Category != "TankHealGcd")
+                                continue;
+                            var isOwn = string.Equals(sk.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase) && cand.Member.Index == tb.OwnerTankIndex;
+                            var isSingle = string.Equals(sk.Scope, "TankSingle", StringComparison.OrdinalIgnoreCase);
+                            if (!isOwn && !isSingle)
+                                continue;
+
+                            var instant = MitigationCatalog.ComputeHealHp(sk, level);
+                            var hot = MitigationCatalog.ComputeHotTotalHp(sk, level);
+                            var shieldGcd = allowGcdSingle ? MitigationCatalog.ComputeShieldHp(sk, tankMaxHp, level) : 0;
+
+                            // 满血状态只允许加单盾（鼓舞/均衡诊断），不浪费纯治疗
+                            if (tHp >= tankMaxHp && shieldGcd <= 0)
+                                continue;
+
+                            var limitInGap = allowGcdSingle
+                                ? (sk.LeadTimeSec <= 0.8 ? 1 + System.Math.Max(0, (int)System.Math.Floor((dt - 0.35) / 2.5)) : maxGcdWeaves)
+                                : maxOgcdWeaves;
+                            var usedInGap = gapWeaveCount.TryGetValue((cand.Member.Index, allowGcdSingle), out var gc) ? gc : 0;
+                            if (usedInGap >= limitInGap)
+                                continue;
+
+                            var stepSec = allowGcdSingle ? 2.5 : 0.70;
+                            var latestValidCast = tb.HitSec - (allowGcdSingle ? sk.LeadTimeSec : 0.25);
+                            var earliestGapCast = dt >= 12.0 ? tb.HitSec - sk.LeadTimeSec - 1.5 : prevSec + (allowGcdSingle && sk.LeadTimeSec <= 0.8 ? 0.30 : 0.55);
+                            var castSec = System.Math.Min(latestValidCast, earliestGapCast + usedInGap * stepSec);
+                            if (castSec < 0 || (dt < 12.0 && castSec <= prevSec + 0.15) || castSec > tb.HitSec - 0.15)
+                                continue;
+                            if (!CanSchedule(cand.Member, sk, castSec))
+                            {
+                                if (latestValidCast > castSec + 0.05 && CanSchedule(cand.Member, sk, latestValidCast))
+                                    castSec = latestValidCast;
+                                else
+                                    continue;
+                            }
+
+                            var remainingWindow = System.Math.Max(0.2, tb.HitSec - castSec);
+                            var effectiveHot = hot > 0
+                                ? (int)System.Math.Round(hot * System.Math.Min(1.0, remainingWindow / System.Math.Max(1.0, sk.DurationSec)))
+                                : 0;
+                            var healApplied = tHp < tankMaxHp ? System.Math.Min(tankMaxHp - tHp, instant + effectiveHot) : 0;
+                            var effectiveAmt = healApplied + shieldGcd;
+                            if (effectiveAmt <= 0)
+                                continue;
+
+                            var score = effectiveAmt / (1.0 + sk.GcdTax * 4.0 + sk.Priority * 0.02 + (sk.CooldownSec / 180.0) * 0.40);
+                            if (score > bestGapScore)
+                            {
+                                bestGapScore = score;
+                                bestGapHeal = cand;
+                                bestGapCastSec = castSec;
+                                bestGapAmt = effectiveAmt;
+                            }
+                        }
+
+                        if (bestGapHeal == null)
+                            break;
+
+                        var shieldPart = allowGcdSingle ? MitigationCatalog.ComputeShieldHp(bestGapHeal.Skill, tankMaxHp, level) : 0;
+                        var healPart = System.Math.Max(0, bestGapAmt - shieldPart);
+                        if (healPart > 0)
+                            tHp = System.Math.Min(tankMaxHp, tHp + healPart);
+                        if (shieldPart > 0)
+                        {
+                            shieldUsed += shieldPart;
+                            netDmg = System.Math.Max(0, netDmg - shieldPart);
+                        }
+                        var kGap = (bestGapHeal.Member.Index, allowGcdSingle);
+                        gapWeaveCount[kGap] = (gapWeaveCount.TryGetValue(kGap, out var curGc) ? curGc : 0) + 1;
+                        tbHeals.Add($"{bestGapHeal.Member.JobCode}:{bestGapHeal.Skill.Name}(+{bestGapAmt / 1000.0:F0}k {(allowGcdSingle ? (shieldPart > 0 && healPart == 0 ? "战前单盾" : "GCD单奶") : "间歇抬血")})");
+                        AddCast(new InternalCast
+                        {
+                            Member = bestGapHeal.Member,
+                            Skill = bestGapHeal.Skill,
+                            CastSec = bestGapCastSec,
+                            EffectiveStartSec = bestGapCastSec + bestGapHeal.Skill.LeadTimeSec,
+                            EffectiveEndSec = bestGapCastSec + bestGapHeal.Skill.DurationSec,
+                            TargetTankIndex = tb.OwnerTankIndex,
+                            Reason = allowGcdSingle
+                                ? $"死刑段间/战前 GCD 单保 ({tb.Label})"
+                                : $"连续死刑段间单奶抬血 ({tb.Label})",
+                        });
+                    }
+                }
+            }
+
+            var hpBefore = tHp;
+            var hpAfter = cov.HasInvuln ? (invulnKeepsHp ? hpBefore : 1) : (hpBefore - netDmg);
             var hpAfterPct = hpAfter * 100.0 / tankMaxHp;
 
             string status;
@@ -1003,7 +1652,7 @@ public static class MitigationSolver
                 status = "Scripted";
                 scriptedCount++;
             }
-            else if (!cov.HasInvuln && hpAfter <= 0)
+            else if (tb.IsVulnViolation || (!cov.HasInvuln && hpAfter <= 0))
             {
                 status = "Lethal";
                 tankLethal++;
@@ -1019,6 +1668,12 @@ public static class MitigationSolver
                 tankSafe++;
             }
 
+            if (tb.InflictsTankVuln && tb.TankVulnDurationSec > 0.2 && tb.OwnerTankIndex >= 0)
+                activeEvalVulns.Add((tb.OwnerTankIndex, tb.TankVulnType, tb.HitSec + tb.TankVulnDurationSec, tb.TankVulnName));
+
+            tankHp[tankKey] = hpAfter <= 0 ? (int)(tankMaxHp * 0.5) : hpAfter;
+            tankPrevHitSec[tankKey] = tb.HitSec;
+
             var activeMits = scheduled
                 .Where(c => (string.Equals(c.Skill.Scope, "Raid", StringComparison.OrdinalIgnoreCase)
                         || (string.Equals(c.Skill.Scope, "TankSelf", StringComparison.OrdinalIgnoreCase) && c.Member.Index == tb.OwnerTankIndex)
@@ -1028,9 +1683,11 @@ public static class MitigationSolver
                 .Select(c => $"{c.Member.JobCode}:{c.Skill.Name}")
                 .ToList();
 
-            // 无敌吃死刑或死刑后残血 (<45%)：自动排入单保/无敌擦屁股 (TankHealOgcd)
-            var tbHeals = new List<string>();
-            if (!tb.IsScripted && (cov.HasInvuln || hpAfter < tankMaxHp * 0.45))
+            // 集群结束后的无敌/残血擦屁股单奶：若本坦 12s 内还有下一段死刑（尤其多段无敌连击），延迟到最后一段吃完再放天赐/单奶
+            var hasNextSameTankHit = orderedTankCheckpoints
+                .Skip(tbIdx + 1)
+                .Any(nx => !nx.IsScripted && nx.OwnerTankIndex == tankKey && nx.HitSec - tb.HitSec < 12.0);
+            if (!tb.IsScripted && !hasNextSameTankHit && ((cov.HasInvuln && !invulnKeepsHp) || hpAfter < tankMaxHp * 0.45))
             {
                 var healCastSec = System.Math.Min(timeline.DurationSec, tb.HitSec + 1.0);
                 var alreadyHealedRecently = scheduled.Any(c =>
@@ -1101,7 +1758,7 @@ public static class MitigationSolver
                 RawDamage = tb.RawDamage,
                 EffectiveRawDamage = tb.EffectiveRawDamage,
                 CombinedMultiplier = cov.HasInvuln ? 0.0 : System.Math.Round(cov.Mult, 3),
-                ShieldAbsorbed = cov.Shield,
+                ShieldAbsorbed = shieldUsed,
                 NetDamage = netDmg,
                 HpBefore = hpBefore,
                 HpAfter = hpAfter,
@@ -1112,6 +1769,12 @@ public static class MitigationSolver
                 TankClusterId = tb.TankClusterId,
                 TankAssignee = tb.TankAssignee,
                 TankStrategy = tb.TankStrategy,
+                InflictsTankVuln = tb.InflictsTankVuln,
+                TankVulnType = tb.TankVulnType,
+                TankVulnName = tb.TankVulnName,
+                TankVulnDurationSec = tb.TankVulnDurationSec,
+                IsVulnViolation = tb.IsVulnViolation,
+                VulnNote = tb.VulnWarningNote,
             });
         }
 
@@ -1407,6 +2070,19 @@ public static class MitigationSolver
             : TankbusterStrategy.Auto;
     }
 
+    public static bool DoesVulnApply(string? vulnType, string? damageType)
+    {
+        if (string.IsNullOrWhiteSpace(vulnType)
+            || string.Equals(vulnType, "All", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(vulnType, "Unknown", StringComparison.OrdinalIgnoreCase)
+            || string.IsNullOrWhiteSpace(damageType)
+            || string.Equals(damageType, "Unknown", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+        return string.Equals(vulnType, damageType, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static (List<InternalCheckpoint> Checkpoints, List<TankbusterClusterSummary> Clusters) BuildTankCheckpoints(
         EncounterDamageTimeline timeline,
         int tankMaxHp,
@@ -1459,8 +2135,10 @@ public static class MitigationSolver
             var reqStrat = overrideMap.TryGetValue(clusterId, out var ov) ? ov : TankbusterStrategy.Auto;
             var isDualRaw = rawGroup.Any(e => e.TankTargets >= 2);
 
-            // 展开多段连续命中
-            var expandedHits = new List<(double Snap, double Hit, string Label, string DamageType, int Raw, int EffRaw, bool IsScripted, string Note)>();
+            // 展开多段连续命中，同时剔除原日志中无敌吃易伤后被放大 5~10x 的记录伪影
+            var expandedHits = new List<(
+                double Snap, double Hit, string Label, string DamageType, int Raw, int EffRaw,
+                bool IsScripted, string Note, bool InflictsVuln, string VulnType, string VulnName, double VulnDurSec, int RawTankTargets)>();
             foreach (var ev in rawGroup)
             {
                 var hitsPerTank = System.Math.Max(1, (int)System.Math.Round((double)ev.HitCount / System.Math.Max(1, ev.UniqueTargets)));
@@ -1489,20 +2167,67 @@ public static class MitigationSolver
                         singleRaw,
                         effRaw,
                         isScripted,
-                        note));
+                        note,
+                        ev.InflictsTankVuln,
+                        ev.TankVulnType,
+                        ev.TankVulnName,
+                        ev.TankVulnDurationSec,
+                        ev.TankTargets));
                 }
             }
+
+            if (expandedHits.Count >= 2)
+            {
+                var h0 = expandedHits[0];
+                var baseName = h0.Label.Split('#')[0];
+                for (var i = 1; i < expandedHits.Count; i++)
+                {
+                    var hi = expandedHits[i];
+                    var threshold = h0.InflictsVuln ? 1.65 : 1.85;
+                    if (string.Equals(hi.Label.Split('#')[0], baseName, StringComparison.Ordinal)
+                        && h0.Raw > 0 && hi.Raw > h0.Raw * threshold)
+                    {
+                        expandedHits[i] = (
+                            hi.Snap, hi.Hit, hi.Label, hi.DamageType, hi.Raw, h0.EffRaw,
+                            false, $"已剔除原日志易伤倍率 (原记录 {hi.Raw:N0})",
+                            hi.InflictsVuln, hi.VulnType, hi.VulnName, hi.VulnDurSec, hi.RawTankTargets);
+                    }
+                }
+            }
+
+            var clusterNeedsSwapOrInvuln = false;
+            if (expandedHits.Count >= 2)
+            {
+                for (var i = 0; i < expandedHits.Count && !clusterNeedsSwapOrInvuln; i++)
+                {
+                    var hi = expandedHits[i];
+                    if (!hi.InflictsVuln || hi.VulnDurSec <= 0.2)
+                        continue;
+                    var expireSec = hi.Hit + hi.VulnDurSec;
+                    for (var j = i + 1; j < expandedHits.Count; j++)
+                    {
+                        var hj = expandedHits[j];
+                        if (expireSec - 0.05 > hj.Snap && DoesVulnApply(hi.VulnType, hj.DamageType))
+                        {
+                            clusterNeedsSwapOrInvuln = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            var bestVulnHit = expandedHits
+                .Where(x => x.InflictsVuln)
+                .OrderByDescending(x => x.VulnDurSec)
+                .FirstOrDefault();
 
             var appliedStrat = reqStrat;
             if (appliedStrat == TankbusterStrategy.Auto)
             {
                 if (isDualRaw && stIndex != mtIndex)
                     appliedStrat = TankbusterStrategy.BothMit;
-                else
-                    appliedStrat = (clusterId % 2 == 1) ? TankbusterStrategy.MtInvuln : TankbusterStrategy.StInvuln;
             }
 
-            // Auto 下双 T 同吃若伤害极高（如 TOP 107s 多段双死刑）也允许各自开无敌保命
             var allowInvuln = reqStrat switch
             {
                 TankbusterStrategy.Auto => true,
@@ -1511,6 +2236,10 @@ public static class MitigationSolver
             };
             var forceInvuln = reqStrat is TankbusterStrategy.MtInvuln or TankbusterStrategy.StInvuln or TankbusterStrategy.BothInvuln;
 
+            PartyMemberSlot? prevSwapTank = null;
+            var swapLocalVulns = new List<(int TankIdx, string VulnType, double ExpireSec)>();
+            var singleInDualIdx = 0;
+
             for (var hIdx = 0; hIdx < expandedHits.Count; hIdx++)
             {
                 var h = expandedHits[hIdx];
@@ -1518,6 +2247,9 @@ public static class MitigationSolver
 
                 switch (appliedStrat)
                 {
+                    case TankbusterStrategy.Auto:
+                        assignees.Add(null);
+                        break;
                     case TankbusterStrategy.MtInvuln:
                     case TankbusterStrategy.MtMit:
                         assignees.Add(mtSlot);
@@ -1527,16 +2259,47 @@ public static class MitigationSolver
                         assignees.Add(stSlot);
                         break;
                     case TankbusterStrategy.SwapMtFirst:
-                        assignees.Add((hIdx % 2 == 0) ? mtSlot : stSlot);
-                        break;
                     case TankbusterStrategy.SwapStFirst:
-                        assignees.Add((hIdx % 2 == 0) ? stSlot : mtSlot);
+                        if (hIdx == 0)
+                        {
+                            prevSwapTank = appliedStrat == TankbusterStrategy.SwapMtFirst ? mtSlot : stSlot;
+                        }
+                        else if (prevSwapTank != null && stSlot != null && stSlot.Index != mtIndex)
+                        {
+                            var prevIdx = prevSwapTank.Index;
+                            var alt = prevIdx == mtIndex ? stSlot : mtSlot!;
+                            var altIdx = alt.Index;
+                            var prevBad = swapLocalVulns.Any(v => v.TankIdx == prevIdx && v.ExpireSec - 0.05 > h.Snap && DoesVulnApply(v.VulnType, h.DamageType));
+                            var altBad = swapLocalVulns.Any(v => v.TankIdx == altIdx && v.ExpireSec - 0.05 > h.Snap && DoesVulnApply(v.VulnType, h.DamageType));
+                            if (prevBad && !altBad)
+                                prevSwapTank = alt;
+                            else if (!prevBad && altBad)
+                            {
+                                // 保留当前干净坦克继续接后续无易伤连击（如 P5 死刑 15s 易伤后 3 连劈）
+                            }
+                            else
+                            {
+                                prevSwapTank = alt;
+                            }
+                        }
+                        assignees.Add(prevSwapTank);
+                        if (prevSwapTank != null && h.InflictsVuln && h.VulnDurSec > 0.2)
+                            swapLocalVulns.Add((prevSwapTank.Index, h.VulnType, h.Hit + h.VulnDurSec));
                         break;
                     case TankbusterStrategy.BothMit:
                     case TankbusterStrategy.BothInvuln:
-                        assignees.Add(mtSlot);
-                        if (stSlot != null && stSlot.Index != mtIndex)
-                            assignees.Add(stSlot);
+                        if (reqStrat == TankbusterStrategy.Auto && h.RawTankTargets == 1 && stSlot != null && stSlot.Index != mtIndex)
+                        {
+                            // 混合集群中的单坦点名（如 Chaotic Holy + Flare Diffusion）不复制到双坦，由 MT/ST 交替承接
+                            assignees.Add((singleInDualIdx % 2 == 0) ? mtSlot : stSlot);
+                            singleInDualIdx++;
+                        }
+                        else
+                        {
+                            assignees.Add(mtSlot);
+                            if (stSlot != null && stSlot.Index != mtIndex)
+                                assignees.Add(stSlot);
+                        }
                         break;
                 }
 
@@ -1558,11 +2321,15 @@ public static class MitigationSolver
                         OwnerTankIndex = slot?.Index ?? -1,
                         TankClusterId = clusterId,
                         TankAssignee = slot?.DisplayLabel ?? "Tank",
-                        TankStrategy = (reqStrat == TankbusterStrategy.Auto && appliedStrat != TankbusterStrategy.BothMit)
+                        TankStrategy = reqStrat == TankbusterStrategy.Auto
                             ? nameof(TankbusterStrategy.Auto)
                             : appliedStrat.ToString(),
                         AllowInvuln = allowInvuln,
                         ForceInvuln = forceInvuln,
+                        InflictsTankVuln = h.InflictsVuln,
+                        TankVulnType = h.VulnType,
+                        TankVulnName = h.VulnName,
+                        TankVulnDurationSec = h.VulnDurSec,
                     });
                 }
             }
@@ -1578,9 +2345,14 @@ public static class MitigationSolver
                 MaxRawDamage = expandedHits.Count > 0 ? expandedHits.Max(x => x.Raw) : 0,
                 IsDualTankHit = isDualRaw,
                 RequestedStrategy = reqStrat.ToString(),
-                AppliedStrategy = (reqStrat == TankbusterStrategy.Auto && appliedStrat != TankbusterStrategy.BothMit)
-                    ? nameof(TankbusterStrategy.Auto)
+                AppliedStrategy = reqStrat == TankbusterStrategy.Auto
+                    ? (isDualRaw && stIndex != mtIndex ? nameof(TankbusterStrategy.BothMit) : nameof(TankbusterStrategy.Auto))
                     : appliedStrat.ToString(),
+                InflictsTankVuln = bestVulnHit.InflictsVuln,
+                TankVulnType = bestVulnHit.VulnType ?? string.Empty,
+                TankVulnName = bestVulnHit.VulnName ?? string.Empty,
+                TankVulnDurationSec = bestVulnHit.VulnDurSec,
+                RequiresSwapOrInvuln = clusterNeedsSwapOrInvuln,
             });
         }
 

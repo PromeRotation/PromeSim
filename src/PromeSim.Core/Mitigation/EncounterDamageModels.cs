@@ -38,6 +38,11 @@ public sealed class BossDamageEvent
     public int ObservedActualDamage { get; set; }
     public double ObservedMultiplier { get; set; } = 1.0;
     public bool IsDotTick { get; set; }
+    public bool InflictsTankVuln { get; set; }
+    public string TankVulnType { get; set; } = string.Empty;
+    public string TankVulnName { get; set; } = string.Empty;
+    public double TankVulnDurationSec { get; set; }
+    public int PrimaryTankSlot { get; set; }
 }
 
 public sealed class AutoAttackProfile

@@ -377,7 +377,9 @@
     const waveHtml = cps.map((c) => {
       const l = Math.min(99.5, Math.max(0, pct(c.snapshotSec)));
       const h = c.isScriptedMechanic ? 24 : Math.max(16, Math.min(100, Math.round((c.rawDamage / maxRaw) * 100)));
-      return `<div class="wave-bar wave-${esc(c.status)}" style="left:${l.toFixed(2)}%;height:${h}%" data-cp-idx="${c.index}" data-cp-line="${esc(c.line)}"></div>`;
+      const vulnTip = c.isVulnViolation ? ` · ☠ ${c.vulnNote}` : (c.inflictsTankVuln ? ` · ⚠ 附带${c.tankVulnName || '易伤'}(${c.tankVulnDurationSec}s)` : '');
+      const tip = `${c.snapshotSec.toFixed(1)}s ${c.label} (${fmtNum(c.rawDamage)})${vulnTip}`;
+      return `<div class="wave-bar wave-${esc(c.status)}" style="left:${l.toFixed(2)}%;height:${h}%" data-cp-idx="${c.index}" data-cp-line="${esc(c.line)}" title="${esc(tip)}"></div>`;
     }).join('');
     $('bossTrack').innerHTML = dtHtml + waveHtml;
 
@@ -459,14 +461,18 @@
     }
     box.classList.remove('hidden');
     const cur = state.tankbusterOverrides[cl.clusterId] || 'Auto';
+    const vulnMeta = (cl.inflictsTankVuln || cl.requiresSwapOrInvuln)
+      ? ` · ⚠ 附带 ${cl.tankVulnName || '易伤'} (${cl.tankVulnDurationSec}s) · 需换T或无敌`
+      : '';
     $('tbBarTitle').textContent = `死刑 #${cl.clusterId} · ${cl.startSec.toFixed(1)}s~${cl.endSec.toFixed(1)}s ${cl.label} (${cl.hitCount}段)`;
-    $('tbBarMeta').textContent = `当前打法: ${tbStratLabel(cl.appliedStrategy)} · 最高裸伤 ${fmtNum(cl.maxRawDamage)} · 状态 ${cl.worstStatus}`;
+    $('tbBarMeta').textContent = `当前打法: ${tbStratLabel(cl.appliedStrategy)} · 最高裸伤 ${fmtNum(cl.maxRawDamage)} · 状态 ${cl.worstStatus}${vulnMeta}`;
     $('tbBarPills').innerHTML = TB_STRATEGIES.map(([k, lbl]) =>
       `<button type="button" class="f-pill ${cur === k ? 'active' : ''}" data-tb-strat="${k}" data-cid="${cl.clusterId}">${lbl}</button>`).join('');
   }
 
   function renderWaveTable() {
     const cps = filteredCheckpoints();
+    const clustersById = new Map((state.solveData?.plan?.tankClusters || []).map((cl) => [cl.clusterId, cl]));
     const seenClusters = new Set();
     $('waveTableBody').innerHTML = cps.map((c) => {
       const mits = c.activeMitigations.length ? c.activeMitigations.join(', ') : '-';
@@ -478,15 +484,26 @@
         if (c.tankClusterId > 0 && !seenClusters.has(c.tankClusterId)) {
           seenClusters.add(c.tankClusterId);
           const curStrat = state.tankbusterOverrides[c.tankClusterId] || 'Auto';
+          const clObj = clustersById.get(c.tankClusterId);
           const opts = TB_STRATEGIES.map(([k, lbl]) =>
             `<option value="${k}" ${curStrat === k ? 'selected' : ''}>${lbl}</option>`).join('');
-          tbSelectHtml = `<select class="tb-strat-sel" data-cluster-id="${c.tankClusterId}" title="切换该组死刑打法">${opts}</select>`;
+          const autoHint = (curStrat === 'Auto' && clObj?.appliedStrategy && clObj.appliedStrategy !== 'Auto')
+            ? ` <span class="sub" style="font-size:10.5px;color:#93c5fd">→${esc(tbStratLabel(clObj.appliedStrategy))}</span>`
+            : '';
+          tbSelectHtml = `<select class="tb-strat-sel" data-cluster-id="${c.tankClusterId}" title="切换该组死刑打法">${opts}</select>${autoHint}`;
         }
       }
+      const vulnShort = c.tankVulnType === 'Physical' ? '物理易伤' : (c.tankVulnType === 'Magic' ? '魔法易伤' : '易伤');
+      const vulnBadge = c.inflictsTankVuln
+        ? ` <span class="status-pill st-Warning" style="font-size:10px;padding:1px 5px" title="${esc(c.tankVulnName || vulnShort)} (${c.tankVulnDurationSec}s)">⚠ ${vulnShort}(${c.tankVulnDurationSec}s)</span>`
+        : '';
+      const violationBadge = c.isVulnViolation
+        ? ` <span class="status-pill st-Lethal" style="font-size:10px;padding:1px 5px" title="${esc(c.vulnNote)}">☠ 易伤致死</span>`
+        : '';
       return `<tr>
         <td style="font-family:var(--mono)">${c.snapshotSec.toFixed(1)}s</td>
         <td>${lineBadge}${tbSelectHtml}</td>
-        <td><strong>${esc(c.label)}</strong>${c.isScriptedMechanic ? ` <span class="sub">(${esc(c.scriptedNote)})</span>` : ''}</td>
+        <td><strong>${esc(c.label)}</strong>${vulnBadge}${violationBadge}${c.isScriptedMechanic ? ` <span class="sub">(${esc(c.scriptedNote)})</span>` : ''}${c.isVulnViolation && c.vulnNote ? `<div class="sub" style="color:#fca5a5">${esc(c.vulnNote)}</div>` : ''}</td>
         <td>${esc(c.damageType)}</td>
         <td class="num" style="font-family:var(--mono)">${fmtNum(c.rawDamage)}</td>
         <td class="num" style="font-family:var(--mono)">${c.combinedMultiplier.toFixed(2)}</td>
@@ -532,7 +549,7 @@
     const job = m ? m[1] : memberLabel.slice(0, 3);
     const role = roleForJob(job);
     const lv = state.solveData?.plan?.summary?.level || getActiveTimelineMeta()?.level || 100;
-    const catOrder = { RaidMit: 1, RaidShield: 2, TankPersonal: 3, TankInvuln: 4, RaidHealOgcd: 5, TankHealOgcd: 6, RaidHealGcd: 7 };
+    const catOrder = { RaidMit: 1, RaidShield: 2, TankPersonal: 3, TankInvuln: 4, RaidHealOgcd: 5, TankHealOgcd: 6, TankHealGcd: 7, RaidHealGcd: 8 };
     return (state.skills || [])
       .filter((s) => lv >= s.minLevel && lv <= s.maxLevel && (
         s.job === job
